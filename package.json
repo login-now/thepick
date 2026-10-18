@@ -1,0 +1,26 @@
+{
+  "name": "thepick-bottom-analyzer",
+  "version": "1.0.0",
+  "description": "찐 바닥 포착 가이드 + AI 멀티 에이전트 종목 분석 시스템",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/login-now/thepick.git"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/login-now/thepick/issues"
+  },
+  "homepage": "https://github.com/login-now/thepick#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.135.0",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "private": true
+}

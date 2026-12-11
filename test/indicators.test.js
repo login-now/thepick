@@ -54,3 +54,14 @@ test('종목 코드 후보', () => {
   assert.throws(() => candidateSymbols('../etc'));
   assert.throws(() => candidateSymbols(''));
 });
+
+test('찐바닥 점수: 바닥 국면이 아니면 신호를 30%만 인정한다', async () => {
+  const { bottomScore, scoreGrade } = await import('../lib/indicators.js');
+  const sig = (hits) => Object.fromEntries(['capitulation', 'oversold', 'divergence', 'higherLow', 'maReclaim', 'volumeOnUp'].map((k) => [k, { hit: hits.includes(k) }]));
+  const m = { bottomSignals: sig(['capitulation', 'oversold', 'higherLow', 'maReclaim']), price: { drawdownFromHighPct: -35 }, bottomContext: true };
+  assert.equal(bottomScore(m), 63);
+  assert.equal(scoreGrade(63), '바닥 형성 중');
+  assert.equal(bottomScore({ ...m, bottomContext: false }), 19);
+  const all = { bottomSignals: sig(['capitulation', 'oversold', 'divergence', 'higherLow', 'maReclaim', 'volumeOnUp']), price: { drawdownFromHighPct: -50 }, bottomContext: true };
+  assert.equal(bottomScore(all), 100);
+});

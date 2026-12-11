@@ -29,6 +29,14 @@
 이 버전은 시세를 자동으로 가져오지 못하므로 일봉 데이터를 CSV로 올리거나 네이버 증권 일별시세 표를 붙여 넣어야 하며, AI가 인터넷 검색을 하지 않아 뉴스는 메모 칸에 직접 적습니다.
 `lib/` 를 고친 뒤에는 `node scripts/build-artifact.mjs` 로 다시 만듭니다(원본은 `artifact/template.html`).
 
+## 바닥 후보 종목 리스트 갱신
+
+`scripts/universe.js` 의 국내 주요 종목 시세를 받아 찐바닥 점수(`lib/indicators.js` 의 `bottomScore`)를 매겨 `artifact/screen.json` 으로 저장합니다. 페이지의 '바닥 후보 종목' 탭이 이 파일을 읽으며, 종목명을 누르면 분석 화면으로 불러옵니다. 자동 갱신은 되지 않으니 장 마감 후 다시 실행해 게시하세요.
+
+```bash
+node scripts/screen.mjs && node scripts/build-artifact.mjs
+```
+
 ## 실행 (서버 버전: 시세 자동 조회 + 웹 검색)
 
 ```bash

@@ -1,5 +1,5 @@
 <title>찐 바닥 판별기</title>
-<meta name="claude:search" content="하락장에서 진짜 바닥을 가려내는 가이드와 종목 분석 도구입니다. 국내 주요 204종목을 찐바닥 점수 순으로 보여 주고 기본으로 바닥 국면이면서 70점 이상인 종목만 추립니다. 종목을 검색하거나 누르면 일봉이 자동으로 불러와져 캔들차트, 이동평균, 거래량, MACD, RSI, OBV 패널과 7가지 바닥 신호가 나오고, AI 분석팀이 분할 매수 단계를 판정합니다.">
+<meta name="claude:search" content="하락장에서 진짜 바닥을 가려내는 가이드와 종목 분석 도구입니다. 국내 주요 204종목을 찐바닥 점수 순으로 보여 주고 기본으로 바닥 국면이면서 70점 이상인 종목만 추립니다. 종목을 검색하거나 누르면 일봉이 자동으로 불러와져 캔들차트, 이동평균, 거래량, MACD, RSI, OBV 패널과 7가지 바닥 신호가 나오고, AI 분석팀이 분할 매수 단계를 판정합니다. 분석 결과는 마지막 탭에서 인쇄·PDF 저장이 가능한 보고서로 정리됩니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -112,13 +112,42 @@ button.ghost.on{border-color:var(--green);color:var(--green)}
 .malegend button.off i{background:var(--line)!important}
 summary{font-weight:700}
 .foot{border-top:1px solid var(--line);margin-top:40px;padding-top:14px;font-size:13px;color:var(--muted)}
+/* 분석 보고서 */
+.rbar{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:8px}
+.rbar select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;max-width:100%}
+.doc{max-width:900px;margin:20px auto 0;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,44px)}
+.doc .cover{border-bottom:2px solid var(--ink);padding-bottom:16px}
+.doc .eyebrow{font-size:13px;font-weight:700;color:var(--green);letter-spacing:.04em}
+.doc h1{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-.02em;margin:6px 0}
+.doc h2{font-size:20px;margin:32px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.doc h2 .no{font:700 15px "Space Grotesk";color:var(--green);margin-right:8px}
+.doc .lead{font-size:clamp(19px,2.4vw,23px);font-weight:900;line-height:1.4;letter-spacing:-.01em;margin:16px 0 10px}
+.doc ul{padding-left:20px;margin:6px 0}
+.doc li{margin-bottom:4px}
+.doc .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px}
+.doc .fig{min-height:260px}
+.doc .ag{border-left:3px solid var(--line);padding:4px 0 4px 16px;margin:18px 0}
+.doc .ag .t{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.doc .k{font-size:13px;font-weight:700;color:var(--muted);margin-top:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:14px}
+.doc th{text-align:left;font-weight:500;color:var(--muted);border-bottom:1px solid var(--ink);padding:6px 8px 6px 0}
+.doc td{border-bottom:1px solid var(--line);padding:7px 8px 7px 0;vertical-align:top}
+.empty{max-width:640px;margin:32px auto;text-align:center}
+@media print{
+  .top,.rbar,.foot,#guide,#list,#analyze{display:none!important}
+  body{background:#fff;color:#000}
+  .band{padding:0}
+  .doc{border:0;margin:0;max-width:none;padding:0}
+  .doc h2{break-after:avoid}
+  .doc .ag,.doc table,.doc .fig{break-inside:avoid}
+}
 @media(max-width:820px){.form,.main{grid-template-columns:minmax(0,1fr)}.stage{border-right:0;border-bottom:1px solid var(--line)}}
 </style>
 
 <header class="band top"><div class="wrap">
   <h1>찐 바닥 판별기</h1>
   <p>하락장에서 가짜 바닥을 거르고, 진짜 바닥을 단계별로 확인합니다.</p>
-  <nav class="tabs"><a href="#guide" id="t-guide">바닥 포착 가이드</a><a href="#list" id="t-list">바닥 후보 종목</a><a href="#analyze" id="t-analyze">AI 종목 분석</a></nav>
+  <nav class="tabs"><a href="#guide" id="t-guide">바닥 포착 가이드</a><a href="#list" id="t-list">바닥 후보 종목</a><a href="#analyze" id="t-analyze">AI 종목 분석</a><a href="#report" id="t-report">분석 보고서</a></nav>
 </div></header>
 
 <main class="band"><div class="wrap">
@@ -191,6 +220,14 @@ summary{font-weight:700}
     </div>
   </section>
 
+  <section id="report" hidden>
+    <div class="rbar">
+      <div class="row"><label for="rPick" style="margin:0">보고서</label><select id="rPick"></select></div>
+      <div class="row"><button type="button" id="rPrint">인쇄 · PDF 저장</button><button type="button" class="ghost" id="rCopy">텍스트 복사</button><button type="button" class="ghost" id="rDel">이 보고서 삭제</button></div>
+    </div>
+    <div id="rDoc"></div>
+  </section>
+
   <p class="foot" id="disc"></p>
 </div></main>
 
@@ -225,12 +262,13 @@ $('guide').innerHTML = `
 
 /* 탭 */
 function route() {
-  const v = ['#analyze', '#list'].includes(location.hash) ? location.hash.slice(1) : 'guide';
-  for (const id of ['guide', 'list', 'analyze']) {
+  const v = ['#analyze', '#list', '#report'].includes(location.hash) ? location.hash.slice(1) : 'guide';
+  for (const id of ['guide', 'list', 'analyze', 'report']) {
     $(id).hidden = v !== id;
     $('t-' + id).className = v === id ? 'on' : '';
   }
   if (v === 'analyze') { drawChart(); drawTech(); }
+  if (v === 'report') renderReport();
 }
 // 탭 id 와 같은 #해시가 섹션으로 스크롤시키므로, 탭을 바꾸면 맨 위로 돌린다
 addEventListener('hashchange', () => { route(); requestAnimationFrame(() => scrollTo(0, 0)); });
@@ -614,11 +652,13 @@ $('ai').onclick = async () => {
   $('agentsWrap').hidden = false;
   $('agents').innerHTML = AGENTS.map(agentCard).join('');
   $('verdict').innerHTML = '';
+  const run = { id: String(Date.now()), at: new Date().toISOString(), name: state.name, asOf: state.metrics.asOf, memo: $('memo').value.trim(), metrics: state.metrics, score: bottomScore(state.metrics), chart: snapChart(), agents: [], chief: null };
   const reports = await Promise.all(AGENTS.map(async (a) => {
     try {
       const r = await sample.json(BASE(a.name, a.role, a.extra), { signal, modelTier: 'default' });
       if (!r || typeof r !== 'object') throw { code: 'invalid_json' };
       renderAgent(a, r);
+      run.agents.push({ id: a.id, name: a.name, report: r });
       return { agent: a.name, report: r };
     } catch (e) {
       if (e?.code !== 'cancelled') failAgent(a, errMsg(e)); else failAgent(a, '중지됨');
@@ -648,6 +688,7 @@ JSON 하나로만 답하세요: {"decision": "분할 매수 시작"|"정찰 매�
         <h3 style="margin-top:12px">공유용 요약</h3><div class="share" id="share"></div>
         <div class="row" style="margin-top:10px"><button class="ghost" type="button" id="copy">요약 복사</button></div></div>`;
       $('share').textContent = `${c.shareSummary ?? ''}\n\n※ 투자 참고용 정보이며 매수·매도 권유가 아닙니다.`;
+      run.chief = c;
       $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('share').textContent); $('copy').textContent = '복사됨'; } catch { $('copy').textContent = '복사 실패 · 직접 선택해 복사하세요'; } };
     } catch (e) {
       $('verdict').innerHTML = e?.code === 'cancelled' ? '' : `<div class="err">${esc(errMsg(e))}</div>`;
@@ -656,7 +697,96 @@ JSON 하나로만 답하세요: {"decision": "분할 매수 시작"|"정찰 매�
     $('verdict').innerHTML = `<div class="err">${esc('모든 분석가가 실패했습니다. ' + (reports[0] ? errMsg({ code: reports[0].error }) : ''))}</div>`;
   }
   $('ai').disabled = false; $('stop').hidden = true; $('aiNote').textContent = '';
+  if (run.agents.length && !signal.aborted) {
+    run.agents.sort((x, y) => AGENTS.findIndex((a) => a.id === x.id) - AGENTS.findIndex((a) => a.id === y.id));
+    saveReport(run);
+    const go = document.createElement('div');
+    go.className = 'cta';
+    go.innerHTML = '<div><h3>분석 내용을 보고서로 정리했습니다</h3><div class="small muted">총괄 판정, 분석가 5명의 의견, 신호표, 진입 계획을 한 문서로 봅니다. 인쇄하거나 PDF로 저장할 수 있습니다.</div></div><a class="btn" href="#report">보고서 보기 →</a>';
+    $('verdict').append(go);
+  }
 };
+
+/* 분석 보고서: AI 분석이 끝날 때마다 이 브라우저에 저장하고, 마지막 탭에서 문서 형태로 보여 준다 */
+const RKEY = 'thepick.reports.v1';
+let reportsMem = [], currentReport = null;
+function loadReports() { try { const a = JSON.parse(localStorage.getItem(RKEY) || '[]'); if (Array.isArray(a)) reportsMem = a; } catch {} return reportsMem; }
+function storeReports() { try { localStorage.setItem(RKEY, JSON.stringify(reportsMem)); } catch { try { reportsMem = reportsMem.slice(0, 5); localStorage.setItem(RKEY, JSON.stringify(reportsMem)); } catch {} } }
+function saveReport(run) { loadReports(); reportsMem = [run, ...reportsMem.filter((r) => r.id !== run.id)].slice(0, 20); currentReport = run.id; storeReports(); }
+function snapChart() { // 요약 차트를 그대로 복사해 보고서에 넣는다
+  const r = fig.getBoundingClientRect();
+  return r.width ? { w: Math.round(r.width), h: Math.round(r.height), svg: svg.innerHTML } : null;
+}
+const fdt = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' }); };
+const ST_DOT = (st) => (st === '충족' ? 'on' : st === '부분 충족' ? 'half' : st === '판단 불가' ? 'na' : '');
+function renderReport() {
+  loadReports();
+  const has = reportsMem.length > 0;
+  $('rPick').closest('.rbar').hidden = !has;
+  if (!has) {
+    $('rDoc').innerHTML = `<div class="empty"><h2>아직 보고서가 없습니다</h2><p class="muted">AI 종목 분석 탭에서 종목을 고른 뒤 <b>AI 분석팀 실행</b>을 누르면, 분석이 끝나는 대로 이곳에 보고서가 만들어집니다. 보고서는 이 브라우저에만 저장되며 최근 20개까지 남습니다.</p><a class="btn" href="#analyze">AI 종목 분석으로 →</a></div>`;
+    return;
+  }
+  if (!reportsMem.some((r) => r.id === currentReport)) currentReport = reportsMem[0].id;
+  $('rPick').innerHTML = reportsMem.map((r) => `<option value="${esc(r.id)}"${r.id === currentReport ? ' selected' : ''}>${esc(r.name)} · ${esc(fdt(r.at))}</option>`).join('');
+  const r = reportsMem.find((x) => x.id === currentReport), m = r.metrics, c = r.chief;
+  let no = 0; const H = (t) => `<h2><span class="no">${String(++no).padStart(2, '0')}</span>${esc(t)}</h2>`;
+  const kp = [['종가', fmt(m.price.close)], ['52주 고점 대비', `${fmt(m.price.drawdownFromHighPct, 1)}%`], ['52주 저점 대비', `${fmt(m.price.fromLowPct, 1)}%`], ['RSI(14)', fmt(m.momentum.rsi14, 1)], ['20일선 대비', `${fmt(m.trend.closeVsMa20Pct, 1)}%`], ['거래량/20일 평균', `${fmt(m.volume.ratioToAvg20, 2)}배`], ['규칙 기반 점수', `${r.score}점`], ['직전 스윙 저점', fmt(m.supportLevels.recentSwingLow)]];
+  const out = [];
+  out.push(`<div class="cover"><div class="eyebrow">찐 바닥 판별기 · AI 종목 분석 보고서</div><h1>${esc(r.name)}</h1>
+    <div class="small muted">시세 기준일 ${esc(r.asOf)} · 작성 ${esc(fdt(r.at))} · 분석가 ${r.agents.length}/${AGENTS.length}명 응답${c ? ' · 총괄 판정 완료' : ' · 총괄 판정 없음'}</div></div>`);
+  // 1. 결론
+  out.push(H('결론'));
+  if (c) out.push(`<div class="lead">${esc(c.headline)}</div>
+    <div class="row"><span class="pill ${tone(c.decision)}">${esc(c.decision)}</span><span class="pill">${esc(c.stage)}</span><span class="small muted">AI 찐바닥 점수 <span class="num">${esc(fmt(c.bottomScore))}</span> · 확신도 <span class="num">${esc(fmt(c.confidence))}</span> · 규칙 기반 점수 <span class="num">${r.score}</span></span></div>
+    <div style="margin:12px 0">${bar(c.bottomScore)}</div>
+    <div class="two"><div><div class="k">판단 근거</div>${list(c.rationale)}</div><div><div class="k">지금 할 일</div>${list(c.actionPlan)}<div class="k">판단을 바꿀 트리거</div>${list(c.watchTriggers)}</div></div>`);
+  else out.push(`<p class="muted">총괄 애널리스트 판정을 받지 못했습니다. 아래 분석가별 의견과 규칙 기반 지표를 참고하세요. 규칙 기반 단계: <b>${esc(m.ruleBasedStage)}</b></p>`);
+  // 2. 지표
+  out.push(H('핵심 지표'), `<div class="kpis">${kp.map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>`);
+  if (r.chart) out.push(`<div class="fig"><svg viewBox="0 0 ${r.chart.w} ${r.chart.h}" role="img" aria-label="최근 120거래일 종가, 20일선, 직전 스윙 저점">${r.chart.svg}</svg></div><p class="small muted" style="margin:6px 0 0">검은 선 종가 · 초록 점선 20일 이동평균 · 앰버 점선 직전 스윙 저점</p>`);
+  // 3. 신호
+  const bot = r.agents.find((a) => a.id === 'bottom')?.report;
+  out.push(H('찐 바닥 7가지 신호'), `<div class="scroll"><table><thead><tr><th>신호</th><th>규칙 계산</th><th>AI 판정</th><th>근거</th></tr></thead><tbody>${guide.signals.map((g, i) => {
+    const rule = m.bottomSignals[g.id]?.hit ?? null, ai = bot?.signalChecks?.find((x) => x.title && (x.title.includes(g.title) || g.title.includes(x.title))) || bot?.signalChecks?.[i];
+    return `<tr><td><b>${esc(g.title)}</b></td><td>${rule === true ? '충족' : rule === false ? '미충족' : 'AI 판단'}</td><td>${ai ? `<span class="dot ${ST_DOT(ai.status)}" style="display:inline-block;margin:0 6px -1px 0"></span>${esc(ai.status)}` : '-'}</td><td class="small">${esc(ai?.comment || '')}</td></tr>`; }).join('')}</tbody></table></div>`);
+  // 4. 분석가 의견
+  out.push(H('분석가별 의견'));
+  for (const a of AGENTS) {
+    const x = r.agents.find((y) => y.id === a.id);
+    if (!x) { out.push(`<div class="ag"><div class="t"><h3>${esc(a.name)}</h3><span class="pill bad">응답 없음</span></div></div>`); continue; }
+    const q = x.report;
+    out.push(`<div class="ag"><div class="t"><h3>${esc(a.name)}</h3><span class="pill ${tone(q.verdict)}">${esc(q.verdict)}</span><span class="small muted">바닥 점수 <span class="num">${esc(fmt(q.score))}</span></span></div>
+      <p style="margin:8px 0">${esc(q.summary)}</p>
+      <div class="two"><div><div class="k">근거</div>${list(q.keyPoints)}</div><div><div class="k">반대 시나리오</div>${list(q.risks)}</div></div></div>`);
+  }
+  // 5. 매매 계획
+  const risk = r.agents.find((a) => a.id === 'risk')?.report;
+  if (risk?.entryPlan) out.push(H('분할 진입 · 손절 · 목표'), `<div class="scroll"><table><thead><tr><th>단계</th><th>비중</th><th>가격대</th><th>진입 조건</th></tr></thead><tbody>${risk.entryPlan.map((p) => `<tr><td><b>${esc(p.step)}</b></td><td class="num">${esc(fmt(p.weightPct))}%</td><td>${esc(p.priceZone)}</td><td>${esc(p.trigger)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="two" style="margin-top:12px"><div><div class="k">손절</div><p style="margin:4px 0">${esc(risk.stopLoss)}</p></div><div><div class="k">목표 구간</div>${list(risk.targets)}</div></div>`);
+  // 6. 공유 요약 + 메모
+  if (c?.shareSummary) out.push(H('공유용 요약'), `<div class="share">${esc(c.shareSummary)}
+
+※ 투자 참고용 정보이며 매수·매도 권유가 아닙니다.</div>`);
+  if (r.memo) out.push(H('분석에 쓴 메모'), `<div class="share">${esc(r.memo)}</div>`);
+  out.push(`<p class="small muted" style="margin-top:28px;border-top:1px solid var(--line);padding-top:12px">${esc(guide.disclaimer)} 시세는 ${esc(r.asOf)} 종가 기준 스냅샷이며, AI 분석은 작성 시점의 정보와 모델 지식에 기반합니다.</p>`);
+  $('rDoc').innerHTML = `<article class="doc">${out.join('')}</article>`;
+}
+function reportText() {
+  const r = reportsMem.find((x) => x.id === currentReport); if (!r) return '';
+  const c = r.chief, L = [`[찐 바닥 판별기 · AI 종목 분석 보고서] ${r.name}`, `시세 기준일 ${r.asOf} · 작성 ${fdt(r.at)}`, ''];
+  if (c) L.push(`■ 결론: ${c.headline}`, `판정 ${c.decision} · ${c.stage} · AI 점수 ${c.bottomScore} · 확신도 ${c.confidence} · 규칙 점수 ${r.score}`, '판단 근거', ...(c.rationale || []).map((x) => `- ${x}`), '지금 할 일', ...(c.actionPlan || []).map((x) => `- ${x}`), '판단을 바꿀 트리거', ...(c.watchTriggers || []).map((x) => `- ${x}`), '');
+  for (const a of r.agents) L.push(`■ ${a.name}: ${a.report.verdict} (점수 ${a.report.score})`, a.report.summary, ...(a.report.keyPoints || []).map((x) => `- ${x}`), '반대 시나리오', ...(a.report.risks || []).map((x) => `- ${x}`), '');
+  const risk = r.agents.find((a) => a.id === 'risk')?.report;
+  if (risk?.entryPlan) L.push('■ 분할 진입', ...risk.entryPlan.map((p) => `- ${p.step} ${p.weightPct}% · ${p.priceZone} — ${p.trigger}`), `손절: ${risk.stopLoss}`, `목표: ${(risk.targets || []).join(' / ')}`, '');
+  if (c?.shareSummary) L.push('■ 공유용 요약', c.shareSummary, '');
+  L.push('※ 투자 참고용 정보이며 매수·매도 권유가 아닙니다.');
+  return L.join('\n');
+}
+$('rPick').onchange = () => { currentReport = $('rPick').value; renderReport(); };
+$('rPrint').onclick = () => print();
+$('rCopy').onclick = async () => { try { await navigator.clipboard.writeText(reportText()); $('rCopy').textContent = '복사됨'; } catch { $('rCopy').textContent = '복사 실패'; } setTimeout(() => ($('rCopy').textContent = '텍스트 복사'), 1800); };
+$('rDel').onclick = () => { if (!confirm('이 보고서를 삭제할까요?')) return; reportsMem = reportsMem.filter((x) => x.id !== currentReport); currentReport = null; storeReports(); renderReport(); };
 
 /* 바닥 후보 종목 리스트 (scripts/screen.mjs 가 만든 screen.json) */
 let screen = null, filter = 'top', userTouched = false;

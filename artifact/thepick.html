@@ -143,6 +143,8 @@ summary{font-weight:700}
 .yl .bar>i{background:var(--amber)}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:0 6px;border-radius:6px;margin-left:4px;vertical-align:1px}
 .tag.w{background:var(--amberSoft);color:var(--amber)}
+.chartbtn{min-height:30px;padding:2px 10px;font-size:13px;margin-left:8px;vertical-align:1px;border-radius:999px}
+.chartbtn:hover{border-color:var(--green);color:var(--green)}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -251,7 +253,7 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
           <p class="small muted" style="margin:6px 0 0">검은 선 종가 · 초록 점선 20일 이동평균 · 앰버 점선 직전 스윙 저점(손절 기준)</p></div>
         <div><h3>규칙 기반 바닥 신호</h3><ul class="checks" id="checks"></ul></div>
       </div>
-      <div class="head"><h2>기술적 차트</h2><span class="small muted" id="tfNote"></span></div>
+      <div class="head" id="techHead"><h2>기술적 차트</h2><span class="small muted" id="tfNote"></span></div>
       <div class="chartbar">
         <div class="row" id="tfBtns" role="group" aria-label="차트 주기"><button type="button" class="ghost" data-tf="i">10분봉</button><button type="button" class="ghost on" data-tf="d">일봉</button><button type="button" class="ghost" data-tf="w">주봉</button><button type="button" class="ghost" data-tf="m">월봉</button></div>
         <div class="row" id="rangeBtns" role="group" aria-label="표시할 봉 개수"><button type="button" class="ghost" data-n="60">60봉</button><button type="button" class="ghost on" data-n="120">120봉</button><button type="button" class="ghost" data-n="250">250봉</button></div>
@@ -1217,7 +1219,7 @@ for (const id of ['name', 'csv', 'memo']) $(id).addEventListener('input', () => 
 const SIG_ORDER = ['capitulation', 'oversold', 'divergence', 'higherLow', 'maReclaim', 'volumeOnUp'];
 const toCsv = (st) => ['날짜,시가,고가,저가,종가,거래량', ...st.candles.map((c) => c.join(','))].join('\n');
 
-function openStock(code, navigate = true) {
+function openStock(code, navigate = true, toChart = false) {
   const st = screen?.stocks.find((x) => x.code === code);
   if (!st) return;
   $('name').value = `${st.name} (${st.code})`;
@@ -1230,7 +1232,9 @@ function openStock(code, navigate = true) {
   if (!navigate) return;
   if (location.hash !== '#analyze') location.hash = '#analyze';
   else route();
-  scrollTo({ top: 0, behavior: 'smooth' });
+  // 탭을 바꾸면 맨 위로 돌아가므로, 차트로 가는 경우는 그 다음에 차트 위치로 내린다
+  if (toChart) setTimeout(() => $('techHead').scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  else scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function renderList() {
@@ -1318,7 +1322,7 @@ function renderDividends() {
     const sc = score(x.code);
     return `<tr>
       <td class="rank">${i + 1}</td>
-      <td data-l="종목"><button type="button" class="stock" data-dv="${esc(x.code)}" aria-expanded="${dvOpen === x.code}">${esc(x.name)}</button><span class="code">${esc(x.code)} · ${esc(x.market)} <span class="tag k">${esc(x.kind)}</span></span></td>
+      <td data-l="종목"><button type="button" class="stock" data-dv="${esc(x.code)}" aria-expanded="${dvOpen === x.code}">${esc(x.name)}</button>${sc != null ? `<button type="button" class="ghost chartbtn" data-chart="${esc(x.code)}" aria-label="${esc(x.name)} 기술적 차트 보기">차트</button>` : ''}<span class="code">${esc(x.code)} · ${esc(x.market)} <span class="tag k">${esc(x.kind)}</span></span></td>
       <td data-l="배당수익률"><div class="yl"><b>${dpct(x.regYieldPct)}</b>${bar(Math.min(100, (x.regYieldPct / ymax) * 100))}</div>${x.special ? `<span class="small muted">최근 배당 포함 ${dpct(x.yieldPct)}</span>` : ''}${dvTags(x)}</td>
       <td data-l="주당배당금" class="r num">${fmt(x.dps)}원<span class="code">${esc(x.recordYM ?? '')} 기준</span></td>
       <td data-l="현재가" class="r num">${fmt(x.price)}</td>
@@ -1343,6 +1347,7 @@ function dvDetail(x, inScreen) {
 }
 const dvReset = () => { dvShow = 100; renderDividends(); };
 $('dRows').addEventListener('click', (e) => {
+  const ch = e.target.closest('[data-chart]'); if (ch) return openStock(ch.dataset.chart, true, true);
   const go = e.target.closest('[data-go]'); if (go) return openStock(go.dataset.go);
   const b = e.target.closest('[data-dv]'); if (!b) return;
   dvOpen = dvOpen === b.dataset.dv ? null : b.dataset.dv; renderDividends();

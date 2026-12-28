@@ -182,8 +182,8 @@ details.notice summary{cursor:pointer}
 #dPresets button.on{border-color:var(--green);color:var(--green)}
 .buzzl{list-style:none;margin:4px 0 0;padding:0}.buzzl li{display:flex;flex-direction:column;gap:2px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.buzzl a{color:var(--ink)}
 #buzzBox .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 24px}
-.mktgrid{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.mktgrid .mv{font:700 28px "Space Grotesk"}.mktgrid .mv.good{color:var(--green)}.mktgrid .mv.warn{color:var(--amber)}.mspark{width:100%;height:46px;margin-top:6px}
-.fgparts{margin-top:6px}.fgparts summary{cursor:pointer;color:var(--muted)}.fgparts td:first-child{white-space:normal;width:auto}.fgparts td:last-child{white-space:nowrap}
+.mktgrid{display:grid;gap:10px}.mktcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));grid-auto-rows:1fr;gap:12px}.mktgrid .mv{font:700 28px "Space Grotesk"}.mktgrid .mv.good{color:var(--green)}.mktgrid .mv.warn{color:var(--amber)}.mspark{width:100%;height:46px;margin-top:6px}
+.fgparts{margin-top:2px}.fgparts summary{cursor:pointer;color:var(--muted)}.fgparts td:first-child{white-space:normal;width:auto}.fgparts td:last-child{white-space:nowrap}
 .gz{width:100%;border-collapse:collapse;font-size:14px}.gz td{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top}.gz td:first-child{white-space:nowrap;width:5.5em}
 .bza{margin-top:6px}
 .bzgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:10px}
@@ -1493,8 +1493,8 @@ function fgCard(f) {
   if (!f) return `<div class="panel"><div class="small muted">공포탐욕지수 (CNN)</div><div class="mv">—</div><div class="small">이번 수집에서 받지 못했습니다. ${link}에서 확인하세요.</div></div>`;
   const [z, t] = zoneOf(f.score, FGZ), d = (v) => (v == null ? '—' : `${fmt(v, 0)} (${zoneOf(v, FGZ)[0]})`);
   return `<div class="panel"><div class="small muted">공포탐욕지수 (CNN, ${esc(f.date)})</div><div class="mv ${t}">${fmt(f.score, 0)}</div><div class="small">${esc(z)} · 1년 범위 ${fmt(f.low1y, 0)}~${fmt(f.high1y, 0)}</div>${spark(f.series)}
-    <div class="small muted" style="margin-top:4px">전일 ${d(f.prevClose)} · 1주 전 ${d(f.week)} · 1달 전 ${d(f.month)} · 1년 전 ${d(f.year)}</div>
-    <details class="fgparts"${fgOpen ? ' open' : ''}><summary class="small">세부 7개 지표</summary><table class="gz"><tbody>${f.parts.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${x.score == null ? '—' : fmt(x.score, 0)}</td><td class="small">${esc(FGR[x.rating] ?? x.rating ?? '')}</td></tr>`).join('')}</tbody></table><div class="small muted">출처 ${link}</div></details></div>`;
+
+    <details class="fgparts"${fgOpen ? ' open' : ''}><summary class="small">지난 값 · 세부 7개 지표</summary><div class="small muted" style="margin:4px 0">전일 ${d(f.prevClose)} · 1주 전 ${d(f.week)} · 1달 전 ${d(f.month)} · 1년 전 ${d(f.year)}</div><table class="gz"><tbody>${f.parts.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${x.score == null ? '—' : fmt(x.score, 0)}</td><td class="small">${esc(FGR[x.rating] ?? x.rating ?? '')}</td></tr>`).join('')}</tbody></table><div class="small muted">출처 ${link}</div></details></div>`;
 }
 const VIXZ = [[20, '평온', ''], [30, '경계', 'warn'], [1e9, '패닉', 'good']], RSIZ = [[30, '과매도', 'good'], [70, '중립', ''], [1e9, '과매수', 'warn']];
 function spark(s, w = 220, h = 46) { const v = s.map((z) => z[1]), mn = Math.min(...v), mx = Math.max(...v), X = (i) => (i / (v.length - 1)) * w, Y = (y) => h - 3 - ((y - mn) / (mx - mn || 1)) * (h - 6);
@@ -1503,10 +1503,10 @@ function renderMarket() {
   const el = $('mkt'); if (!el) return;
   if (!market) { el.innerHTML = '<p class="small muted">시장 지표를 불러오지 못했습니다.</p>'; return; }
   const v = market.vix, k = market.kospi, q = market.kosdaq, [vz, vt] = zoneOf(v.close, VIXZ), [kz, kt] = zoneOf(k.rsi14, RSIZ), [qz, qt] = zoneOf(q.rsi14, RSIZ);
-  el.innerHTML = [[`VIX (${v.date})`, fmt(v.close, 2), `${vz} · 1년 범위 ${fmt(v.low1y, 1)}~${fmt(v.high1y, 1)}`, vt, v.series], [`코스피 RSI(14) (${k.date})`, fmt(k.rsi14, 1), `${kz} · 지수 ${fmt(k.close, 2)}`, kt, k.series], [`코스닥 RSI(14) (${q.date})`, fmt(q.rsi14, 1), `${qz} · 지수 ${fmt(q.close, 2)}`, qt, q.series]]
+  el.innerHTML = '<div class="mktcards">' + [[`VIX (${v.date})`, fmt(v.close, 2), `${vz} · 1년 범위 ${fmt(v.low1y, 1)}~${fmt(v.high1y, 1)}`, vt, v.series], [`코스피 RSI(14) (${k.date})`, fmt(k.rsi14, 1), `${kz} · 지수 ${fmt(k.close, 2)}`, kt, k.series], [`코스닥 RSI(14) (${q.date})`, fmt(q.rsi14, 1), `${qz} · 지수 ${fmt(q.close, 2)}`, qt, q.series]]
     .map(([l, val, d, t, s]) => `<div class="panel"><div class="small muted">${esc(l)}</div><div class="mv ${t}">${esc(val)}</div><div class="small">${esc(d)}</div>${spark(s)}</div>`).join('')
-    + fgCard(market.fg)
-    + `<p class="small muted" style="grid-column:1/-1;margin:0">${esc(market.asOf)} 수집 스냅샷 · Yahoo Finance, CNN · 3박자 점검: ${tri()}</p>`;
+    + fgCard(market.fg) + '</div>'
+    + `<p class="small muted" style="margin:0">${esc(market.asOf)} 수집 스냅샷 · Yahoo Finance, CNN · 3박자 점검: ${tri()}</p>`;
 }
 function tri() {
   const f = market?.fg, v = market?.vix;

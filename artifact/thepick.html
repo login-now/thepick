@@ -1809,7 +1809,9 @@ function dvDetail(x) {
     <div class="dvgrid" style="margin:0"><div>${bandSvg(yb)}<p class="small muted" style="margin:2px 0 0">수익률 추이</p></div><div>
     <table><tbody><tr><td>현재 수익률(최근 12개월 배당 ${fmt(yb.ttm, 0)}원 ÷ 종가)</td><td class="r num"><b>${dpct(yb.cur)}</b></td></tr>
     <tr><td>지난 10년 평균 · 하위 10% · 상위 10%</td><td class="r num">${dpct(yb.avg)} · ${dpct(yb.lo)} · ${dpct(yb.hi)}</td></tr>
-    <tr><td>평균 수익률이 되는 주가</td><td class="r num">${fmt(yb.priceAtAvg)}원</td></tr>
+    ${(() => { const v = yb.series.slice(-61, -1).filter((y) => y > 0); if (v.length < 12) return ''; const a5 = Math.round((v.reduce((x, y) => x + y, 0) / v.length) * 100) / 100;
+      return `<tr><td>지난 5년 평균 수익률${v.length < 55 ? ` (${v.length}개월)` : ''}</td><td class="r num">${dpct(a5)}</td></tr><tr><td>5년 평균 수익률이 되는 주가</td><td class="r num">${fmt(Math.round(yb.ttm / (a5 / 100)))}원</td></tr>`; })()}
+    <tr><td>10년 평균 수익률이 되는 주가</td><td class="r num">${fmt(yb.priceAtAvg)}원</td></tr>
     <tr><td>평균 구간 상한선 · 하한선</td><td class="r num">${fmt(yb.priceAvgUp)} · ${fmt(yb.priceAvgDn)}원</td></tr>
     <tr><td><b>고배당 구간 가격</b> 상한선 · 하한선</td><td class="r num"><b>${fmt(yb.priceAtHi)}</b> · ${fmt(yb.priceAtMax)}원</td></tr></tbody></table></div></div>
     ${p ? `<p class="small" style="margin:6px 0"><b class="${yb.priceAtHi >= p.close ? 'good' : ''}">${yb.priceAtHi >= p.close ? `현재가 ${fmt(p.close)}원이 이미 고배당 구간 안입니다(기준 가격보다 ${fmt((1 - p.close / yb.priceAtHi) * 100, 1)}% 낮음).` : `고배당 구간까지 현재가 ${fmt(p.close)}원에서 ${fmt((1 - yb.priceAtHi / p.close) * 100, 1)}% 더 내려가야 합니다.`}</b></p>` : ''}

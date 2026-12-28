@@ -171,6 +171,14 @@ b.good{color:var(--green)}b.warn{color:var(--amber)}.v.good{color:var(--green)}.
 .calm ul{list-style:none;margin:0;padding:0}.calm li{display:flex;flex-direction:column;padding:5px 0;border-bottom:1px solid var(--line)}.calm li:last-child{border:0}
 details.notice summary{cursor:pointer}
 .concept{margin:0 0 8px}.concept .eyebrow{font-size:13px;font-weight:700;color:var(--green)}.concept h2{margin:4px 0 12px}.concept a{color:var(--green);font-weight:700}
+.dfgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:14px}
+.dfg{border:1px solid var(--line);border-radius:12px;padding:8px 12px 12px;margin:0;min-width:0}
+.dfg legend{font-weight:700;font-size:14px;padding:0 4px}
+.dfg label{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px;align-items:center;margin:6px 0 0;font-size:14px}
+.dfg select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:36px;width:100%}
+.dfchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.chip{min-height:30px;padding:2px 10px;font-size:13px;border-radius:999px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+#dPresets button.on{border-color:var(--green);color:var(--green)}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -205,7 +213,7 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
       <div class="row"><button type="button" class="ghost" id="f70">바닥 국면 · 70점 이상</button><button type="button" class="ghost" id="fCand">바닥 국면 전체</button><button type="button" class="ghost" id="fAll">전체</button></div></div>
     <p class="small muted" id="lNote" style="margin:8px 0 0">종목 시세를 불러오는 중…</p>
     <div class="scroll" style="margin-top:12px"><table class="tbl stack" id="tbl">
-      <thead><tr><th>순위</th><th>종목</th><th>찐바닥 점수</th><th>단계</th><th class="r">종가</th><th class="r">고점 대비</th><th class="r">RSI</th><th>신호</th></tr></thead>
+      <thead><tr><th>순위</th><th>종목</th><th>찐바닥 점수</th><th>단계</th><th class="r">종가</th><th class="r">고점 대비</th><th class="r">RSI</th><th class="r">배당수익률<br><span class="small muted">주당배당금 ÷ 종가</span></th><th>신호</th></tr></thead>
       <tbody id="rows"></tbody></table></div>
     <p class="small muted"><b>상승 수익</b>을 노리는 목록입니다. 크게 빠진 뒤 바닥 신호가 겹치기 시작한 종목을 찐바닥 점수 순으로 보여 줍니다. 배당까지 함께 받으려면 '찐바닥 배당주' 탭을 보세요. 기본은 바닥 국면이면서 70점 이상인 종목만 보여 줍니다. 점수 = 가이드 6개 기술적 신호 가중합(투매 15 · 과매도 10 · 다이버전스 20 · 저점 상승 20 · 20일선 회복 15 · 상승일 거래량 15) + 낙폭 가산점 최대 5. 바닥 국면(과매도·투매·고점 대비 -20% 이상)이 아니면 30%만 인정합니다. 종목명을 누르면 분석 화면으로 불러옵니다.</p>
   </section>
@@ -226,27 +234,20 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
     <div id="dFilters">
       <div class="dvctl">
         <div class="row" id="dKind" role="group" aria-label="종류"><button type="button" class="ghost on" data-k="">전체</button><button type="button" class="ghost" data-k="보통주">보통주</button><button type="button" class="ghost" data-k="우선주">우선주</button><button type="button" class="ghost" data-k="리츠·인프라">리츠·인프라</button></div>
-        <div class="row" id="dMin" role="group" aria-label="최소 배당수익률"><button type="button" class="ghost on" data-m="0">수익률 전체</button><button type="button" class="ghost" data-m="3">3% 이상</button><button type="button" class="ghost" data-m="5">5% 이상</button></div>
+        <div class="row" id="dPresets" role="group" aria-label="빠른 조건"><span class="small muted">빠른 조건</span>
+          <button type="button" class="ghost" data-p="long">오래 배당 + 바닥</button><button type="button" class="ghost" data-p="zone">고배당 구간 진입</button><button type="button" class="ghost" data-p="grow">배당 성장주</button><button type="button" class="ghost" data-p="cash">분기·월배당 고수익</button><button type="button" class="ghost" data-p="safe">재무 탄탄</button></div>
       </div>
+      <div class="dfgroups" id="dGroups"></div>
       <div class="dvctl">
-        <label for="dHist" style="margin:0">연속 배당</label><select id="dHist"><option value="0">전체</option><option value="5">5년 이상</option><option value="10" selected>10년 이상</option><option value="15">15년 이상</option><option value="20">20년 이상</option></select>
-        <label for="dBot" style="margin:0">찐바닥</label><select id="dBot"><option value="-1">전체</option><option value="20">관찰 필요 이상(20+)</option><option value="45">바닥 형성 중 이상(45+)</option><option value="70">강한 바닥 신호(70+)</option></select>
-        <label for="dBand" style="margin:0">가격 매력</label><select id="dBand"><option value="-1">전체</option><option value="50">수익률 5년 평균 이상</option><option value="70">5년 중 상위 30%</option><option value="90">5년 중 상위 10%</option></select>
-        <label for="dStab" style="margin:0">안정성</label><select id="dStab"><option value="0">전체</option><option value="50">50점 이상</option><option value="65">65점 이상</option><option value="80">80점 이상</option></select>
-        <label for="dPay" style="margin:0">배당성향</label><select id="dPay"><option value="">전체</option><option value="60">60% 이하</option><option value="40">40% 이하</option></select>
-      </div>
-      <div class="dvctl">
-        <label for="dInd" style="margin:0">업종</label><select id="dInd"><option value="">전체</option></select>
-        <label for="dMkt" style="margin:0">시장</label><select id="dMkt"><option value="">전체</option><option>KOSPI</option><option>KOSDAQ</option><option>KONEX</option></select>
-        <label for="dCap" style="margin:0">시가총액</label><select id="dCap"><option value="0">전체</option><option value="1000">1,000억 이상</option><option value="10000">1조 이상</option><option value="100000">10조 이상</option></select>
-        <label for="dFreq" style="margin:0">주기</label><select id="dFreq"><option value="">전체</option><option value="q">분기 이상</option><option value="h">반기 이상</option></select>
-        <label for="dSort" style="margin:0">정렬</label><select id="dSort"><option value="hist">배당 이력 긴 순</option><option value="yield">배당수익률</option><option value="buy">저가 매수 점수</option><option value="bottom">찐바닥 점수</option><option value="band">가격 매력(수익률 밴드)</option><option value="stab">배당 안정성</option><option value="cns">예상 배당수익률</option><option value="payout">배당성향 낮은 순</option><option value="cagr">3년 배당 성장률</option><option value="low52">52주 저점에 가까운 순</option><option value="mcap">시가총액</option></select>
+        <label for="dSort" style="margin:0">정렬</label><select id="dSort"><option value="hist">배당 이력 긴 순</option><option value="yield">배당수익률</option><option value="buy">저가 매수 점수</option><option value="bottom">찐바닥 점수</option><option value="band">가격 매력(수익률 밴드)</option><option value="gap">고배당 구간 가격까지 여유</option><option value="stab">배당 안정성</option><option value="cns">예상 배당수익률</option><option value="payout">배당성향 낮은 순</option><option value="cagr">3년 배당 성장률</option><option value="roe">ROE</option><option value="pbr">PBR 낮은 순</option><option value="low52">52주 저점에 가까운 순</option><option value="ex">다음 배당락 빠른 순</option><option value="freq">배당 주기(월배당 먼저)</option><option value="mcap">시가총액</option></select>
         <input type="search" id="dQ" placeholder="종목명·코드 검색" aria-label="종목 검색">
+        <button type="button" class="ghost" id="dReset">조건 초기화</button>
       </div>
+      <div class="dfchips" id="dChips" aria-live="polite"></div>
     </div>
     <div id="dListWrap">
       <div class="scroll" style="margin-top:12px"><table class="tbl stack dvtbl">
-        <thead><tr><th>순위</th><th>종목</th><th class="r">연속 배당</th><th>배당수익률</th><th>가격 매력<br><span class="small muted">5년 수익률 밴드</span></th><th class="r">찐바닥</th><th class="r">안정성</th><th class="r">배당성향</th><th>다음 배당락<br><span class="small muted">예상</span></th><th>52주 위치</th><th class="r">시가총액</th></tr></thead>
+        <thead><tr><th>순위</th><th>종목</th><th class="r">연속 배당</th><th>배당수익률<br><span class="small muted">주당배당금 ÷ 현재가</span></th><th>가격 매력<br><span class="small muted">5년 수익률 밴드</span></th><th class="r">찐바닥</th><th class="r">안정성</th><th class="r">배당성향</th><th>다음 배당락<br><span class="small muted">예상</span></th><th>52주 위치</th><th class="r">시가총액</th></tr></thead>
         <tbody id="dRows"><tr><td colspan="11" class="muted">배당 데이터를 불러오는 중…</td></tr></tbody></table></div>
       <div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="ghost" id="dMore" hidden>더 보기</button></div>
     </div>
@@ -1335,8 +1336,20 @@ function goAnalyze(toChart) {
   else scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// 배당금 기반 현재가 수익률 = 최근 주당배당금(네이버, 특별배당 의심이면 전년 배당) ÷ 현재가
+function curYield(code, close) {
+  const x = divData?.stocks.find((s) => s.code === code); if (!x || !close) return null;
+  const dps = x.special ? x.years[2] : x.dps;
+  return { x, dps, y: Math.round((dps / close) * 10000) / 100 };
+}
+function curYieldCell(code, close) {
+  if (!divData) return '<span class="small muted">…</span>';
+  const c = curYield(code, close);
+  return c ? `<b>${dpct(c.y)}</b><span class="code">주당 ${fmt(c.dps)}원${c.x.histYears ? ` · ${c.x.histYears}년` : ''}</span>` : '<span class="small muted">무배당</span>';
+}
 function renderList() {
   if (!screen) return;
+  if (!divData) divReady().then((d) => d && renderList());
   const items = screen.stocks.filter((x) => filter === 'all' || (x.bottomContext && (filter === 'ctx' || x.score >= 70)));
   for (const [id, f] of [['f70', 'top'], ['fCand', 'ctx'], ['fAll', 'all']]) $(id).className = 'ghost' + (filter === f ? ' on' : '');
   $('lTitle').textContent = `${{ top: '바닥 국면 · 70점 이상', ctx: '바닥 국면 종목', all: '전체 종목' }[filter]} ${items.length}개`;
@@ -1349,6 +1362,7 @@ function renderList() {
     <td data-l="종가" class="r num">${fmt(x.close)}</td>
     <td data-l="고점 대비" class="r num">${fmt(x.drawdownPct, 1)}%</td>
     <td data-l="RSI" class="r num">${fmt(x.rsi, 0)}</td>
+    <td data-l="배당수익률" class="r num">${curYieldCell(x.code, x.close)}</td>
     <td data-l="신호"><span class="dots" title="${SIG_ORDER.map((k) => LABEL[k] + (x.signals[k] ? ' ○' : ' ×')).join(', ')}">${SIG_ORDER.map((k) => `<span class="dot ${x.signals[k] ? 'on' : ''}"></span>`).join('')}</span></td>
   </tr>`).join('');
 }
@@ -1381,7 +1395,7 @@ fetch('screen.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) 
 }).catch(() => { $('lNote').textContent = '종목 리스트를 불러오지 못했습니다.'; });
 
 /* 국내 배당주 전체 (scripts/dividends.mjs + scripts/charts-dividends.mjs 가 만든 dividends.json) */
-let divData = null, dvKind = '', dvMin = 0, dvOpen = null, dvShow = 100, dvView = 'list';
+let divData = null, dvKind = '', dvOpen = null, dvShow = 100, dvView = 'list';
 let divPromise = null;
 function divReady() {
   divPromise ??= fetch('dividends.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { divData = d; initDivFilters(); return d; }).catch(() => { divPromise = null; return null; });
@@ -1406,24 +1420,84 @@ function dvTags(x) {
     + (x.payout === -1 ? '<span class="tag w" title="최근 결산 EPS 가 적자인데 배당했습니다">적자 배당</span>' : '')
     + (isCheck(x) ? '<span class="tag w" title="수익률이 비정상적으로 높습니다">확인 필요</span>' : '');
 }
+/* 상세 필터: 그룹별 조건표. 각 조건 = [id, 이름, [[값, 표시]...], 검사 함수(x, 값), 기본값] */
+const lastAct = (x, k) => { const f = x.fin; if (!f) return null; for (let i = f.periods.length - 1; i >= 0; i--) if (!f.periods[i][1] && f.rows[k]?.[i] != null) return f.rows[k][i]; return null; };
+const actEps = (x) => (x.fin ? (x.fin.rows.eps || []).filter((v, k) => v != null && !x.fin.periods[k][1]) : []);
+const cnsEps = (x) => { const i = x.fin ? x.fin.periods.findIndex((p) => p[1]) : -1; return i >= 0 ? x.fin.rows.eps?.[i] ?? null : null; };
+const exMonthNext = (x) => { const e = nextEx(x); return e ? Number(e[0].slice(5, 7)) : null; };
+const zoneGap = (x) => (x.yb && x.pos52 ? (x.yb.priceAtHi / x.pos52.close - 1) * 100 : null); // + 면 이미 고배당 구간
+const DF = [
+  ['배당 이력', [
+    ['dHist', '연속 배당', [['0', '전체'], ['5', '5년 이상'], ['10', '10년 이상'], ['15', '15년 이상'], ['20', '20년 이상'], ['25', '25년 이상']], (x, v) => (x.histYears ?? 0) >= +v, '10'],
+    ['dStreak', '최근 유지·증가', [['0', '전체'], ['1', '1년 이상'], ['2', '2년 이상'], ['3', '3년 연속']], (x, v) => x.streak >= +v, '0'],
+    ['dGrow', '3년 배당 성장', [['', '전체'], ['0', '줄지 않음(0% 이상)'], ['5', '연 5% 이상'], ['10', '연 10% 이상'], ['-0.01', '감소한 종목만']], (x, v) => (+v < 0 ? x.cagr3 != null && x.cagr3 < 0 : x.cagr3 != null && x.cagr3 >= +v), ''],
+    ['dFreq', '배당 주기', [['', '전체'], ['m', '월배당'], ['q', '분기 이상(분기·월)'], ['qo', '분기배당'], ['h', '반기 이상(반기·분기·월)'], ['ho', '반기배당'], ['y', '연 1회']], (x, v) => ({ m: ['월배당'], q: ['월배당', '분기배당'], qo: ['분기배당'], h: ['월배당', '분기배당', '반기배당'], ho: ['반기배당'], y: ['연 1회'] })[v].includes(x.freq), ''],
+    ['dOne', '일회성 배당', [['', '포함'], ['ex', '특별배당·첫 배당 제외']], (x) => !x.special && !x.firstTime, ''],
+  ]],
+  ['수익률 · 가격', [
+    ['dMinY', '배당수익률', [['0', '전체'], ['2', '2% 이상'], ['3', '3% 이상'], ['4', '4% 이상'], ['5', '5% 이상'], ['6', '6% 이상'], ['8', '8% 이상'], ['x15', '15% 초과(확인 필요) 제외']], (x, v) => (v === 'x15' ? !isCheck(x) : x.regYieldPct >= +v), '0'],
+    ['dCnsY', '예상 배당수익률', [['', '전체'], ['3', '3% 이상'], ['4', '4% 이상'], ['5', '5% 이상'], ['up', '올해보다 늘어날 예상']], (x, v) => (v === 'up' ? x.cnsDps != null && x.cnsDps > x.dps : (x.cnsYieldPct ?? 0) >= +v), ''],
+    ['dBand', '가격 매력', [['-1', '전체'], ['50', '수익률 5년 평균 이상'], ['70', '5년 중 상위 30%'], ['90', '5년 중 상위 10%']], (x, v) => (x.yb?.pct ?? -1) >= +v, '-1'],
+    ['dZone', '고배당 구간 가격', [['', '전체'], ['in', '이미 구간 안(현재가 ≤ 기준가)'], ['10', '구간까지 10% 이내'], ['20', '구간까지 20% 이내']], (x, v) => { const g = zoneGap(x); return g != null && (v === 'in' ? g >= 0 : g >= -+v); }, ''],
+    ['dPos', '52주 위치', [['', '전체'], ['33', '하단 1/3'], ['l10', '저점 +10% 이내'], ['l20', '저점 +20% 이내'], ['h30', '고점 -30% 이하']], (x, v) => { const p = x.pos52; if (!p) return false; return v === '33' ? p.pos <= 33 : v === 'l10' ? p.fromLowPct <= 10 : v === 'l20' ? p.fromLowPct <= 20 : p.fromHighPct <= -30; }, ''],
+  ]],
+  ['바닥 확인', [
+    ['dBot', '찐바닥 점수', [['-1', '전체'], ['20', '관찰 필요 이상(20+)'], ['45', '바닥 형성 중 이상(45+)'], ['70', '강한 바닥 신호(70+)']], (x, v) => (x.bottom?.score ?? -1) >= +v, '-1'],
+    ['dCtx', '하락 국면', [['', '전체'], ['y', '하락 국면 종목만']], (x) => !!x.bottom?.context, ''],
+    ['dRsi', 'RSI', [['', '전체'], ['30', '30 이하(과매도)'], ['40', '40 이하'], ['50', '50 이하']], (x, v) => x.bottom?.rsi != null && x.bottom.rsi <= +v, ''],
+    ['dSig', '바닥 신호 개수', [['', '전체'], ['2', '2개 이상'], ['3', '3개 이상'], ['4', '4개 이상'], ['5', '5개 이상']], (x, v) => Object.values(x.bottom?.signals || {}).filter((z) => z === true).length >= +v, ''],
+    ['dDd', '고점 대비 낙폭', [['', '전체'], ['10', '-10% 이상'], ['20', '-20% 이상'], ['30', '-30% 이상'], ['40', '-40% 이상']], (x, v) => x.bottom?.dd != null && x.bottom.dd <= -+v, ''],
+  ]],
+  ['배당 안정성 · 실적', [
+    ['dStab', '안정성 점수', [['0', '전체'], ['50', '50점 이상'], ['65', '65점 이상'], ['80', '80점 이상'], ['90', '90점 이상']], (x, v) => (x.stab ?? 0) >= +v, '0'],
+    ['dPay', '배당성향', [['', '전체'], ['40', '40% 이하'], ['60', '60% 이하'], ['80', '80% 이하'], ['ok', '적자 배당·100% 초과 제외']], (x, v) => (v === 'ok' ? x.payout != null && x.payout > 0 && x.payout <= 100 : x.payout != null && x.payout > 0 && x.payout <= +v), ''],
+    ['dEps', '이익', [['', '전체'], ['pos', '최근 3년 모두 흑자'], ['up', '3년 전보다 EPS 증가'], ['cns', '컨센서스 EPS 증가 예상']], (x, v) => { const e = actEps(x); return v === 'pos' ? e.length > 0 && e.every((z) => z > 0) : v === 'up' ? e.length > 1 && e.at(-1) > e[0] : cnsEps(x) != null && e.length > 0 && cnsEps(x) > e.at(-1); }, ''],
+    ['dRoe', 'ROE', [['', '전체'], ['5', '5% 이상'], ['8', '8% 이상'], ['10', '10% 이상'], ['15', '15% 이상']], (x, v) => (lastAct(x, 'roe') ?? -1e9) >= +v, ''],
+    ['dDebt', '부채비율', [['', '전체'], ['50', '50% 이하'], ['100', '100% 이하'], ['200', '200% 이하']], (x, v) => { const d = lastAct(x, 'debt'); return d != null && d <= +v; }, ''],
+    ['dPer', 'PER', [['', '전체'], ['8', '8배 이하'], ['10', '10배 이하'], ['15', '15배 이하']], (x, v) => x.per != null && x.per > 0 && x.per <= +v, ''],
+    ['dPbr', 'PBR', [['', '전체'], ['0.5', '0.5배 이하'], ['0.8', '0.8배 이하'], ['1', '1배 이하']], (x, v) => x.pbr != null && x.pbr > 0 && x.pbr <= +v, ''],
+  ]],
+  ['종목 · 일정', [
+    ['dInd', '업종', [['', '전체']], (x, v) => x.industry === v, ''],
+    ['dMkt', '시장', [['', '전체'], ['KOSPI', '코스피'], ['KOSDAQ', '코스닥'], ['KONEX', '코넥스']], (x, v) => x.market === v, ''],
+    ['dCap', '시가총액', [['0', '전체'], ['s', '5,000억 미만'], ...Array.from({ length: 10 }, (_, i) => { const v = (i + 1) * 5000; return [String(v), `${v >= 10000 ? `${fmt(v / 10000, 1)}조` : '5,000억'} 이상`]; }), ['100000', '10조 이상'], ['500000', '50조 이상']], (x, v) => (v === 's' ? (x.mcap ?? 0) < 5000 : (x.mcap ?? 0) >= +v), '0'],
+    ['dExM', '다음 배당락 달', [['', '전체'], ['soon', '앞으로 3개월 안'], ...Array.from({ length: 12 }, (_, i) => [String(i + 1), `${i + 1}월`])], (x, v) => { const e = nextEx(x); if (!e) return false; if (v === 'soon') { const d = new Date(divData.asOf + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + 3); return e[0] <= d.toISOString().slice(0, 10); } return exMonthNext(x) === +v; }, ''],
+  ]],
+];
+const DFI = Object.fromEntries(DF.flatMap(([, L]) => L).map((f) => [f[0], f]));
+const PRESETS = {
+  long: { dHist: '20', dBot: '45', dOne: 'ex', dSort: 'buy' },
+  zone: { dHist: '10', dZone: 'in', dStab: '65', dSort: 'gap' },
+  grow: { dHist: '10', dStreak: '3', dGrow: '5', dPay: '60', dSort: 'cagr' },
+  cash: { dHist: '5', dFreq: 'q', dMinY: '4', dOne: 'ex', dSort: 'yield' },
+  safe: { dHist: '10', dEps: 'pos', dDebt: '100', dPay: 'ok', dStab: '80', dSort: 'stab' },
+};
 function initDivFilters() {
+  $('dGroups').innerHTML = DF.map(([g, L]) => `<fieldset class="dfg"><legend>${esc(g)}</legend>${L.map(([id, l, opts, , def]) => `<label for="${id}"><span>${esc(l)}</span><select id="${id}">${opts.map(([v, t]) => `<option value="${esc(v)}"${v === def ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`).join('')}</fieldset>`).join('');
   const inds = [...new Set(divData.stocks.map((x) => x.industry).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
   $('dInd').innerHTML = '<option value="">전체</option>' + inds.map((i) => `<option>${esc(i)}</option>`).join('');
+  for (const id of Object.keys(DFI)) $(id).addEventListener('change', () => { dvView === 'pf' || dvReset(); });
+}
+function dfReset(over = {}) {
+  for (const [id, f] of Object.entries(DFI)) $(id).value = over[id] ?? f[4];
+  $('dSort').value = over.dSort ?? 'hist';
 }
 const fv = (id) => $(id).value;
 function dvFiltered(ignoreSearch = false) {
-  const q = ignoreSearch ? '' : fv('dQ').trim().toLowerCase(), f = fv('dFreq'), mk = fv('dMkt'), mc = Number(fv('dCap')), ind = fv('dInd');
-  const hy = Number(fv('dHist')), bt = Number(fv('dBot')), bd = Number(fv('dBand')), sb = Number(fv('dStab')), py = fv('dPay') ? Number(fv('dPay')) : null;
-  return divData.stocks.filter((x) => (!dvKind || x.kind === dvKind) && x.regYieldPct >= dvMin && (!mk || x.market === mk) && (!mc || (x.mcap ?? 0) >= mc) && (!ind || x.industry === ind)
-    && (!hy || (x.histYears ?? 0) >= hy) && (bt < 0 || (x.bottom?.score ?? -1) >= bt) && (bd < 0 || (x.yb?.pct ?? -1) >= bd) && (!sb || (x.stab ?? 0) >= sb)
-    && (py == null || (x.payout != null && x.payout > 0 && x.payout <= py))
-    && (!f || (f === 'q' ? ['분기배당', '월배당'] : ['분기배당', '월배당', '반기배당']).includes(x.freq))
+  const q = ignoreSearch ? '' : fv('dQ').trim().toLowerCase();
+  const act = Object.values(DFI).filter(([id, , opts]) => fv(id) !== opts[0][0]); // 첫 번째 선택지 = 조건 없음
+  return divData.stocks.filter((x) => (!dvKind || x.kind === dvKind) && act.every(([id, , , test]) => test(x, fv(id)))
     && (!q || x.name.toLowerCase().includes(q) || x.code.toLowerCase().includes(q)));
+}
+function renderChips() {
+  const on = Object.values(DFI).filter(([id, , opts]) => fv(id) !== opts[0][0]);
+  $('dChips').innerHTML = on.length || dvKind ? `<span class="small muted">적용 중</span>${dvKind ? `<button type="button" class="chip" data-kind="">${esc(dvKind)} ✕</button>` : ''}${on.map(([id, l]) => `<button type="button" class="chip" data-clr="${id}" aria-label="${esc(l)} 조건 지우기">${esc(l)}: ${esc($(id).selectedOptions[0]?.textContent ?? '')} ✕</button>`).join('')}` : '<span class="small muted">적용 중인 조건 없음 · 배당을 주는 모든 종목</span>';
 }
 function dvSorted(items) {
   const so = fv('dSort');
   const key = { hist: (x) => (x.histYears ?? -1) * 1e4 + (x.bottom?.score ?? 0) * 10 + (x.yb?.pct ?? 0) / 10, yield: (x) => x.regYieldPct, buy: (x) => x.buyScore ?? -1, bottom: (x) => x.bottom?.score ?? -1, band: (x) => x.yb?.pct ?? -1,
     stab: (x) => x.stab ?? -1, cns: (x) => x.cnsYieldPct ?? -1, payout: (x) => (x.payout > 0 ? -x.payout : -1e9), cagr: (x) => x.cagr3 ?? -999,
+    gap: (x) => zoneGap(x) ?? -1e9, roe: (x) => lastAct(x, 'roe') ?? -1e9, pbr: (x) => (x.pbr > 0 ? -x.pbr : -1e9), ex: (x) => { const e = nextEx(x); return e ? -Date.parse(e[0]) : -1e15; }, freq: (x) => ({ 월배당: 4, 분기배당: 3, 반기배당: 2, '연 1회': 1 })[x.freq] * 1e4 + x.regYieldPct || 0,
     low52: (x) => (x.pos52?.pos == null ? -1e9 : -x.pos52.pos), mcap: (x) => x.mcap ?? -1 }[so];
   const sink = so === 'yield' || so === 'cns' ? isCheck : () => false; // 수익률 순에서만 이상치를 뒤로 보낸다
   return items.sort((a, b) => sink(a) - sink(b) || key(b) - key(a));
@@ -1441,7 +1515,7 @@ function renderDividends() {
   if (!divData) return;
   for (const b of $('dView').children) { const on = b.dataset.v === dvView; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }
   for (const b of $('dKind').children) b.classList.toggle('on', b.dataset.k === dvKind);
-  for (const b of $('dMin').children) b.classList.toggle('on', Number(b.dataset.m) === dvMin);
+  renderChips();
   $('dAsOf').textContent = `${divData.asOf} 수집 · 자동 갱신되지 않는 스냅샷`;
   $('dFilters').hidden = dvView === 'pf';
   $('dListWrap').hidden = !(dvView === 'list' || dvView === 'buy');
@@ -1457,7 +1531,7 @@ function renderDividends() {
   if (dvView === 'cal') { $('dTitle').textContent = '배당 캘린더'; return renderCal(items); }
   if (dvView === 'ind') { $('dTitle').textContent = '업종별 배당'; return renderInd(items); }
   $('dTitle').textContent = dvView === 'buy' ? `저가 매수 후보 ${fmt(items.length)}개` : `찐바닥 배당주 ${fmt(items.length)}개`;
-  if (dvView === 'buy') $('dBuyNote').innerHTML = `<b>저가 매수 후보</b> = 연속 배당 10년 이상 + 찐바닥 45점 이상(바닥 형성 중) + 배당수익률이 지난 5년 평균 이상(가격이 평소보다 쌈) + 배당 안정성 50점 이상. 저가 매수 점수(찐바닥 40% · 가격 매력 30% · 안정성 30%) 순입니다. 위 조건은 아래 필터로 바꿀 수 있습니다. 바닥 신호는 확률일 뿐이니 분할 매수와 손절 기준을 먼저 정하세요.`;
+  if (dvView === 'buy') $('dBuyNote').innerHTML = `<b>저가 매수 후보</b> = 연속 배당 10년 이상 + 찐바닥 45점 이상(바닥 형성 중) + 배당수익률이 지난 5년 평균 이상(가격이 평소보다 쌈) + 배당 안정성 50점 이상. 저가 매수 점수(찐바닥 40% · 가격 매력 30% · 안정성 30%) 순입니다. 조건은 아래 상세 필터로 바꿀 수 있습니다. 바닥 신호는 확률일 뿐이니 분할 매수와 손절 기준을 먼저 정하세요.`;
   const shown = items.slice(0, dvShow), ymax = Math.max(8, ...shown.filter((x) => !isCheck(x)).map((x) => x.regYieldPct));
   $('dRows').innerHTML = shown.length ? shown.map((x, i) => {
     const ne = nextEx(x), b = x.bottom;
@@ -1465,7 +1539,7 @@ function renderDividends() {
       <td class="rank">${i + 1}</td>
       <td data-l="종목"><button type="button" class="stock" data-dv="${esc(x.code)}" aria-expanded="${dvOpen === x.code}">${esc(x.name)}</button>${x.chart ? `<button type="button" class="ghost chartbtn" data-chart="${esc(x.code)}" aria-label="${esc(x.name)} 기술적 차트 보기">차트</button>` : ''}<span class="code">${esc(x.code)} · ${esc(x.market)} · ${esc(x.industry ?? '')} <span class="tag k">${esc(x.kind)}</span></span><span class="code">현재가 ${fmt(x.price)}원</span></td>
       <td data-l="연속 배당" class="r num"><b class="${x.histYears >= 20 ? 'good' : x.histYears >= 10 ? 'warn' : ''}">${histLabel(x.histYears)}</b>${x.streak ? `<span class="code">최근 ${x.streak}년 유지·증가</span>` : ''}</td>
-      <td data-l="배당수익률"><div class="yl"><b>${dpct(x.regYieldPct)}</b>${bar(Math.min(100, (x.regYieldPct / ymax) * 100))}</div><span class="small muted">주당 ${fmt(x.dps)}원 · ${esc(x.freq ?? '주기 미상')}${x.cnsYieldPct ? ` · 예상 ${dpct(x.cnsYieldPct)}` : ''}</span>${x.special ? `<br><span class="small muted">최근 배당 포함 ${dpct(x.yieldPct)}</span>` : ''}${dvTags(x)}</td>
+      <td data-l="배당수익률"><div class="yl"><b>${dpct(x.regYieldPct)}</b>${bar(Math.min(100, (x.regYieldPct / ymax) * 100))}</div><span class="small muted">주당 ${fmt(x.special ? x.years[2] : x.dps)}원 ÷ 현재가 ${fmt(x.price)}원 · ${esc(x.freq ?? '주기 미상')}${x.cnsYieldPct ? ` · 예상 ${dpct(x.cnsYieldPct)}` : ''}</span>${x.special ? `<br><span class="small muted">최근 배당 포함 ${dpct(x.yieldPct)}</span>` : ''}${dvTags(x)}</td>
       <td data-l="가격 매력">${bandMini(x.yb)}</td>
       <td data-l="찐바닥" class="r num">${b ? `<b class="${scoreTone(b.score)}">${b.score}</b><span class="code">${esc(b.grade)}</span>` : '-'}</td>
       <td data-l="안정성" class="r num"><b class="${scoreTone(x.stab, 80, 60)}">${x.stab ?? '-'}</b></td>
@@ -1473,7 +1547,7 @@ function renderDividends() {
       <td data-l="다음 배당락" class="small num">${ne ? `${esc(ne[0])}<span class="code">${fmt(ne[1], 0)}원 예상</span>` : '-'}</td>
       <td data-l="52주 위치">${pos52Mini(x.pos52)}</td>
       <td data-l="시가총액" class="r num">${cap(x.mcap)}</td></tr>${dvOpen === x.code ? `<tr class="dvd"><td colspan="11">${dvDetail(x)}</td></tr>` : ''}`;
-  }).join('') : '<tr><td colspan="11" class="muted">조건에 맞는 종목이 없습니다. 위 조건을 넓혀 보세요.</td></tr>';
+  }).join('') : `<tr><td colspan="11" class="muted">${fv('dFreq') === 'm' ? '국내 상장 개별 종목 중에는 지금 데이터 기준 월배당 종목이 없습니다(최근 1~2년 배당 횟수 기준 최대 분기배당 49개). 월배당은 주로 ETF·일부 해외 리츠에서 나옵니다. 주기를 "분기 이상"으로 바꿔 보세요.' : '조건에 맞는 종목이 없습니다. 위 조건을 넓혀 보세요.'}</td></tr>`;
   $('dMore').hidden = items.length <= dvShow;
   $('dMore').textContent = `더 보기 (${fmt(Math.min(dvShow, items.length))} / ${fmt(items.length)})`;
 }
@@ -1602,13 +1676,13 @@ function renderPf() {
 $('dPf').addEventListener('change', (e) => { const q = e.target.closest('[data-qty]'); if (!q) return; const z = pfLoad().find((v) => v.code === q.dataset.qty); if (z) { z.qty = Math.max(0, Math.round(Number(q.value) || 0)); pfSave(); renderPf(); } });
 $('dPf').addEventListener('click', (e) => { const d = e.target.closest('[data-pfdel]'); if (d) { pfMem = pfLoad().filter((z) => z.code !== d.dataset.pfdel); pfSave(); renderPf(); } const g = e.target.closest('[data-goto]'); if (g) gotoStock(g.dataset.goto); });
 
-function gotoStock(code) { dvView = 'list'; $('dQ').value = code; for (const [id, v] of [['dHist', '0'], ['dBot', '-1'], ['dBand', '-1'], ['dStab', '0'], ['dPay', ''], ['dInd', ''], ['dMkt', ''], ['dCap', '0'], ['dFreq', '']]) $(id).value = v; dvKind = ''; dvMin = 0; dvOpen = code; dvShow = 100; renderDividends(); $('dTitle').scrollIntoView({ behavior: 'smooth' }); }
+function gotoStock(code) { dvView = 'list'; dfReset({ dHist: '0' }); $('dQ').value = code; dvKind = ''; dvOpen = code; dvShow = 100; renderDividends(); $('dTitle').scrollIntoView({ behavior: 'smooth' }); }
 const dvReset = () => { dvShow = 100; renderDividends(); };
 $('dView').addEventListener('click', (e) => {
   const b = e.target.closest('[data-v]'); if (!b) return;
   const was = dvView; dvView = b.dataset.v;
-  if (dvView === 'buy') { $('dHist').value = '10'; $('dBot').value = '45'; $('dBand').value = '50'; $('dStab').value = '50'; $('dSort').value = 'buy'; }
-  else if (was === 'buy') { $('dBot').value = '-1'; $('dBand').value = '-1'; $('dStab').value = '0'; $('dSort').value = 'hist'; }
+  if (dvView === 'buy') dfReset({ dHist: '10', dBot: '45', dBand: '50', dStab: '50', dSort: 'buy' });
+  else if (was === 'buy') dfReset();
   dvReset();
 });
 $('dCal').addEventListener('click', (e) => { const g = e.target.closest('[data-goto]'); if (g) gotoStock(g.dataset.goto); });
@@ -1642,8 +1716,10 @@ $('dRows').addEventListener('click', (e) => {
   dvOpen = dvOpen === b.dataset.dv ? null : b.dataset.dv; renderDividends();
 });
 $('dKind').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { dvKind = b.dataset.k; dvReset(); } });
-$('dMin').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { dvMin = Number(b.dataset.m); dvReset(); } });
-for (const id of ['dFreq', 'dSort', 'dMkt', 'dCap', 'dInd', 'dHist', 'dBot', 'dBand', 'dStab', 'dPay']) $(id).addEventListener('change', dvReset);
+$('dSort').addEventListener('change', dvReset);
+$('dReset').onclick = () => { dvKind = ''; $('dQ').value = ''; for (const b of $('dPresets').querySelectorAll('button')) b.classList.remove('on'); dfReset(); if (dvView === 'buy') dvView = 'list'; dvReset(); };
+$('dPresets').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; dfReset(PRESETS[b.dataset.p]); for (const z of $('dPresets').querySelectorAll('button')) z.classList.toggle('on', z === b); if (dvView !== 'cal' && dvView !== 'ind') dvView = 'list'; dvReset(); });
+$('dChips').addEventListener('click', (e) => { const c = e.target.closest('[data-clr]'); if (c) { $(c.dataset.clr).value = DFI[c.dataset.clr][2][0][0]; dvReset(); } if (e.target.closest('[data-kind]')) { dvKind = ''; dvReset(); } });
 $('dQ').addEventListener('input', dvReset);
 $('dMore').onclick = () => { dvShow += 200; renderDividends(); };
 

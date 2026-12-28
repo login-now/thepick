@@ -237,6 +237,7 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
       </div>
     </div>
     </details>
+    <div class="notice small" id="divBox" hidden style="margin-top:14px"></div>
     <div class="row" style="margin-top:14px">
       <button type="button" id="calc">신호 계산</button>
       <button type="button" id="ai" hidden>AI 분석팀 실행</button>
@@ -385,6 +386,7 @@ function calc() {
   const m = state.metrics;
   $('result').hidden = false;
   $('ai').hidden = !sample;
+  divReady().then(showDivBox);
   $('aiNote').textContent = sample ? '' : sampleChecked ? '이 화면에서는 AI 분석을 쓸 수 없습니다. claude.ai에서 열어 주세요.' : '';
   $('verdict').innerHTML = '';
   $('agentsWrap').hidden = true;
@@ -651,15 +653,17 @@ const AGENTS = [
   { id: 'flow', name: '수급·거래량 분석가', role: '투매 거래량, OBV, 상승일/하락일 거래량으로 매도세 소진과 매집 여부를 판단합니다. 거래량 없는 반등은 경계하세요.' },
   { id: 'bottom', name: '찐바닥 판정관', role: '가이드의 7가지 신호를 하나씩 판정합니다. bottomSignals 계산 결과를 출발점으로 삼고 경계선 신호는 "부분 충족"으로 두세요.', extra: '"signalChecks": [{"title": 신호 이름, "status": "충족"|"부분 충족"|"미충족"|"판단 불가", "comment": 한 줄 근거}] 7개를 추가하세요.' },
   { id: 'fundamental', name: '펀더멘털·이슈 분석가', role: '사용자 메모와 당신이 아는 이 종목·업종의 구조적 요인으로 하락 원인이 해소되는지 판단합니다. 당신의 지식에는 기준 시점이 있으니 최신 정보가 아님을 risks에 밝히고, 메모가 없으면 확인이 필요한 점검 항목을 keyPoints에 적으세요.' },
+  { id: 'dividend', name: '배당 분석가', role: '[데이터]의 배당 정보로 배당이 하락장에서 주가 하단을 받쳐 주는지 판단합니다. 현재가 기준 배당수익률이 과거보다 높아졌는지(가격 매력), 배당이 줄지 않고 이어졌는지(지속성), 특별배당·첫 배당처럼 반복되기 어려운 배당인지, 다음 배당락일 전후 수급을 봅니다. 배당수익률이 높아도 실적 악화로 배당이 깎이는 "배당 함정"을 경계하세요. 무배당 종목이면 배당이 하방을 지지하지 못한다고 쓰고, 배당 정보가 없으면 "판단 불가"로 두세요.', extra: '"dividendView": {"support": "강함"|"보통"|"약함"|"없음"|"판단 불가", "currentYieldPct": 숫자 또는 null, "sustainability": "높음"|"보통"|"낮음"|"판단 불가", "trapRisk": 한 줄, "exDateNote": 한 줄} 을 추가하세요.' },
   { id: 'risk', name: '리스크 매니저', role: '분할 매수 원칙에 따라 진입 계획, 손절가, 목표 구간을 설계합니다. 손절가는 직전 스윙 저점 하단으로, 손익비가 나쁘면 진입하지 말라고 쓰세요.', extra: '"entryPlan": [{"step": 문자열, "weightPct": 숫자, "priceZone": 문자열, "trigger": 문자열}], "stopLoss": 문자열, "targets": [문자열] 을 추가하세요.' },
 ];
 
 function guideText() {
   return [guide.title, ...guide.intro, '가짜 바닥:', ...guide.fakeBottoms.map((f) => `- ${f.title}: ${f.desc}`), '찐 바닥 7가지 신호:', ...guide.signals.map((s) => `- ${s.title}: ${s.desc} (기준: ${s.check})`), '단계별 대응:', ...guide.stages.map((s) => `- ${s.name}: ${s.condition} → ${s.action}`), '원칙:', ...guide.rules.map((r) => `- ${r}`)].join('\n');
 }
+let runDiv = null; // AI 실행 때 고정한 배당 스냅샷
 function dataText() {
   const recent = state.candles.slice(-30).map((c) => [c.date, c.open, c.high, c.low, c.close, c.volume].join(','));
-  return `종목: ${state.name}\n사용자 메모: ${$('memo').value.trim() || '(없음)'}\n\n계산된 지표(JSON):\n${JSON.stringify(state.metrics)}\n\n최근 30거래일(date,open,high,low,close,volume):\n${recent.join('\n')}`;
+  return `종목: ${state.name}\n사용자 메모: ${$('memo').value.trim() || '(없음)'}\n\n계산된 지표(JSON):\n${JSON.stringify(state.metrics)}\n\n${divText(runDiv)}\n\n최근 30거래일(date,open,high,low,close,volume):\n${recent.join('\n')}`;
 }
 const BASE = (who, role, extra = '') => `당신은 한국 개인투자자를 돕는 주식 분석팀의 "${who}"입니다. ${role}
 판단 기준은 아래 '찐 바닥 포착 가이드'이며 그 용어를 그대로 씁니다. 주어진 데이터에 없는 수치는 지어내지 말고, 매수·매도를 단정적으로 권유하지 말고 조건부로 표현하세요. 한국어로 답합니다.
@@ -678,10 +682,14 @@ function renderAgent(a, r) {
   el.querySelector('[data-s]').outerHTML = `<span class="pill ${tone(r.verdict)}">${esc(r.verdict)}</span>`;
   let extra = '';
   if (Array.isArray(r.signalChecks)) extra += `<div class="k">7가지 신호</div><ul class="checks">${r.signalChecks.map((s) => `<li><span class="dot ${s.status === '충족' ? 'on' : s.status === '부분 충족' ? 'half' : s.status === '판단 불가' ? 'na' : ''}"></span><span><b>${esc(s.title)}</b> · ${esc(s.comment)}</span></li>`).join('')}</ul>`;
+  if (r.dividendView && typeof r.dividendView === 'object') extra += dvViewHtml(r.dividendView);
   if (Array.isArray(r.entryPlan)) extra += `<div class="k">분할 진입</div><ul>${r.entryPlan.map((p) => `<li><b>${esc(p.step)}</b> ${esc(fmt(p.weightPct))}% · ${esc(p.priceZone)} — ${esc(p.trigger)}</li>`).join('')}</ul><div class="k">손절</div><div class="small">${esc(r.stopLoss)}</div><div class="k">목표</div>${list(r.targets)}`;
   const b = el.querySelector('[data-b]');
   b.className = '';
   b.innerHTML = `<div class="small muted">바닥 점수 <span class="num">${esc(fmt(r.score))}</span></div>${bar(r.score)}<p style="margin:6px 0">${esc(r.summary)}</p><div class="k">근거</div>${list(r.keyPoints)}${extra}<div class="k">반대 시나리오</div>${list(r.risks)}`;
+}
+function dvViewHtml(v) {
+  return `<div class="k">배당 판단</div><ul><li>하방 지지 <b>${esc(v.support ?? '-')}</b> · 지속성 <b>${esc(v.sustainability ?? '-')}</b>${v.currentYieldPct != null ? ` · 현재가 기준 수익률 <b>${esc(fmt(v.currentYieldPct, 2))}%</b>` : ''}</li>${v.trapRisk ? `<li>배당 함정: ${esc(v.trapRisk)}</li>` : ''}${v.exDateNote ? `<li>배당락: ${esc(v.exDateNote)}</li>` : ''}</ul>`;
 }
 function failAgent(a, msg) {
   const el = $('ag-' + a.id);
@@ -694,13 +702,15 @@ const errMsg = (e) => ERR[e?.code] || '일시적인 오류가 발생했습니다
 $('stop').onclick = () => ctl?.abort();
 $('ai').onclick = async () => {
   if (!state || !sample) return;
+  await divReady();
+  runDiv = divSnapshot();
   ctl = new AbortController();
   const signal = ctl.signal;
-  $('ai').disabled = true; $('stop').hidden = false; $('aiNote').textContent = '분석가 5명이 동시에 분석 중입니다. 1~2분 걸릴 수 있습니다.';
+  $('ai').disabled = true; $('stop').hidden = false; $('aiNote').textContent = `분석가 ${AGENTS.length}명이 동시에 분석 중입니다. 1~2분 걸릴 수 있습니다.`;
   $('agentsWrap').hidden = false;
   $('agents').innerHTML = AGENTS.map(agentCard).join('');
   $('verdict').innerHTML = '';
-  const run = { id: String(Date.now()), at: new Date().toISOString(), name: state.name, asOf: state.metrics.asOf, memo: $('memo').value.trim(), metrics: state.metrics, score: bottomScore(state.metrics), chart: snapChart(), agents: [], chief: null };
+  const run = { id: String(Date.now()), at: new Date().toISOString(), name: state.name, asOf: state.metrics.asOf, memo: $('memo').value.trim(), metrics: state.metrics, score: bottomScore(state.metrics), chart: snapChart(), dividend: runDiv, agents: [], chief: null };
   const reports = await Promise.all(AGENTS.map(async (a) => {
     try {
       const r = await sample.json(BASE(a.name, a.role, a.extra), { signal, modelTier: 'default' });
@@ -717,7 +727,7 @@ $('ai').onclick = async () => {
   if (ok.length && !signal.aborted) {
     $('verdict').innerHTML = '<div class="verdict"><span class="spin"></span> 총괄 애널리스트가 보고서를 종합하고 있습니다…</div>';
     try {
-      const c = await sample.json(`당신은 주식 분석팀의 총괄 애널리스트입니다. 아래 분석가 보고서를 종합해 최종 판정을 내리세요. 의견이 엇갈리면 다수결이 아니라 근거의 질로 판단하고, 가이드 원칙(신호 3개 미만이면 관찰, 분할 매수, 진입 전 손절가)을 지키세요. 매수·매도를 단정적으로 권유하지 마세요. 한국어로 답합니다.
+      const c = await sample.json(`당신은 주식 분석팀의 총괄 애널리스트입니다. 아래 분석가 보고서를 종합해 최종 판정을 내리세요. 의견이 엇갈리면 다수결이 아니라 근거의 질로 판단하고, 가이드 원칙(신호 3개 미만이면 관찰, 분할 매수, 진입 전 손절가)을 지키세요. 배당은 하방 지지와 보유 중 현금 흐름의 근거로만 반영하고, 배당만으로 바닥이라고 판단하지 마세요. 매수·매도를 단정적으로 권유하지 마세요. 한국어로 답합니다.
 
 [가이드]
 ${guideText()}
@@ -728,11 +738,12 @@ ${dataText()}
 [분석가 보고서]
 ${JSON.stringify(reports)}
 
-JSON 하나로만 답하세요: {"decision": "분할 매수 시작"|"정찰 매수만"|"관망"|"매수 금지", "bottomScore": 0~100, "confidence": 0~100, "stage": 가이드 단계 이름, "headline": 한 줄 결론, "rationale": [근거 3~5개, 의견 충돌 정리 포함], "actionPlan": [지금 할 일], "watchTriggers": [판단을 바꿀 가격·이벤트], "shareSummary": 블로그·SNS용 3~4문장, 과장·매수 권유 표현 금지}`, { signal, modelTier: 'complex' });
+JSON 하나로만 답하세요: {"decision": "분할 매수 시작"|"정찰 매수만"|"관망"|"매수 금지", "bottomScore": 0~100, "confidence": 0~100, "stage": 가이드 단계 이름, "headline": 한 줄 결론, "rationale": [근거 3~5개, 의견 충돌 정리 포함], "actionPlan": [지금 할 일], "watchTriggers": [판단을 바꿀 가격·이벤트, 배당락·배당 공시 포함], "dividendNote": 배당이 이번 판단에 주는 의미 한두 문장, "shareSummary": 블로그·SNS용 3~4문장, 과장·매수 권유 표현 금지}`, { signal, modelTier: 'complex' });
       $('verdict').innerHTML = `<div class="verdict"><div class="small muted">총괄 애널리스트 최종 판정</div><div class="hl">${esc(c.headline)}</div>
         <div class="row"><span class="pill ${tone(c.decision)}">${esc(c.decision)}</span><span class="pill">${esc(c.stage)}</span><span class="small muted">찐바닥 점수 <span class="num">${esc(fmt(c.bottomScore))}</span> · 확신도 <span class="num">${esc(fmt(c.confidence))}</span></span></div>
         <div style="margin:12px 0">${bar(c.bottomScore)}</div>
         <div class="grid"><div><h3>판단 근거</h3>${list(c.rationale)}</div><div><h3>지금 할 일</h3>${list(c.actionPlan)}<h3>판단을 바꿀 트리거</h3>${list(c.watchTriggers)}</div></div>
+        ${c.dividendNote ? `<h3 style="margin-top:12px">배당 관점</h3><p style="margin:4px 0">${esc(c.dividendNote)}</p>` : ''}
         <h3 style="margin-top:12px">공유용 요약</h3><div class="share" id="share"></div>
         <div class="row" style="margin-top:10px"><button class="ghost" type="button" id="copy">요약 복사</button></div></div>`;
       $('share').textContent = `${c.shareSummary ?? ''}\n\n※ 투자 참고용 정보이며 매수·매도 권유가 아닙니다.`;
@@ -750,7 +761,7 @@ JSON 하나로만 답하세요: {"decision": "분할 매수 시작"|"정찰 매�
     saveReport(run);
     const go = document.createElement('div');
     go.className = 'cta';
-    go.innerHTML = '<div><h3>분석 내용을 보고서로 정리했습니다</h3><div class="small muted">총괄 판정, 분석가 5명의 의견, 신호표, 진입 계획을 한 문서로 봅니다. 텍스트로 복사해 블로그·메신저에 붙여 넣을 수 있습니다.</div></div><a class="btn" href="#report">보고서 보기 →</a>';
+    go.innerHTML = `<div><h3>분석 내용을 보고서로 정리했습니다</h3><div class="small muted">총괄 판정, 분석가 ${AGENTS.length}명의 의견, 배당, 신호표, 진입 계획을 한 문서로 봅니다. 텍스트로 복사해 블로그·메신저에 붙여 넣을 수 있습니다.</div></div><a class="btn" href="#report">보고서 보기 →</a>`;
     $('verdict').append(go);
   }
 };
@@ -793,6 +804,8 @@ function renderReport() {
   // 2. 지표
   out.push(H('핵심 지표'), `<div class="kpis">${kp.map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>`);
   if (r.chart) out.push(`<div class="fig"><svg viewBox="0 0 ${r.chart.w} ${r.chart.h}" role="img" aria-label="최근 120거래일 종가, 20일선, 직전 스윙 저점">${r.chart.svg}</svg></div><p class="small muted" style="margin:6px 0 0">검은 선 종가 · 초록 점선 20일 이동평균 · 앰버 점선 직전 스윙 저점</p>`);
+  // 2-1. 배당
+  out.push(H('배당'), reportDivHtml(r));
   // 3. 신호
   const bot = r.agents.find((a) => a.id === 'bottom')?.report;
   out.push(H('찐 바닥 7가지 신호'), `<div class="scroll"><table><thead><tr><th>신호</th><th>규칙 계산</th><th>AI 판정</th><th>근거</th></tr></thead><tbody>${guide.signals.map((g, i) => {
@@ -820,10 +833,34 @@ function renderReport() {
   out.push(`<p class="small muted" style="margin-top:28px;border-top:1px solid var(--line);padding-top:12px">${esc(guide.disclaimer)} 시세는 ${esc(r.asOf)} 종가 기준 스냅샷이며, AI 분석은 작성 시점의 정보와 모델 지식에 기반합니다.</p>`);
   $('rDoc').innerHTML = `<article class="doc">${out.join('')}</article>`;
 }
+function reportDivHtml(r) {
+  const dv = r.dividend, v = r.agents.find((a) => a.id === 'dividend')?.report, note = r.chief?.dividendNote;
+  if (dv === undefined) return '<p class="small muted">이 보고서는 배당 정보를 분석에 넣기 전에 만들어졌습니다.</p>';
+  let h = '';
+  if (!dv) h = '<p class="small muted">배당 정보를 확인하지 못했습니다(종목 코드를 알 수 없음).</p>';
+  else if (dv.status === 'none') h = `<p>최근 배당 기록이 없는 종목입니다(${esc(dv.asOf)} 기준).</p>`;
+  else {
+    const y0 = Number((dv.recordYM || '').slice(0, 4)) || null;
+    h = `<div class="kpis">${[['최근 주당배당금', `${fmt(dv.dps)}원`], ['배당수익률', dpct(dv.regYieldPct)], ['주기', dv.freq ?? '-'], ['연속 유지·증가', `${dv.streak}년`], ['3년 성장률', dv.cagr3 == null ? '-' : `${dv.cagr3}%`], ['최근 배당락일', dv.lastExDate ?? '-']]
+      .map(([l, x]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(x)}</div></div>`).join('')}</div>
+      <div class="scroll"><table><thead><tr>${dv.years.map((_, k) => `<th class="r">${y0 ? y0 - 3 + k : ['3년 전', '2년 전', '1년 전', '최근'][k]}</th>`).join('')}</tr></thead><tbody><tr>${dv.years.map((a) => `<td class="r num">${fmt(a)}원</td>`).join('')}</tr></tbody></table></div>
+      <p class="small muted" style="margin:6px 0 0">${esc(dv.asOf)} 수집 · 수익률은 수집 시점 주가 ${fmt(dv.price)}원 기준${dv.special ? ` · 최근 배당에 특별배당이 섞였을 수 있어 전년 배당으로 계산(최근 배당 포함 시 ${dpct(dv.yieldPct)})` : ''}${dv.firstTime ? ' · 이전 3년 무배당' : ''}</p>`;
+  }
+  if (v?.dividendView) h += dvViewHtml(v.dividendView);
+  if (note) h += `<div class="k">총괄 애널리스트</div><p style="margin:4px 0">${esc(note)}</p>`;
+  return h;
+}
 function reportText() {
   const r = reportsMem.find((x) => x.id === currentReport); if (!r) return '';
   const c = r.chief, L = [`[찐 바닥 판별기 · AI 종목 분석 보고서] ${r.name}`, `시세 기준일 ${r.asOf} · 작성 ${fdt(r.at)}`, ''];
   if (c) L.push(`■ 결론: ${c.headline}`, `판정 ${c.decision} · ${c.stage} · AI 점수 ${c.bottomScore} · 확신도 ${c.confidence} · 규칙 점수 ${r.score}`, '판단 근거', ...(c.rationale || []).map((x) => `- ${x}`), '지금 할 일', ...(c.actionPlan || []).map((x) => `- ${x}`), '판단을 바꿀 트리거', ...(c.watchTriggers || []).map((x) => `- ${x}`), '');
+  const dv = r.dividend;
+  if (dv?.status === 'pays') L.push('■ 배당', `최근 주당배당금 ${dv.dps}원(${dv.recordYM ?? ''}) · 배당수익률 ${dv.regYieldPct}% · ${dv.freq ?? '주기 미상'} · 연속 유지·증가 ${dv.streak}년 · 3년 성장률 ${dv.cagr3 ?? '-'}% · 최근 배당락 ${dv.lastExDate ?? '-'}`, `연도별: ${dv.years.join(' / ')}원`);
+  else if (dv?.status === 'none') L.push('■ 배당', '최근 배당 기록 없음');
+  const dvv = r.agents.find((a) => a.id === 'dividend')?.report?.dividendView;
+  if (dvv) L.push(`하방 지지 ${dvv.support} · 지속성 ${dvv.sustainability}${dvv.trapRisk ? ` · 배당 함정: ${dvv.trapRisk}` : ''}${dvv.exDateNote ? ` · 배당락: ${dvv.exDateNote}` : ''}`);
+  if (r.chief?.dividendNote) L.push(r.chief.dividendNote);
+  if (dv !== undefined) L.push('');
   for (const a of r.agents) L.push(`■ ${a.name}: ${a.report.verdict} (점수 ${a.report.score})`, a.report.summary, ...(a.report.keyPoints || []).map((x) => `- ${x}`), '반대 시나리오', ...(a.report.risks || []).map((x) => `- ${x}`), '');
   const risk = r.agents.find((a) => a.id === 'risk')?.report;
   if (risk?.entryPlan) L.push('■ 분할 진입', ...risk.entryPlan.map((p) => `- ${p.step} ${p.weightPct}% · ${p.priceZone} — ${p.trigger}`), `손절: ${risk.stopLoss}`, `목표: ${(risk.targets || []).join(' / ')}`, '');
@@ -854,7 +891,7 @@ function openStock(code, navigate = true, toChart = false) {
   $('memo').value = '';
   userTouched = false;
   calc();
-  if (state) { state.code = st.code; endBack = 0; loadCharts(st.code); drawTech(); }
+  if (state) { state.code = st.code; endBack = 0; loadCharts(st.code); drawTech(); showDivBox(); }
   if (navigate) goAnalyze(toChart);
 }
 function goAnalyze(toChart) {
@@ -912,11 +949,48 @@ fetch('screen.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) 
 
 /* 국내 배당주 전체 (scripts/dividends.mjs 가 만든 dividends.json: 네이버 배당 목록 + Yahoo 배당 이력) */
 let divData = null, divLoading = false, dvKind = '', dvMin = 0, dvOpen = null, dvShow = 100;
+let divPromise = null;
+function divReady() {
+  divPromise ??= fetch('dividends.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { divData = d; return d; }).catch(() => { divPromise = null; return null; });
+  return divPromise;
+}
 function loadDividends() {
-  if (divData || divLoading) return renderDividends();
-  divLoading = true;
-  fetch('dividends.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { divData = d; renderDividends(); })
-    .catch(() => { $('dRows').innerHTML = '<tr><td colspan="11">배당 데이터를 불러오지 못했습니다.</td></tr>'; }).finally(() => (divLoading = false));
+  if (divData) return renderDividends();
+  divReady().then((d) => (d ? (renderDividends(), showDivBox()) : ($('dRows').innerHTML = '<tr><td colspan="11">배당 데이터를 불러오지 못했습니다.</td></tr>')));
+}
+/* AI 분석용 배당 정보: 종목 이름 '이름 (코드)' 에서 코드를 찾아 dividends.json 과 맞춘다 */
+const stockCode = () => state?.code || (state?.name.match(/\(([0-9A-Z]{6})\)\s*$/) || [])[1] || null;
+function divInfo() {
+  const code = stockCode();
+  if (!code || !divData) return { code, status: divData ? 'unknown' : 'loading' };
+  const x = divData.stocks.find((s) => s.code === code);
+  return x ? { code, status: 'pays', x } : { code, status: 'none' };
+}
+function divSnapshot() {
+  const d = divInfo(); if (d.status !== 'pays') return d.status === 'none' ? { status: 'none', asOf: divData.asOf } : null;
+  const x = d.x;
+  return { status: 'pays', asOf: divData.asOf, kind: x.kind, dps: x.dps, years: x.years, recordYM: x.recordYM, yieldPct: x.yieldPct, regYieldPct: x.regYieldPct, special: x.special, firstTime: x.firstTime,
+    streak: x.streak, cagr3: x.cagr3, freq: x.freq, lastExDate: x.lastExDate, lastAmount: x.lastAmount, recent: x.recent, mcap: x.mcap, price: x.price };
+}
+function divText(dv) {
+  if (!dv) return '배당 정보: 확인하지 못함(코드를 알 수 없거나 데이터를 불러오지 못함). 배당 관련 판단은 "판단 불가"로 두세요.';
+  if (dv.status === 'none') return `배당 정보(${dv.asOf} 네이버 배당 목록 기준): 최근 배당 기록 없음(무배당).`;
+  const y0 = Number((dv.recordYM || '').slice(0, 4)) || null, yrs = dv.years.map((a, k) => `${y0 ? y0 - 3 + k : ['3년 전', '2년 전', '1년 전', '최근'][k]}: ${a}원`).join(', ');
+  return [`배당 정보(${dv.asOf} 수집, 네이버 배당 목록 + Yahoo 배당 이력):`,
+    `- 종류 ${dv.kind}, 최근 주당배당금 ${dv.dps}원(${dv.recordYM ?? '기준월 미상'} 기준), 수집 시점 주가 ${dv.price}원 기준 배당수익률 ${dv.yieldPct}%` + (dv.special ? `, 최근 배당이 전년의 3배 초과로 특별배당 가능성 → 전년 배당 기준 정기 수익률 ${dv.regYieldPct}%` : ''),
+    `- 연도별 주당배당금: ${yrs}`, `- 연속 유지·증가 ${dv.streak}년, 3년 연평균 배당 성장률 ${dv.cagr3 == null ? '계산 불가' : dv.cagr3 + '%'}${dv.firstTime ? ', 이전 3년 무배당(첫 배당)' : ''}`,
+    `- 배당 주기 ${dv.freq ?? '미상'}, 최근 배당락일 ${dv.lastExDate ?? '미상'}${dv.lastAmount ? ` (${dv.lastAmount}원)` : ''}`,
+    dv.recent?.length ? `- 최근 배당 내역(배당락일:금액): ${dv.recent.map(([d, a]) => `${d}:${a}`).join(', ')}` : '',
+    '- 현재가(데이터 마지막 종가)가 수집 시점 주가와 다르면 수익률 = 주당배당금 ÷ 현재가로 다시 계산해 쓰세요.'].filter(Boolean).join('\n');
+}
+function showDivBox() {
+  const el = $('divBox'); if (!el || !state) return;
+  const dv = divSnapshot();
+  if (!dv) { el.hidden = true; return; }
+  el.hidden = false;
+  if (dv.status === 'none') { el.innerHTML = '<b>배당</b> · 최근 배당 기록이 없는 종목입니다. AI 분석에 "무배당"으로 들어갑니다.'; return; }
+  const cur = state.candles.at(-1)?.close, y = cur ? Math.round((dv.dps / cur) * 10000) / 100 : dv.yieldPct;
+  el.innerHTML = `<b>배당</b> · 주당 ${fmt(dv.dps)}원(${esc(dv.recordYM ?? '')}) · 현재가 기준 수익률 <b>${dpct(y)}</b>${dv.special ? ` <span class="tag w">특별배당?</span> 정기 ${dpct(dv.regYieldPct)}` : ''} · ${esc(dv.freq ?? '주기 미상')} · 연속 유지·증가 ${dv.streak}년 · 3년 성장률 ${dv.cagr3 == null ? '-' : dv.cagr3 + '%'} · 최근 배당락 ${esc(dv.lastExDate ?? '-')}<div class="small muted">AI 분석팀의 배당 분석가와 총괄 애널리스트가 이 정보를 함께 봅니다.</div>`;
 }
 const dpct = (v, d = 2) => (v == null ? '-' : `${Number(v).toFixed(d)}%`);
 const cap = (v) => (v == null ? '-' : v >= 10000 ? `${fmt(v / 10000, v >= 100000 ? 0 : 1)}조` : `${fmt(v)}억`);
@@ -990,7 +1064,7 @@ async function openDividendChart(code, btn) {
     userTouched = false;
     chartCache[code] = { d: toBars(c.d), w: toBars(c.w), m: toBars(c.m), i: toBars(c.i) };
     calc();
-    if (state) { state.code = code; endBack = 0; drawTech(); }
+    if (state) { state.code = code; endBack = 0; drawTech(); showDivBox(); }
     btn.disabled = false; btn.textContent = label;
     goAnalyze(true);
   } catch { btn.disabled = false; btn.textContent = '차트 없음'; setTimeout(() => (btn.textContent = label), 2000); }

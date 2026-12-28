@@ -338,7 +338,8 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
   <section id="report" hidden>
     <div class="rbar">
       <div class="row"><label for="rPick" style="margin:0">보고서</label><select id="rPick"></select></div>
-      <div class="row"><button type="button" id="rCopy">보고서 텍스트 복사</button><button type="button" class="ghost" id="rDel">이 보고서 삭제</button></div>
+      <div class="row"><button type="button" id="rCopy">보고서 텍스트 복사</button><button type="button" id="rPdf" hidden>PDF로 저장</button><button type="button" class="ghost" id="rPdfAll" hidden>모든 보고서 PDF</button><button type="button" class="ghost" id="rDel">이 보고서 삭제</button></div>
+      <p class="small muted" id="rPdfNote" style="flex-basis:100%;margin:0"></p>
     </div>
     <div id="rDoc"></div>
   </section>
@@ -1280,7 +1281,12 @@ function renderReport() {
   }
   if (!reportsMem.some((r) => r.id === currentReport)) currentReport = reportsMem[0].id;
   $('rPick').innerHTML = reportsMem.map((r) => `<option value="${esc(r.id)}"${r.id === currentReport ? ' selected' : ''}>${esc(r.name)} · ${esc(fdt(r.at))}</option>`).join('');
-  const r = reportsMem.find((x) => x.id === currentReport), m = r.metrics, c = r.chief;
+  $('rDoc').innerHTML = reportDoc(reportsMem.find((x) => x.id === currentReport));
+  $('rPdf').hidden = $('rPdfAll').hidden = !downloadsCap;
+  $('rPdfAll').textContent = `모든 보고서 PDF (${reportsMem.length}개)`;
+}
+function reportDoc(r) {
+  const m = r.metrics, c = r.chief;
   let no = 0; const H = (t) => `<h2><span class="no">${String(++no).padStart(2, '0')}</span>${esc(t)}</h2>`;
   const kp = [['종가', fmt(m.price.close)], ['52주 고점 대비', `${fmt(m.price.drawdownFromHighPct, 1)}%`], ['52주 저점 대비', `${fmt(m.price.fromLowPct, 1)}%`], ['RSI(14)', fmt(m.momentum.rsi14, 1)], ['20일선 대비', `${fmt(m.trend.closeVsMa20Pct, 1)}%`], ['거래량/20일 평균', `${fmt(m.volume.ratioToAvg20, 2)}배`], ['규칙 기반 점수', `${r.score}점`], ['직전 스윙 저점', fmt(m.supportLevels.recentSwingLow)]];
   const out = [];
@@ -1325,7 +1331,7 @@ function renderReport() {
 ※ 투자 참고용 정보이며 매수·매도 권유가 아닙니다.</div>`);
   if (r.memo) out.push(H('분석에 쓴 메모'), `<div class="share">${esc(r.memo)}</div>`);
   out.push(`<p class="small muted" style="margin-top:28px;border-top:1px solid var(--line);padding-top:12px">${esc(guide.disclaimer)} 시세는 ${esc(r.asOf)} 종가 기준 스냅샷이며, AI 분석은 작성 시점의 정보와 모델 지식에 기반합니다.</p>`);
-  $('rDoc').innerHTML = `<article class="doc">${out.join('')}</article>`;
+  return `<article class="doc">${out.join('')}</article>`;
 }
 function reportBuzzHtml(r) {
   const bz = r.agents.find((a) => a.id === 'buzz')?.report, st = r.buzz?.stats;
@@ -1379,6 +1385,48 @@ function reportText() {
   L.push('※ 투자 참고용 정보이며 매수·매도 권유가 아닙니다.');
   return L.join('\n');
 }
+/* 보고서 PDF 저장: html2canvas 로 보고서를 그림으로 그려 jsPDF 로 A4 페이지에 나눠 담는다 (한글 글꼴을 따로 넣지 않아도 화면 그대로 나온다) */
+let downloadsCap = null;
+window.claude?.use?.('downloads').then((d) => { downloadsCap = d; if (location.hash === '#report') renderReport(); }).catch(() => {});
+const loadScript = (src) => new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = () => no(new Error('PDF 도구를 불러오지 못했습니다')); document.head.append(t); });
+async function reportsPdf(list, filename) {
+  const note = $('rPdfNote'), btns = [$('rPdf'), $('rPdfAll')];
+  btns.forEach((b) => (b.disabled = true));
+  try {
+    note.textContent = 'PDF 도구를 불러오는 중…';
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const { jsPDF } = window.jspdf, pdf = new jsPDF({ unit: 'mm', format: 'a4' }), PW = 210, PH = 297, M = 10, W = PW - M * 2;
+    const box = document.createElement('div');
+    box.className = 'pdfbox'; box.style.cssText = 'position:fixed;left:-12000px;top:0;width:820px;padding:24px;background:#fff;color-scheme:light';
+    document.body.append(box);
+    let first = true;
+    for (let i = 0; i < list.length; i++) {
+      note.textContent = `PDF 만드는 중… ${i + 1}/${list.length} · ${list[i].name}`;
+      box.innerHTML = reportDoc(list[i]);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const cv = await html2canvas(box, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false, windowWidth: 868 });
+      const pxPerMm = cv.width / W, pageH = Math.floor((PH - M * 2) * pxPerMm);
+      for (let y = 0; y < cv.height; y += pageH) {
+        const h = Math.min(pageH, cv.height - y), part = document.createElement('canvas');
+        part.width = cv.width; part.height = h; part.getContext('2d').drawImage(cv, 0, y, cv.width, h, 0, 0, cv.width, h);
+        if (!first) pdf.addPage(); first = false;
+        pdf.addImage(part.toDataURL('image/jpeg', 0.9), 'JPEG', M, M, W, h / pxPerMm);
+      }
+    }
+    box.remove();
+    note.textContent = '저장 창을 확인해 주세요.';
+    await downloadsCap.save({ filename, data: pdf.output('arraybuffer') });
+    note.textContent = `${filename} 저장됨`;
+  } catch (e) {
+    document.querySelector('.pdfbox')?.remove();
+    note.textContent = e?.code === 'declined' ? '저장을 취소했습니다.' : e?.code === 'rate_limited' ? '이미 열린 저장 창이 있습니다. 잠시 후 다시 눌러 주세요.' : `PDF를 만들지 못했습니다: ${e?.message || e}`;
+  }
+  btns.forEach((b) => (b.disabled = false));
+}
+const pdfName = (s) => String(s).replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+$('rPdf').onclick = () => { const r = reportsMem.find((x) => x.id === currentReport); if (r) reportsPdf([r], pdfName(`찐바닥 보고서 ${r.name} ${String(r.at).slice(0, 10)}.pdf`)); };
+$('rPdfAll').onclick = () => { if (reportsMem.length) reportsPdf(reportsMem, pdfName(`찐바닥 보고서 모음 ${reportsMem.length}개 ${new Date().toLocaleDateString('sv')}.pdf`)); };
 $('rPick').onchange = () => { currentReport = $('rPick').value; renderReport(); };
 $('rCopy').onclick = async () => { try { await navigator.clipboard.writeText(reportText()); $('rCopy').textContent = '복사됨'; } catch { $('rCopy').textContent = '복사 실패'; } setTimeout(() => ($('rCopy').textContent = '보고서 텍스트 복사'), 1800); };
 let delArm = 0;

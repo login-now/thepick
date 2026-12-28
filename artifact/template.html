@@ -185,7 +185,7 @@ details.notice summary{cursor:pointer}
 .mktgrid{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.mktgrid .mv{font:700 28px "Space Grotesk"}.mktgrid .mv.good{color:var(--green)}.mktgrid .mv.warn{color:var(--amber)}.mspark{width:100%;height:46px;margin-top:6px}
 .fgparts{margin-top:6px}.fgparts summary{cursor:pointer;color:var(--muted)}.fgparts td:first-child{white-space:normal;width:auto}.fgparts td:last-child{white-space:nowrap}
 .gz{width:100%;border-collapse:collapse;font-size:14px}.gz td{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top}.gz td:first-child{white-space:nowrap;width:5.5em}
-.bza{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.bza{margin-top:6px}
 .bzgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:10px}
 .bzart{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}.bzart h3{margin:2px 0 8px}.bzart p{margin:0 0 8px;line-height:1.7}
 .bzgb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1490,23 +1490,18 @@ ${b.posts.map((p) => `${p.at} | ${p.title} | ${p.body} | ${p.up}/${p.down}${p.ho
 게시판 단어 집계: 낙관 ${b.stats.bull} · 비관 ${b.stats.bear} → ${b.stats.mood}, 하루 약 ${b.stats.perDay}글.
 `;
 }
-let buzzShowAll = false;
 async function showBuzzBox() {
   const el = $('buzzBox'); if (!el || !state) return;
   const code = stockCode(); const b = await loadBuzz(code);
   if (stockCode() !== code) return;
   if (!b) { el.hidden = true; return; }
   el.hidden = false;
-  const s = b.stats, N = buzzShowAll ? 20 : 6, P = buzzShowAll ? 50 : 8;
-  el.innerHTML = `<div class="head" style="margin:0"><h3 style="margin:0">뉴스 · 이슈 · 게시판</h3><span class="small muted">${esc(b.asOf)} 수집 스냅샷 · 네이버 증권</span></div>
-    <div class="row small" style="gap:6px 14px;margin:8px 0">${[['최근 7일 기사', `${s.newsLast7}건`], ['게시판', `하루 ${s.perDay}글`], ['분위기(단어 집계)', s.mood], ['낙관·비관 단어', `${s.bull} · ${s.bear}`], ['소문성', `기사 ${s.rumorNews} · 글 ${s.rumorPosts}`], ['보유 인증 글', `${s.holderPct}%`]].map(([l, v]) => `<span><span class="muted">${l}</span> <b>${esc(v)}</b></span>`).join('')}</div>
-    <div class="two"><div><div class="k">최근 뉴스</div><ul class="buzzl">${b.news.slice(0, N).map((n) => `<li><span>${n.rumor ? '<span class="tag w">소문성</span> ' : ''}${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>` : esc(n.title)}</span><span class="small muted">${esc(n.at)} · ${esc(n.src)}</span></li>`).join('') || '<li class="muted">최근 뉴스 없음</li>'}</ul></div>
-    <div><div class="k">종목토론방 최근 글</div><ul class="buzzl">${b.posts.slice(0, P).map((p) => `<li><span>${p.rumor ? '<span class="tag w">소문성</span> ' : ''}${p.holder ? '<span class="tag k">보유 인증</span> ' : ''}<b>${esc(p.title)}</b></span> <span class="small">${esc(p.body)}</span><span class="small muted">${esc(p.at)} · 공감 ${p.up} · 비공감 ${p.down}</span></li>`).join('') || '<li class="muted">최근 글 없음</li>'}</ul></div></div>
+  el.innerHTML = `<div class="head" style="margin:0"><h3 style="margin:0">뉴스 분석 · 커뮤니티 분석</h3><span class="small muted">뉴스 ${b.news.length}건 · 종목토론방 글 ${b.posts.length}건을 읽고 씀 · ${esc(b.asOf)} 수집</span></div>
     <div id="buzzAi"></div>
-    <div class="row" style="margin-top:8px"><button type="button" class="ghost" id="buzzMore">${buzzShowAll ? '접기' : `더 보기 (뉴스 ${b.news.length} · 글 ${b.posts.length})`}</button></div>
-    <p class="small muted" style="margin:6px 0 0">게시판 글은 익명 개인 의견이며 작성자 정보는 저장하지 않습니다. '소문성'은 …설·루머·찌라시 같은 단어가 들어간 글·기사 표시일 뿐 사실 확인이 아닙니다. 호재·악재 판정과 소문 확인은 AI 분석팀의 뉴스·이슈·여론 분석가가 합니다.</p>`;
-  $('buzzMore').onclick = () => { buzzShowAll = !buzzShowAll; showBuzzBox(); };
+    <p class="small muted" style="margin:8px 0 0">원문 목록은 보여 주지 않고 AI가 읽은 뒤 분석글만 씁니다. 게시판 글은 익명 개인 의견이라 분위기로만 다루고, 확인되지 않은 소문은 미확인으로 표시합니다.</p>`;
   renderBuzzAi(code, b);
+  const saved = bzGet()[code];
+  if (sample && !buzzBusy[code] && !buzzErr[code] && (!saved || saved.asOf !== b.asOf)) runBuzzAi(code, b);
 }
 /* 뉴스 분석글 · 커뮤니티 분석글 (AI). 종목별로 이 브라우저에 저장 */
 const BZK = 'thepick.buzzai.v1', buzzBusy = {}, buzzErr = {};
@@ -1515,9 +1510,9 @@ const bzSet = (code, v) => { try { const m = bzGet(); m[code] = v; const ks = Ob
 function renderBuzzAi(code, b) {
   const el = $('buzzAi'); if (!el) return;
   const saved = bzGet()[code], busy = buzzBusy[code];
-  const btn = !sample ? (sampleChecked ? '<span class="small muted">분석글은 Claude 안에서 이 페이지를 열면 만들 수 있습니다.</span>' : '') : `<button type="button" id="buzzGo"${busy ? ' disabled' : ''}>${busy ? '<span class="spin"></span> 분석글 쓰는 중…' : saved ? '분석글 다시 만들기' : '뉴스·커뮤니티 분석글 만들기'}</button>`;
-  el.innerHTML = `<div class="bza"><div class="head" style="margin:0"><h3 style="margin:0">뉴스 분석 · 커뮤니티 분석</h3><div class="row">${btn}</div></div>${buzzErr[code] ? `<p class="err" style="margin:6px 0 0">${esc(buzzErr[code])}</p>` : ''}
-    ${saved ? bzArticle(saved, b) : `<p class="small muted" style="margin:6px 0 0">위 뉴스 ${b.news.length}건과 게시글 ${b.posts.length}건을 AI가 읽고 호재·악재, 진행 중인 이슈, 게시판 분위기와 소문을 정리한 분석글을 씁니다.</p>`}</div>`;
+  const btn = !sample ? (sampleChecked ? '<span class="small muted">분석글은 Claude 안에서 이 페이지를 열면 만들 수 있습니다.</span>' : '') : `<button type="button" id="buzzGo"${busy ? ' disabled' : ''}>${busy ? '<span class="spin"></span> 분석글 쓰는 중…' : saved ? '분석글 다시 쓰기' : '분석글 쓰기'}</button>`;
+  el.innerHTML = `<div class="bza"><div class="row" style="justify-content:flex-end">${btn}</div>${buzzErr[code] ? `<p class="err" style="margin:6px 0 0">${esc(buzzErr[code])}</p>` : ''}
+    ${saved ? bzArticle(saved, b) : busy ? '<p class="small muted" style="margin:6px 0 0">AI가 뉴스와 게시판 글을 읽고 있습니다. 잠시만 기다려 주세요.</p>' : ''}</div>`;
   const go = $('buzzGo'); if (go) go.onclick = () => runBuzzAi(code, b);
 }
 async function runBuzzAi(code, b) {

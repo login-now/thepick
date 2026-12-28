@@ -181,7 +181,8 @@ details.notice summary{cursor:pointer}
 #dPresets button.on{border-color:var(--green);color:var(--green)}
 .buzzl{list-style:none;margin:4px 0 0;padding:0}.buzzl li{display:flex;flex-direction:column;gap:2px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.buzzl a{color:var(--ink)}
 #buzzBox .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 24px}
-.mktgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.mktgrid .mv{font:700 28px "Space Grotesk"}.mktgrid .mv.good{color:var(--green)}.mktgrid .mv.warn{color:var(--amber)}.mspark{width:100%;height:46px;margin-top:6px}
+.mktgrid{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.mktgrid .mv{font:700 28px "Space Grotesk"}.mktgrid .mv.good{color:var(--green)}.mktgrid .mv.warn{color:var(--amber)}.mspark{width:100%;height:46px;margin-top:6px}
+.fgparts{margin-top:6px}.fgparts summary{cursor:pointer;color:var(--muted)}.fgparts td:first-child{white-space:normal;width:auto}.fgparts td:last-child{white-space:nowrap}
 .gz{width:100%;border-collapse:collapse;font-size:14px}.gz td{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top}.gz td:first-child{white-space:nowrap;width:5.5em}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
@@ -1430,6 +1431,17 @@ function divText(dv) {
 let market = null;
 const mktReady = fetch('market.json').then((r) => (r.ok ? r.json() : null)).then((d) => { market = d; renderMarket(); return d; }).catch(() => null);
 const zoneOf = (v, z) => { for (const [lim, name, tone] of z) if (v <= lim) return [name, tone]; return z.at(-1).slice(1); };
+const FGZ = [[25, '극도의 공포', 'good'], [45, '공포', 'good'], [55, '중립', ''], [75, '탐욕', 'warn'], [101, '극도의 탐욕', 'warn']];
+const FGR = { 'extreme fear': '극도의 공포', fear: '공포', neutral: '중립', greed: '탐욕', 'extreme greed': '극도의 탐욕' };
+let fgOpen = false;
+function fgCard(f) {
+  const link = '<a href="https://edition.cnn.com/markets/fear-and-greed" target="_blank" rel="noopener noreferrer">CNN Fear &amp; Greed</a>';
+  if (!f) return `<div class="panel"><div class="small muted">공포탐욕지수 (CNN)</div><div class="mv">—</div><div class="small">이번 수집에서 받지 못했습니다. ${link}에서 확인하세요.</div></div>`;
+  const [z, t] = zoneOf(f.score, FGZ), d = (v) => (v == null ? '—' : `${fmt(v, 0)} (${zoneOf(v, FGZ)[0]})`);
+  return `<div class="panel"><div class="small muted">공포탐욕지수 (CNN, ${esc(f.date)})</div><div class="mv ${t}">${fmt(f.score, 0)}</div><div class="small">${esc(z)} · 1년 범위 ${fmt(f.low1y, 0)}~${fmt(f.high1y, 0)}</div>${spark(f.series)}
+    <div class="small muted" style="margin-top:4px">전일 ${d(f.prevClose)} · 1주 전 ${d(f.week)} · 1달 전 ${d(f.month)} · 1년 전 ${d(f.year)}</div>
+    <details class="fgparts"${fgOpen ? ' open' : ''}><summary class="small">세부 7개 지표</summary><table class="gz"><tbody>${f.parts.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${x.score == null ? '—' : fmt(x.score, 0)}</td><td class="small">${esc(FGR[x.rating] ?? x.rating ?? '')}</td></tr>`).join('')}</tbody></table><div class="small muted">출처 ${link}</div></details></div>`;
+}
 const VIXZ = [[20, '평온', ''], [30, '경계', 'warn'], [1e9, '패닉', 'good']], RSIZ = [[30, '과매도', 'good'], [70, '중립', ''], [1e9, '과매수', 'warn']];
 function spark(s, w = 220, h = 46) { const v = s.map((z) => z[1]), mn = Math.min(...v), mx = Math.max(...v), X = (i) => (i / (v.length - 1)) * w, Y = (y) => h - 3 - ((y - mn) / (mx - mn || 1)) * (h - 6);
   return `<svg viewBox="0 0 ${w} ${h}" class="mspark" aria-hidden="true"><path d="${v.map((y, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join('')}" fill="none" stroke="var(--green)" stroke-width="1.6"/></svg>`; }
@@ -1439,12 +1451,16 @@ function renderMarket() {
   const v = market.vix, k = market.kospi, q = market.kosdaq, [vz, vt] = zoneOf(v.close, VIXZ), [kz, kt] = zoneOf(k.rsi14, RSIZ), [qz, qt] = zoneOf(q.rsi14, RSIZ);
   el.innerHTML = [[`VIX (${v.date})`, fmt(v.close, 2), `${vz} · 1년 범위 ${fmt(v.low1y, 1)}~${fmt(v.high1y, 1)}`, vt, v.series], [`코스피 RSI(14) (${k.date})`, fmt(k.rsi14, 1), `${kz} · 지수 ${fmt(k.close, 2)}`, kt, k.series], [`코스닥 RSI(14) (${q.date})`, fmt(q.rsi14, 1), `${qz} · 지수 ${fmt(q.close, 2)}`, qt, q.series]]
     .map(([l, val, d, t, s]) => `<div class="panel"><div class="small muted">${esc(l)}</div><div class="mv ${t}">${esc(val)}</div><div class="small">${esc(d)}</div>${spark(s)}</div>`).join('')
-    + `<div class="panel"><div class="small muted">공포탐욕지수 (CNN)</div><div class="mv">직접 확인</div><div class="small">이 페이지에서는 불러오지 못합니다. <a href="https://edition.cnn.com/markets/fear-and-greed" target="_blank" rel="noopener noreferrer">CNN Fear &amp; Greed</a>에서 확인하세요.</div></div>`
-    + `<p class="small muted" style="grid-column:1/-1;margin:0">${esc(market.asOf)} 수집 스냅샷 · Yahoo Finance. VIX 30 이상 + 종목 RSI 30 이하 + 공포탐욕지수 25 이하가 겹칠 때가 3박자 구간입니다.</p>`;
+    + fgCard(market.fg)
+    + `<p class="small muted" style="grid-column:1/-1;margin:0">${esc(market.asOf)} 수집 스냅샷 · Yahoo Finance, CNN · 3박자 점검: ${tri()}</p>`;
+}
+function tri() {
+  const f = market?.fg, v = market?.vix;
+  return [`공포탐욕 25 이하 ${f ? (f.score <= 25 ? '✓' : `✗(${fmt(f.score, 0)})`) : '?'}`, `VIX 30 이상 ${v ? (v.close >= 30 ? '✓' : `✗(${fmt(v.close, 1)})`) : '?'}`, '종목 RSI 30 이하는 종목별 확인'].join(' · ');
 }
 function marketText() {
   if (!market) return '시장 온도: 자료 없음.';
-  return `시장 온도(${market.asOf} 수집): VIX ${market.vix.close}(${market.vix.date}, ${zoneOf(market.vix.close, VIXZ)[0]}), 코스피 ${market.kospi.close} RSI ${market.kospi.rsi14}(${zoneOf(market.kospi.rsi14, RSIZ)[0]}), 코스닥 ${market.kosdaq.close} RSI ${market.kosdaq.rsi14}(${zoneOf(market.kosdaq.rsi14, RSIZ)[0]}). 공포탐욕지수는 수집하지 못함(판단 불가). 가이드의 3박자(공포탐욕 25 이하 + VIX 30 이상 + 종목 RSI 30 이하)에 몇 개가 맞는지 판단에 반영하세요.`;
+  return `시장 온도(${market.asOf} 수집): VIX ${market.vix.close}(${market.vix.date}, ${zoneOf(market.vix.close, VIXZ)[0]}), 코스피 ${market.kospi.close} RSI ${market.kospi.rsi14}(${zoneOf(market.kospi.rsi14, RSIZ)[0]}), 코스닥 ${market.kosdaq.close} RSI ${market.kosdaq.rsi14}(${zoneOf(market.kosdaq.rsi14, RSIZ)[0]}). ${market.fg ? `CNN 공포탐욕지수 ${market.fg.score}(${market.fg.date}, ${zoneOf(market.fg.score, FGZ)[0]}; 1주 전 ${market.fg.week}, 1달 전 ${market.fg.month}; 1년 범위 ${market.fg.low1y}~${market.fg.high1y}; 세부 ${market.fg.parts.map((x) => `${x.name} ${x.score}(${FGR[x.rating] ?? x.rating})`).join(', ')}).` : '공포탐욕지수는 수집하지 못함(판단 불가).'} 가이드의 3박자(공포탐욕 25 이하 + VIX 30 이상 + 종목 RSI 30 이하)에 몇 개가 맞는지 판단에 반영하세요.`;
 }
 /* 뉴스·이슈·소문·게시판 (scripts/buzz.mjs 가 만든 buzz/{n}.json, 묶음 번호는 배당 차트와 같은 shardOf) */
 let runBuzz = null;

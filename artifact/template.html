@@ -194,8 +194,8 @@ details.notice summary{cursor:pointer}
 .pbsvg .pbAvgE{fill:none;stroke:var(--blue);stroke-width:1;opacity:.7}.pbsvg .pbHiE{fill:none;stroke:var(--green);stroke-width:1;opacity:.8}
 .pbsvg text{font-size:13px}.pbsvg text.pbA{fill:var(--blue)}.pbsvg text.pbH{fill:var(--green)}.pbsvg .pbAx{fill:var(--muted)}
 .pblegend{display:flex;flex-wrap:wrap;gap:4px 16px}.pblegend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}.pblegend i.pbAvg{background:color-mix(in srgb,var(--blue) 25%,transparent);border:1px solid var(--blue)}.pblegend i.pbHi{background:color-mix(in srgb,var(--green) 30%,transparent);border:1px solid var(--green)}.pblegend i.pbP{height:2px;background:var(--ink);vertical-align:3px}
-.tfig .tbAvg{fill:var(--blue);opacity:.1}.tfig .tbHi{fill:var(--green);opacity:.14}.tfig .tbAvgE{stroke:var(--blue);stroke-dasharray:5 3;opacity:.75}.tfig .tbHiE{stroke:var(--green);stroke-dasharray:5 3;opacity:.85}
-.tfig text.tbAvgT,.tfig text.tbHiT{font-weight:700;stroke:var(--bg);stroke-width:3px;paint-order:stroke}.tfig text.tbAvgT{fill:var(--blue)}.tfig text.tbHiT{fill:var(--green)}
+svg .tbAvg{fill:var(--blue);opacity:.1}svg .tbHi{fill:var(--green);opacity:.14}svg .tbAvgE{stroke:var(--blue);stroke-dasharray:5 3;opacity:.75}svg .tbHiE{stroke:var(--green);stroke-dasharray:5 3;opacity:.85}
+svg text.tbAvgT,svg text.tbHiT{font-weight:700;stroke:var(--bg);stroke-width:3px;paint-order:stroke}svg text.tbAvgT{fill:var(--blue)}svg text.tbHiT{fill:var(--green)}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -323,7 +323,7 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
       <div class="kpis" id="kpis"></div>
       <div class="main">
         <div><div class="fig" id="fig"><svg role="img" aria-label="최근 120거래일 종가, 20일선, 직전 스윙 저점"></svg></div>
-          <p class="small muted" style="margin:6px 0 0">검은 선 종가 · 초록 점선 20일 이동평균 · 앰버 점선 직전 스윙 저점(손절 기준)</p></div>
+          <p class="small muted" style="margin:6px 0 0">검은 선 종가 · 초록 점선 20일 이동평균 · 앰버 점선 직전 스윙 저점(손절 기준) · 배당주는 파란 띠 평균 수익률 주가밴드, 초록 띠 고배당 주가밴드(10년, 지금 배당 기준)</p></div>
         <div><h3>규칙 기반 바닥 신호</h3><ul class="checks" id="checks"></ul></div>
       </div>
       <div class="head" id="techHead"><h2>기술적 차트</h2><span class="small muted" id="tfNote"></span></div>
@@ -471,7 +471,7 @@ function calc() {
   const m = state.metrics;
   $('result').hidden = false;
   $('ai').hidden = !sample;
-  divReady().then(() => { showDivBox(); if (state) drawTech(); });
+  divReady().then(() => { showDivBox(); if (state) { drawTech(); drawChart(); } });
   $('aiNote').textContent = sample ? '' : sampleChecked ? '이 화면에서는 AI 분석을 쓸 수 없습니다. claude.ai에서 열어 주세요.' : '';
   $('verdict').innerHTML = '';
   $('agentsWrap').hidden = true;
@@ -494,13 +494,27 @@ function drawChart() {
   const ma = c.map((_, i) => { const j = all.length - c.length + i; return j >= 19 ? all.slice(j - 19, j + 1).reduce((a, b) => a + b, 0) / 20 : null; });
   const sup = state.metrics.supportLevels.recentSwingLow;
   const vals = [...closes, sup, ...ma.filter((v) => v !== null)];
-  const lo = Math.min(...vals), hi = Math.max(...vals);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  // 배당주면 10년 배당수익률 주가 밴드(평균 수익률 구간·고배당 구간)를 깐다. 가까우면 축을 넓혀 보이게 하되 원래 폭의 절반까지만.
+  const ybx = divData?.stocks.find((q) => q.code === state.code)?.yb;
+  if (ybx) { const span = hi - lo || hi * 0.1; for (const v of [ybx.priceAvgUp, ybx.priceAvgDn, ybx.priceAtHi, ybx.priceAtMax]) { if (v < lo && lo - v <= span * 0.5) lo = v; if (v > hi && v - hi <= span * 0.5) hi = v; } lo *= 0.99; hi *= 1.01; }
   const x = (i) => L + (i / (c.length - 1)) * (W - L - R), y = (v) => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B);
+  let bands = '';
+  if (ybx) {
+    const top = T, bot = H - B, cy = (v) => Math.min(bot, Math.max(top, y(v)));
+    for (const [up, dn, cls, name] of [[ybx.priceAvgUp, ybx.priceAvgDn, 'tbAvg', '평균 수익률 주가밴드'], [ybx.priceAtHi, ybx.priceAtMax, 'tbHi', '고배당 주가밴드']]) {
+      const y1 = cy(up), y2 = cy(dn), rng = `${name} ${fmt(dn)}~${fmt(up)}`;
+      bands += y2 - y1 >= 1 ? `<rect x="${L}" y="${y1}" width="${W - L - R}" height="${y2 - y1}" class="${cls}"/>`
+        + [up, dn].filter((v) => y(v) >= top && y(v) <= bot).map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="${cls}E"/>`).join('')
+        + `<text x="${L + 4}" y="${Math.min(bot - 4, Math.max(top + 12, y1 + 13))}" class="${cls}T">${rng}</text>`
+        : `<text x="${L + 4}" y="${y1 <= top ? top + 12 : bot - 4}" class="${cls}T">${rng} ${y1 <= top ? '↑' : '↓'} (화면 밖)</text>`;
+    }
+  }
   const path = (a) => a.map((v, i) => (v === null ? '' : `${i && a[i - 1] !== null ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`)).join('');
   const ticks = [lo, (lo + hi) / 2, hi];
   const cap = state.metrics.bottomSignals.capitulation.detail;
   const ci = cap ? c.findIndex((d) => d.date === cap.date) : -1;
-  svg.innerHTML = `${ticks.map((t) => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${W - R + 6}" y="${y(t) + 4}">${fmt(t)}</text>`).join('')}
+  svg.innerHTML = `${bands}${ticks.map((t) => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${W - R + 6}" y="${y(t) + 4}">${fmt(t)}</text>`).join('')}
     <line x1="${L}" x2="${W - R}" y1="${y(sup)}" y2="${y(sup)}" stroke="var(--amber)" stroke-dasharray="3 4" stroke-width="1.5"/>
     <path d="${path(ma)}" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="6 4"/>
     <path d="${path(closes)}" fill="none" stroke="var(--ink)" stroke-width="2"/>

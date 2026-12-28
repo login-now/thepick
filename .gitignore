@@ -1,3 +1,4 @@
 node_modules/
 .env
 artifact/charts/s/
+artifact/buzz/

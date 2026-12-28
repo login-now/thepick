@@ -36,7 +36,7 @@
 `scripts/universe.js` 의 국내 주요 종목 시세를 받아 찐바닥 점수(`lib/indicators.js` 의 `bottomScore`)를 매겨 `artifact/screen.json` 으로 저장합니다. 페이지의 '바닥 후보 종목' 탭이 이 파일을 읽으며, 종목명을 누르면 분석 화면으로 불러옵니다.  `scripts/charts.mjs` 는 분석 화면의 10분봉·일봉·주봉·월봉 차트용 데이터를 `artifact/charts/{코드}.json` 으로 저장합니다(10분봉은 Yahoo 5분봉 두 개를 합쳐 최근 20거래일만 둡니다).  `scripts/dividends.mjs` 는 배당주 탭용 `artifact/dividends.json` 을 만듭니다(네이버 증권 배당 목록으로 배당 주는 국내 상장 종목 전부의 주당배당금·수익률·시가총액을 받고, Yahoo 배당 이력으로 주기·최근 배당락일을 보충. `m.stock.naver.com` 접속이 필요). 자동 갱신은 되지 않으니 장 마감 후 다시 실행해 게시하세요.
 
 ```bash
-node scripts/screen.mjs && node scripts/charts.mjs && node scripts/dividends.mjs && node scripts/charts-dividends.mjs && node scripts/build-artifact.mjs
+node scripts/screen.mjs && node scripts/charts.mjs && node scripts/dividends.mjs && node scripts/charts-dividends.mjs && node scripts/buzz.mjs && node scripts/market.mjs && node scripts/build-artifact.mjs
 ```
 
 ## 실행 (서버 버전: 시세 자동 조회 + 웹 검색)

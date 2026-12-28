@@ -197,6 +197,7 @@ details.notice summary{cursor:pointer}
 svg .tbAvg{fill:var(--blue);opacity:.1}svg .tbHi{fill:var(--green);opacity:.14}svg .tbAvgE{stroke:var(--blue);stroke-dasharray:5 3;opacity:.75}svg .tbHiE{stroke:var(--green);stroke-dasharray:5 3;opacity:.85}
 svg text.tbAvgT,svg text.tbHiT{font-weight:700;stroke:var(--bg);stroke-width:3px;paint-order:stroke}svg text.tbAvgT{fill:var(--blue)}svg text.tbHiT{fill:var(--green)}
 .figrange input{width:140px}
+.checks li.sep{border-top:1px dashed var(--line);margin-top:4px;padding-top:8px}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -876,7 +877,7 @@ function calc() {
   const m = state.metrics;
   $('result').hidden = false;
   $('ai').hidden = !sample;
-  divReady().then(() => { showDivBox(); if (state) { drawTech(); drawChart(); } });
+  divReady().then(() => { showDivBox(); if (state) { drawTech(); drawChart(); renderChecks(); } });
   $('aiNote').textContent = sample ? '' : sampleChecked ? '이 화면에서는 AI 분석을 쓸 수 없습니다. claude.ai에서 열어 주세요.' : '';
   $('verdict').innerHTML = '';
   $('agentsWrap').hidden = true;
@@ -885,11 +886,27 @@ function calc() {
   $('rStage').className = 'pill ' + (m.ruleBasedStage.startsWith('3') || m.ruleBasedStage.startsWith('4') ? 'good' : m.ruleBasedStage.startsWith('1') || m.ruleBasedStage.startsWith('2') ? 'warn' : '');
   const k = [['종가', fmt(m.price.close)], ['52주 고점 대비', `${fmt(m.price.drawdownFromHighPct, 1)}%`], ['RSI(14)', fmt(m.momentum.rsi14, 1)], ['20일선 대비', `${fmt(m.trend.closeVsMa20Pct, 1)}%`], ['거래량/20일 평균', `${fmt(m.volume.ratioToAvg20, 2)}배`], ['찐바닥 점수', `${bottomScore(m)}점`]];
   $('kpis').innerHTML = k.map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('');
-  $('checks').innerHTML = Object.entries(m.bottomSignals).map(([key, s]) => `<li><span class="dot ${s.hit === true ? 'on' : s.hit === null ? 'na' : ''}"></span><span>${LABEL[key]}${s.hit === null ? ' <span class="small muted">· AI가 판단</span>' : ''}</span></li>`).join('');
+  renderChecks();
   drawChart();
   drawTech();
 }
 
+// 규칙 기반 신호 + (배당주면) 10년 배당수익률 주가밴드 위치
+function renderChecks() {
+  if (!state) return;
+  const m = state.metrics;
+  let h = Object.entries(m.bottomSignals).map(([key, s]) => `<li><span class="dot ${s.hit === true ? 'on' : s.hit === null ? 'na' : ''}"></span><span>${LABEL[key]}${s.hit === null ? ' <span class="small muted">· AI가 판단</span>' : ''}</span></li>`).join('');
+  const yb = divData?.stocks.find((q) => q.code === state.code)?.yb, cl = state.candles.at(-1)?.close;
+  if (yb && cl) {
+    const gap = (v) => `${fmt((1 - v / cl) * 100, 1)}% 더 내려가야`;
+    const inHi = cl <= yb.priceAtHi, inAvg = cl <= yb.priceAvgUp;
+    const hiTxt = cl < yb.priceAtMax ? `하한 ${fmt(yb.priceAtMax)}원보다 낮음` : inHi ? '구간 안' : `상한 ${fmt(yb.priceAtHi)}원까지 ${gap(yb.priceAtHi)} 함`;
+    const avgTxt = cl < yb.priceAvgDn ? `하한 ${fmt(yb.priceAvgDn)}원 아래(평균보다 싸다)` : inAvg ? '구간 안' : `상한 ${fmt(yb.priceAvgUp)}원까지 ${gap(yb.priceAvgUp)} 함`;
+    h += `<li class="sep"><span class="dot ${inHi ? 'on' : ''}"></span><span>고배당 주가밴드 ${fmt(yb.priceAtMax)}~${fmt(yb.priceAtHi)}원 <span class="small muted">· ${hiTxt}</span></span></li>`
+      + `<li><span class="dot ${inAvg ? 'on' : ''}"></span><span>평균 수익률 주가밴드 ${fmt(yb.priceAvgDn)}~${fmt(yb.priceAvgUp)}원 이하 <span class="small muted">· ${avgTxt}</span></span></li>`;
+  }
+  $('checks').innerHTML = h;
+}
 const fig = $('fig'), svg = fig.querySelector('svg');
 // 요약 선차트: 일·주·월봉 종가 선, 휠·기간 막대로 보이는 봉 수를 바꾼다
 let figTf = 'd';
@@ -1501,7 +1518,7 @@ function openStock(code, navigate = true, toChart = false) {
   $('memo').value = '';
   userTouched = false;
   calc();
-  if (state) { state.code = st.code; endBack = 0; loadCharts(st.code); drawTech(); showDivBox(); }
+  if (state) { state.code = st.code; endBack = 0; loadCharts(st.code); drawTech(); renderChecks(); showDivBox(); }
   if (navigate) goAnalyze(toChart);
 }
 function goAnalyze(toChart) {
@@ -1911,7 +1928,7 @@ async function openDividendChart(code, btn, toChart = true) {
     userTouched = false;
     chartCache[code] = { d: toBars(c.d), w: toBars(c.w), m: toBars(c.m), i: toBars(c.i) };
     calc();
-    if (state) { state.code = code; endBack = 0; drawTech(); drawChart(); showDivBox(); }
+    if (state) { state.code = code; endBack = 0; drawTech(); drawChart(); renderChecks(); showDivBox(); }
     btn.disabled = false; btn.textContent = label;
     goAnalyze(toChart);
   } catch { btn.disabled = false; btn.textContent = '차트 없음'; setTimeout(() => (btn.textContent = label), 2000); }

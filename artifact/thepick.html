@@ -198,6 +198,7 @@ svg .tbAvg{fill:var(--blue);opacity:.1}svg .tbHi{fill:var(--green);opacity:.14}s
 svg text.tbAvgT,svg text.tbHiT{font-weight:700;stroke:var(--bg);stroke-width:3px;paint-order:stroke}svg text.tbAvgT{fill:var(--blue)}svg text.tbHiT{fill:var(--green)}
 .figrange input{width:140px}
 .checks li.sep{border-top:1px dashed var(--line);margin-top:4px;padding-top:8px}
+svg .fairL{stroke:#c2378f;stroke-width:1.6;stroke-dasharray:8 4}svg text.fairT{fill:#c2378f;font-weight:700;stroke:var(--bg);stroke-width:3px;paint-order:stroke}.pblegend i.pbF{height:0;border-top:2px dashed #c2378f;vertical-align:3px}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -327,7 +328,7 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
         <div><div class="chartbar" style="margin:0 0 6px"><div class="row" id="figTf" role="group" aria-label="선차트 주기"><button type="button" class="ghost on" data-ftf="d">일봉</button><button type="button" class="ghost" data-ftf="w">주봉</button><button type="button" class="ghost" data-ftf="m">월봉</button></div>
           <label class="row small figrange" style="margin:0">기간 <input type="range" id="figN" min="20" max="120" value="120" aria-label="표시 기간"> <span id="figNl" class="num muted"></span></label></div>
           <div class="fig" id="fig" title="마우스 휠로 기간 늘리기·줄이기"><svg role="img" aria-label="최근 120거래일 종가, 20일선, 직전 스윙 저점"></svg></div>
-          <p class="small muted" style="margin:6px 0 0">휠(또는 기간 막대)로 기간을 늘리고 줄입니다 · 검은 선 종가 · 초록 점선 20봉 이동평균 · 앰버 점선 직전 스윙 저점(손절 기준) · 배당주는 파란 띠 평균 수익률 주가밴드, 초록 띠 고배당 주가밴드(10년, 지금 배당 기준)</p></div>
+          <p class="small muted" style="margin:6px 0 0">휠(또는 기간 막대)로 기간을 늘리고 줄입니다 · 검은 선 종가 · 초록 점선 20봉 이동평균 · 앰버 점선 직전 스윙 저점(손절 기준) · 배당주는 파란 띠 평균 수익률 주가밴드, 초록 띠 고배당 주가밴드(10년, 지금 배당 기준), 분홍 점선 배당 적정가(최근 5년 평균 배당금 ÷ 10년 평균 수익률)</p></div>
         <div><h3>규칙 기반 바닥 신호</h3><ul class="checks" id="checks"></ul></div>
       </div>
       <div class="head" id="techHead"><h2>기술적 차트</h2><span class="small muted" id="tfNote"></span></div>
@@ -903,6 +904,7 @@ function renderChecks() {
     const hiTxt = cl < yb.priceAtMax ? `하한 ${fmt(yb.priceAtMax)}원보다 낮음` : inHi ? '구간 안' : `상한 ${fmt(yb.priceAtHi)}원까지 ${gap(yb.priceAtHi)} 함`;
     const avgTxt = cl < yb.priceAvgDn ? `하한 ${fmt(yb.priceAvgDn)}원 아래(평균보다 싸다)` : inAvg ? '구간 안' : `상한 ${fmt(yb.priceAvgUp)}원까지 ${gap(yb.priceAvgUp)} 함`;
     h += `<li class="sep"><span class="dot ${inHi ? 'on' : ''}"></span><span>고배당 주가밴드 ${fmt(yb.priceAtMax)}~${fmt(yb.priceAtHi)}원 <span class="small muted">· ${hiTxt}</span></span></li>`
+      + (() => { const f = fairCode(state.code); return f ? `<li><span class="dot ${cl <= f.price ? 'on' : ''}"></span><span>배당 적정가 ${fmt(f.price)}원 이하 <span class="small muted">· ${cl <= f.price ? `현재가가 ${fmt((1 - cl / f.price) * 100, 1)}% 아래` : `${fmt((cl / f.price - 1) * 100, 1)}% 위`}</span></span></li>` : ''; })()
       + `<li><span class="dot ${inAvg ? 'on' : ''}"></span><span>평균 수익률 주가밴드 ${fmt(yb.priceAvgDn)}~${fmt(yb.priceAvgUp)}원 이하 <span class="small muted">· ${avgTxt}</span></span></li>`;
   }
   $('checks').innerHTML = h;
@@ -932,7 +934,8 @@ function drawChart() {
   let lo = Math.min(...vals), hi = Math.max(...vals);
   // 배당주면 10년 배당수익률 주가 밴드(평균 수익률 구간·고배당 구간)를 깐다. 가까우면 축을 넓혀 보이게 하되 원래 폭의 절반까지만.
   const ybx = divData?.stocks.find((q) => q.code === state.code)?.yb;
-  if (ybx) { const span = hi - lo || hi * 0.1; for (const v of [ybx.priceAvgUp, ybx.priceAvgDn, ybx.priceAtHi, ybx.priceAtMax]) { if (v < lo && lo - v <= span * 0.5) lo = v; if (v > hi && v - hi <= span * 0.5) hi = v; } lo *= 0.99; hi *= 1.01; }
+  const fpx = ybx ? fairCode(state.code) : null;
+  if (ybx) { const span = hi - lo || hi * 0.1; for (const v of [ybx.priceAvgUp, ybx.priceAvgDn, ybx.priceAtHi, ybx.priceAtMax, fpx?.price].filter(Boolean)) { if (v < lo && lo - v <= span * 0.5) lo = v; if (v > hi && v - hi <= span * 0.5) hi = v; } lo *= 0.99; hi *= 1.01; }
   const x = (i) => L + (i / (c.length - 1)) * (W - L - R), y = (v) => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B);
   let bands = '';
   if (ybx) {
@@ -949,6 +952,9 @@ function drawChart() {
   const ticks = [lo, (lo + hi) / 2, hi];
   const cap = figTf === 'd' ? state.metrics.bottomSignals.capitulation.detail : null;
   const ci = cap ? c.findIndex((d) => d.date === cap.date) : -1;
+  if (fpx) { const fy = y(fpx.price), top = T, bot = H - B;
+    bands += fy >= top && fy <= bot ? `<line x1="${L}" x2="${W - R}" y1="${fy}" y2="${fy}" class="fairL"/><text x="${W - R - 4}" y="${fy - 4}" text-anchor="end" class="fairT">배당 적정가 ${fmt(fpx.price)}</text>`
+      : `<text x="${W - R - 4}" y="${fy < top ? top + 12 : bot - 4}" text-anchor="end" class="fairT">배당 적정가 ${fmt(fpx.price)} ${fy < top ? '↑' : '↓'} (화면 밖)</text>`; }
   svg.innerHTML = `${bands}${ticks.map((t) => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${W - R + 6}" y="${y(t) + 4}">${fmt(t)}</text>`).join('')}
     <line x1="${L}" x2="${W - R}" y1="${y(sup)}" y2="${y(sup)}" stroke="var(--amber)" stroke-dasharray="3 4" stroke-width="1.5"/>
     <path d="${path(ma)}" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="6 4"/>
@@ -1072,6 +1078,10 @@ function drawTech() {
   }
   // 배당수익률 밴드: 지금 배당 기준 평균 수익률 구간·고배당 구간 주가를 연한 박스와 상한선·하한선으로 (배당주만, 일·주·월봉)
   const ybx = tf !== 'i' && divData ? divData.stocks.find((q) => q.code === state?.code)?.yb : null;
+  const fpx = ybx ? fairCode(state.code) : null;
+  if (fpx) { const fy = py(fpx.price), top = P.price.top, bot = P.price.top + P.price.h;
+    out.push(fy >= top && fy <= bot ? `<line x1="${L}" x2="${W - R}" y1="${fy}" y2="${fy}" class="fairL"/><text x="${W - R - 4}" y="${fy - 4}" text-anchor="end" class="fairT">배당 적정가 ${fmt(fpx.price)}</text>`
+      : `<text x="${W - R - 4}" y="${fy < top ? top + 26 : bot - 4}" text-anchor="end" class="fairT">배당 적정가 ${fmt(fpx.price)} ${fy < top ? '↑' : '↓'} (화면 밖)</text>`); }
   if (ybx) {
     const top = P.price.top, bot = P.price.top + P.price.h, cy = (v) => Math.min(bot, Math.max(top, py(v)));
     for (const [up, dn, cls, name] of [[ybx.priceAvgUp, ybx.priceAvgDn, 'tbAvg', '평균 수익률 구간'], [ybx.priceAtHi, ybx.priceAtMax, 'tbHi', '고배당 구간']]) {
@@ -1760,11 +1770,11 @@ function bandSvg(yb) {
 }
 // 배당수익률 가격 밴드: 매달 '최근 12개월 배당 합 ÷ 기준 수익률' 을 주가로 바꿔 구간으로 칠하고 그 위에 실제 주가를 그린다.
 // 고배당 구간 = 수익률 상위 10%(p90)~최고 수익률, 평균 구간 = 평균 ± 0.5 표준편차. 각 구간의 위·아래 가장자리가 상한선·하한선.
-function priceBandSvg(yb) {
+function priceBandSvg(yb, fair) {
   if (!yb.px || !yb.tt) return '';
   const W = 1000, H = 300, L = 8, R = 150, T = 10, B = 24, n = yb.px.length, X = (i) => L + (i / Math.max(1, n - 1)) * (W - L - R);
   const pr = (i, y) => (yb.tt[i] ? (yb.tt[i] / y) * 100 : null);
-  const vals = [...yb.px, ...yb.px.map((_, i) => pr(i, yb.avgLo)), ...yb.px.map((_, i) => pr(i, yb.max))].filter((v) => v > 0);
+  const vals = [...yb.px, ...yb.px.map((_, i) => pr(i, yb.avgLo)), ...yb.px.map((_, i) => pr(i, yb.max)), fair?.price].filter((v) => v > 0);
   const mn = Math.min(...vals) * 0.95, mx = Math.max(...vals) * 1.03, Y = (v) => T + (1 - (v - mn) / (mx - mn)) * (H - T - B);
   const segs = []; let cur = [];
   for (let i = 0; i < n; i++) { if (yb.tt[i]) cur.push(i); else if (cur.length) { segs.push(cur); cur = []; } }
@@ -1780,11 +1790,21 @@ function priceBandSvg(yb) {
   return `<svg viewBox="0 0 ${W} ${H}" class="pbsvg" role="img" aria-label="최근 ${Math.round(yb.months / 12)}년 주가와 배당수익률 가격 밴드: 평균 구간 ${fmt(yb.priceAvgDn)}~${fmt(yb.priceAvgUp)}원, 고배당 구간 ${fmt(yb.priceAtMax)}~${fmt(yb.priceAtHi)}원, 현재 ${fmt(yb.px[last])}원">
     ${area(yb.avgLo, yb.avgHi, 'pbAvg')}${area(yb.hi, yb.max, 'pbHi')}
     ${edge(yb.avgLo, 'pbAvgE')}${edge(yb.avgHi, 'pbAvgE')}${edge(yb.hi, 'pbHiE')}${edge(yb.max, 'pbHiE')}
+    ${fair ? `<line x1="${L}" x2="${W - R}" y1="${Y(fair.price)}" y2="${Y(fair.price)}" class="fairL"/><text x="${L + 4}" y="${Y(fair.price) - 5}" class="fairT">배당 적정가 ${fmt(fair.price)}원</text>` : ''}
     <path d="${price}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
     <circle cx="${X(last)}" cy="${Y(yb.px[last])}" r="4" fill="var(--ink)"/>
     ${tags.map(([y, t, c]) => `<text x="${W - R + 6}" y="${(y + 3.5).toFixed(1)}" class="${c}">${t}</text>`).join('')}
     <text x="${L}" y="${H - 6}" class="pbAx">${esc(yb.from)}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" class="pbAx">${esc(yb.to ?? '')}</text></svg>`;
 }
+// 배당 적정가 = 최근 5년(올해 제외) 연평균 주당배당금 ÷ 10년 평균 배당수익률. 평균 배당금과 평균 배당률이 맞는 가격대.
+function fairOf(x) {
+  if (!x?.yb || !x.hist?.length) return null;
+  const now = Number(divData.asOf.slice(0, 4)), yt = yearTotals(x).filter(([y]) => Number(y) < now && Number(y) >= now - 5);
+  if (yt.length < 3) return null;
+  const dps = yt.reduce((a, [, v]) => a + v, 0) / yt.length;
+  return dps > 0 ? { price: Math.round(dps / (x.yb.avg / 100)), dps: Math.round(dps), yld: x.yb.avg, years: `${yt[0][0]}~${yt.at(-1)[0]}` } : null;
+}
+const fairCode = (code) => (divData ? fairOf(divData.stocks.find((q) => q.code === code)) : null);
 function yearTotals(x) {
   const m = new Map(); for (const [d, a] of x.hist || []) m.set(d.slice(0, 4), (m.get(d.slice(0, 4)) || 0) + a);
   const ys = [...m.keys()].sort(), first = Number(ys[0]), last = Number(divData.asOf.slice(0, 4));
@@ -1803,8 +1823,8 @@ function dvDetail(x) {
     <ul class="checks">${SIG.map((g) => `<li><span class="dot ${b.signals[g.id] ? 'on' : ''}"></span><span><b>${esc(g.title)}</b> · ${b.signals[g.id] ? '충족' : '미충족'}</span></li>`).join('')}</ul>` : '<p class="small muted">일봉 데이터가 부족합니다.</p>'}
     ${p ? `<div class="k">52주 위치</div><div class="p52 big"><div class="t"><i style="left:${p.pos}%"></i></div><div class="row small" style="justify-content:space-between"><span>최저 ${fmt(p.lo)}</span><span>현재 ${fmt(p.close)} (저점 +${fmt(p.fromLowPct, 1)}% · 고점 ${fmt(p.fromHighPct, 1)}%)</span><span>최고 ${fmt(p.hi)}</span></div></div>` : ''}</div>`);
   // 3) 가격 매력
-  sec.push(`<div class="wide"><h3>② 지금 가격이 싼가 · 10년 배당수익률 밴드</h3>${yb ? `<div class="scroll pbwrap">${priceBandSvg(yb)}</div>
-    <div class="pblegend small"><span><i class="pbAvg"></i>평균 수익률 구간 ${fmt(yb.priceAvgDn)}~${fmt(yb.priceAvgUp)}원 (수익률 ${dpct(yb.avgLo)}~${dpct(yb.avgHi)})</span><span><i class="pbHi"></i>고배당 구간 ${fmt(yb.priceAtMax)}~${fmt(yb.priceAtHi)}원 (수익률 ${dpct(yb.hi)}~${dpct(yb.max)})</span><span><i class="pbP"></i>월말 주가</span></div>
+  sec.push(`<div class="wide"><h3>② 지금 가격이 싼가 · 10년 배당수익률 밴드</h3>${yb ? `<div class="scroll pbwrap">${priceBandSvg(yb, fairOf(x))}</div>
+    <div class="pblegend small"><span><i class="pbAvg"></i>평균 수익률 구간 ${fmt(yb.priceAvgDn)}~${fmt(yb.priceAvgUp)}원 (수익률 ${dpct(yb.avgLo)}~${dpct(yb.avgHi)})</span><span><i class="pbHi"></i>고배당 구간 ${fmt(yb.priceAtMax)}~${fmt(yb.priceAtHi)}원 (수익률 ${dpct(yb.hi)}~${dpct(yb.max)})</span><span><i class="pbP"></i>월말 주가</span>${fairOf(x) ? `<span><i class="pbF"></i>배당 적정가 ${fmt(fairOf(x).price)}원 = ${fairOf(x).years} 평균 배당 ${fmt(fairOf(x).dps)}원 ÷ 10년 평균 수익률 ${dpct(yb.avg)}</span>` : ''}</div>
     <p class="small muted" style="margin:4px 0 10px">${yb.months < 110 ? `상장·배당 이력이 짧아 최근 ${Math.round(yb.months / 12)}년(${yb.months}개월)으로 계산했습니다. ` : ''}색 띠는 그 달의 최근 12개월 배당을 기준 수익률로 나눈 주가 범위이고, 띠의 위·아래 선이 상한선·하한선입니다. 오른쪽 숫자는 지금 배당(${fmt(yb.ttm, 0)}원) 기준 가격입니다.</p>
     <div class="dvgrid" style="margin:0"><div>${bandSvg(yb)}<p class="small muted" style="margin:2px 0 0">수익률 추이</p></div><div>
     <table><tbody><tr><td>현재 수익률(최근 12개월 배당 ${fmt(yb.ttm, 0)}원 ÷ 종가)</td><td class="r num"><b>${dpct(yb.cur)}</b></td></tr>
@@ -1812,6 +1832,7 @@ function dvDetail(x) {
     ${(() => { const v = yb.series.slice(-61, -1).filter((y) => y > 0); if (v.length < 12) return ''; const a5 = Math.round((v.reduce((x, y) => x + y, 0) / v.length) * 100) / 100;
       return `<tr><td>지난 5년 평균 수익률${v.length < 55 ? ` (${v.length}개월)` : ''}</td><td class="r num">${dpct(a5)}</td></tr><tr><td>5년 평균 수익률이 되는 주가</td><td class="r num">${fmt(Math.round(yb.ttm / (a5 / 100)))}원</td></tr>`; })()}
     <tr><td>10년 평균 수익률이 되는 주가</td><td class="r num">${fmt(yb.priceAtAvg)}원</td></tr>
+    ${fairOf(x) ? `<tr><td><b>배당 적정가</b> (${fairOf(x).years} 평균 배당 ${fmt(fairOf(x).dps)}원 ÷ 10년 평균 ${dpct(yb.avg)})</td><td class="r num"><b>${fmt(fairOf(x).price)}원</b></td></tr>` : ''}
     <tr><td>평균 구간 상한선 · 하한선</td><td class="r num">${fmt(yb.priceAvgUp)} · ${fmt(yb.priceAvgDn)}원</td></tr>
     <tr><td><b>고배당 구간 가격</b> 상한선 · 하한선</td><td class="r num"><b>${fmt(yb.priceAtHi)}</b> · ${fmt(yb.priceAtMax)}원</td></tr></tbody></table></div></div>
     ${p ? `<p class="small" style="margin:6px 0"><b class="${yb.priceAtHi >= p.close ? 'good' : ''}">${yb.priceAtHi >= p.close ? `현재가 ${fmt(p.close)}원이 이미 고배당 구간 안입니다(기준 가격보다 ${fmt((1 - p.close / yb.priceAtHi) * 100, 1)}% 낮음).` : `고배당 구간까지 현재가 ${fmt(p.close)}원에서 ${fmt((1 - yb.priceAtHi / p.close) * 100, 1)}% 더 내려가야 합니다.`}</b></p>` : ''}

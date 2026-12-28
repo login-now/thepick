@@ -196,6 +196,7 @@ details.notice summary{cursor:pointer}
 .pblegend{display:flex;flex-wrap:wrap;gap:4px 16px}.pblegend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}.pblegend i.pbAvg{background:color-mix(in srgb,var(--blue) 25%,transparent);border:1px solid var(--blue)}.pblegend i.pbHi{background:color-mix(in srgb,var(--green) 30%,transparent);border:1px solid var(--green)}.pblegend i.pbP{height:2px;background:var(--ink);vertical-align:3px}
 svg .tbAvg{fill:var(--blue);opacity:.1}svg .tbHi{fill:var(--green);opacity:.14}svg .tbAvgE{stroke:var(--blue);stroke-dasharray:5 3;opacity:.75}svg .tbHiE{stroke:var(--green);stroke-dasharray:5 3;opacity:.85}
 svg text.tbAvgT,svg text.tbHiT{font-weight:700;stroke:var(--bg);stroke-width:3px;paint-order:stroke}svg text.tbAvgT{fill:var(--blue)}svg text.tbHiT{fill:var(--green)}
+.figrange input{width:140px}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -322,8 +323,10 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
       <div class="head"><h2 id="rTitle"></h2><span class="pill" id="rStage"></span></div>
       <div class="kpis" id="kpis"></div>
       <div class="main">
-        <div><div class="fig" id="fig"><svg role="img" aria-label="최근 120거래일 종가, 20일선, 직전 스윙 저점"></svg></div>
-          <p class="small muted" style="margin:6px 0 0">검은 선 종가 · 초록 점선 20일 이동평균 · 앰버 점선 직전 스윙 저점(손절 기준) · 배당주는 파란 띠 평균 수익률 주가밴드, 초록 띠 고배당 주가밴드(10년, 지금 배당 기준)</p></div>
+        <div><div class="chartbar" style="margin:0 0 6px"><div class="row" id="figTf" role="group" aria-label="선차트 주기"><button type="button" class="ghost on" data-ftf="d">일봉</button><button type="button" class="ghost" data-ftf="w">주봉</button><button type="button" class="ghost" data-ftf="m">월봉</button></div>
+          <label class="row small figrange" style="margin:0">기간 <input type="range" id="figN" min="20" max="120" value="120" aria-label="표시 기간"> <span id="figNl" class="num muted"></span></label></div>
+          <div class="fig" id="fig" title="마우스 휠로 기간 늘리기·줄이기"><svg role="img" aria-label="최근 120거래일 종가, 20일선, 직전 스윙 저점"></svg></div>
+          <p class="small muted" style="margin:6px 0 0">휠(또는 기간 막대)로 기간을 늘리고 줄입니다 · 검은 선 종가 · 초록 점선 20봉 이동평균 · 앰버 점선 직전 스윙 저점(손절 기준) · 배당주는 파란 띠 평균 수익률 주가밴드, 초록 띠 고배당 주가밴드(10년, 지금 배당 기준)</p></div>
         <div><h3>규칙 기반 바닥 신호</h3><ul class="checks" id="checks"></ul></div>
       </div>
       <div class="head" id="techHead"><h2>기술적 차트</h2><span class="small muted" id="tfNote"></span></div>
@@ -888,11 +891,24 @@ function calc() {
 }
 
 const fig = $('fig'), svg = fig.querySelector('svg');
+// 요약 선차트: 일·주·월봉 종가 선, 휠·기간 막대로 보이는 봉 수를 바꾼다
+let figTf = 'd';
+const figNs = { d: 120, w: 104, m: 120 }, FTF = { d: '거래일', w: '주', m: '개월' };
+function figSeries() {
+  const cd = state.code && chartCache[state.code];
+  if (figTf === 'd') return cd && typeof cd === 'object' && cd.d.length > state.candles.length ? cd.d : state.candles;
+  if (cd && typeof cd === 'object' && cd[figTf]?.length) return cd[figTf];
+  return aggregate(state.candles, figTf === 'w' ? mondayOf : (k) => k.slice(0, 7));
+}
 function drawChart() {
   if (!state || $('analyze').hidden) return;
   const W = fig.clientWidth, H = fig.clientHeight, L = 8, R = 62, T = 14, B = 22;
-  const c = state.candles.slice(-120), closes = c.map((x) => x.close);
-  const all = state.candles.map((x) => x.close);
+  const ser = figSeries(), N = Math.max(10, Math.min(ser.length, figNs[figTf]));
+  const nIn = $('figN'); nIn.max = Math.max(20, ser.length); nIn.min = Math.min(20, ser.length); nIn.value = N;
+  $('figNl').textContent = `${N}${FTF[figTf]}`;
+  svg.setAttribute('aria-label', `최근 ${N}${FTF[figTf]} 종가 선차트, 20봉 이동평균, 직전 스윙 저점`);
+  const c = ser.slice(-N), closes = c.map((x) => x.close);
+  const all = ser.map((x) => x.close);
   const ma = c.map((_, i) => { const j = all.length - c.length + i; return j >= 19 ? all.slice(j - 19, j + 1).reduce((a, b) => a + b, 0) / 20 : null; });
   const sup = state.metrics.supportLevels.recentSwingLow;
   const vals = [...closes, sup, ...ma.filter((v) => v !== null)];
@@ -914,7 +930,7 @@ function drawChart() {
   }
   const path = (a) => a.map((v, i) => (v === null ? '' : `${i && a[i - 1] !== null ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`)).join('');
   const ticks = [lo, (lo + hi) / 2, hi];
-  const cap = state.metrics.bottomSignals.capitulation.detail;
+  const cap = figTf === 'd' ? state.metrics.bottomSignals.capitulation.detail : null;
   const ci = cap ? c.findIndex((d) => d.date === cap.date) : -1;
   svg.innerHTML = `${bands}${ticks.map((t) => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${W - R + 6}" y="${y(t) + 4}">${fmt(t)}</text>`).join('')}
     <line x1="${L}" x2="${W - R}" y1="${y(sup)}" y2="${y(sup)}" stroke="var(--amber)" stroke-dasharray="3 4" stroke-width="1.5"/>
@@ -926,6 +942,9 @@ function drawChart() {
 }
 const ro = new ResizeObserver(drawChart);
 ro.observe(fig);
+$('figTf').onclick = (e) => { const b = e.target.closest('[data-ftf]'); if (!b) return; figTf = b.dataset.ftf; $('figTf').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); drawChart(); };
+$('figN').oninput = () => { figNs[figTf] = Number($('figN').value); drawChart(); };
+fig.addEventListener('wheel', (e) => { if (!state) return; e.preventDefault(); const len = figSeries().length; figNs[figTf] = Math.round(Math.max(20, Math.min(len, figNs[figTf] * (e.deltaY > 0 ? 1.15 : 1 / 1.15)))); drawChart(); }, { passive: false });
 
 /* 기술적 차트: 캔들+이평, 거래량, MACD, RSI, OBV 를 한 SVG 에 패널로 쌓는다 */
 const tfig = $('tfig'), tsvg = tfig.querySelector('svg');
@@ -970,7 +989,7 @@ function loadCharts(code) {
   fetch(`charts/${code}.json`).then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((d) => { chartCache[code] = { d: toBars(d.d), w: toBars(d.w), m: toBars(d.m), i: toBars(d.i) }; })
     .catch(() => { chartCache[code] = 'none'; })
-    .finally(() => { if (state?.code === code) drawTech(); });
+    .finally(() => { if (state?.code === code) { drawTech(); drawChart(); } });
 }
 function tfCandles() {
   const cd = state.code && chartCache[state.code];
@@ -1892,7 +1911,7 @@ async function openDividendChart(code, btn, toChart = true) {
     userTouched = false;
     chartCache[code] = { d: toBars(c.d), w: toBars(c.w), m: toBars(c.m), i: toBars(c.i) };
     calc();
-    if (state) { state.code = code; endBack = 0; drawTech(); showDivBox(); }
+    if (state) { state.code = code; endBack = 0; drawTech(); drawChart(); showDivBox(); }
     btn.disabled = false; btn.textContent = label;
     goAnalyze(toChart);
   } catch { btn.disabled = false; btn.textContent = '차트 없음'; setTimeout(() => (btn.textContent = label), 2000); }

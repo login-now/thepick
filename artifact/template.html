@@ -1,5 +1,5 @@
-<title>찐 바닥 판별기</title>
-<meta name="claude:search" content="하락장에서 진짜 바닥을 가려내는 가이드와 종목 분석 도구입니다. 국내 주요 204종목을 찐바닥 점수 순으로 보여 주고 기본으로 바닥 국면이면서 70점 이상인 종목만 추립니다. 종목을 검색하거나 누르면 일봉이 자동으로 불러와져 캔들차트, 이동평균, 거래량, MACD, RSI, OBV 패널과 7가지 바닥 신호가 나오고, AI 분석팀이 분할 매수 단계를 판정합니다. 분석 결과는 마지막 탭에서 보고서로 정리되고, 배당주 탭에서는 배당을 주는 국내 상장 종목 전부(약 1,400개)를 배당수익률·시가총액·주기·배당 성장으로 걸러 볼 수 있습니다.">
+<title>찐바닥 종목 포착가이더</title>
+<meta name="claude:search" content="찐바닥 종목 포착가이더: 하락장에서 가짜 바닥을 거르고 진짜 바닥 종목을 찾아 상승 수익과 배당 수익을 함께 노리는 가이드와 분석 도구입니다. 찐바닥 7가지 신호 가이드, 국내 주요 204종목의 찐바닥 점수, 배당을 주는 국내 상장 종목 전부(약 1,400개)의 연속 배당 연수·5년 배당수익률 밴드(가격 매력)·배당 안정성·배당성향·실적·배당 캘린더·저가 매수 후보·배당 포트폴리오, 종목별 캔들차트(10분·일·주·월봉, 이동평균, 매물대, MACD, RSI, OBV)와 AI 분석팀(기술·수급·바닥·펀더멘털·배당·리스크)의 판정과 보고서를 제공합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -145,6 +145,32 @@ summary{font-weight:700}
 .tag.w{background:var(--amberSoft);color:var(--amber)}
 .chartbtn{min-height:30px;padding:2px 10px;font-size:13px;margin-left:8px;vertical-align:1px;border-radius:999px}
 .chartbtn:hover{border-color:var(--green);color:var(--green)}
+.dvtabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:1px solid var(--line)}
+.dvtabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);font-weight:700;padding:8px 12px;min-height:40px}
+.dvtabs button.on{color:var(--ink);border-bottom-color:var(--green)}
+b.good{color:var(--green)}b.warn{color:var(--amber)}.v.good{color:var(--green)}.v.warn{color:var(--amber)}
+.bandm{display:flex;flex-direction:column;min-width:110px}.bandm b{font:700 18px "Space Grotesk"}
+.p52{min-width:110px}.p52 .t{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--line) 50%,var(--red));margin:6px 0 4px}
+.p52 .t i{position:absolute;top:-4px;width:4px;height:14px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.p52.big .t{height:8px}
+.dvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 28px}
+.dvgrid>.wide{grid-column:1/-1}
+.dvgrid h3{margin:0 0 6px;font-size:16px}
+.dvgrid table{width:100%;border-collapse:collapse;font-size:14px}.dvgrid td,.dvgrid th{padding:5px 6px 5px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.dvgrid th{color:var(--muted)}.dvgrid .r{text-align:right}
+.dvsum{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.dvsum .l{font-size:13px;color:var(--muted)}.dvsum .v{font:700 26px "Space Grotesk"}
+.bandsvg{width:100%;max-width:420px;height:auto;display:block;margin:4px 0}
+.dvbars.long{height:120px;gap:2px}.dvbars.long i{width:85%}.dvbars.long span{font-size:10px}
+.dvbars.mon{height:160px}.dvbars.mon div:last-child i{background:var(--amber);opacity:.85}
+.dvgrid .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 24px}
+.mstrip{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:4px 0}.mstrip span{text-align:center;font-size:12px;padding:4px 0;border-radius:4px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.mstrip span.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.calgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:12px}
+.calm{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.calm h3{margin:0 0 6px;font-size:16px}
+.calm ul{list-style:none;margin:0;padding:0}.calm li{display:flex;flex-direction:column;padding:5px 0;border-bottom:1px solid var(--line)}.calm li:last-child{border:0}
+details.notice summary{cursor:pointer}
+.concept{margin:0 0 8px}.concept .eyebrow{font-size:13px;font-weight:700;color:var(--green)}.concept h2{margin:4px 0 12px}.concept a{color:var(--green);font-weight:700}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -166,48 +192,76 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
 </style>
 
 <header class="band top"><div class="wrap">
-  <h1>찐 바닥 판별기</h1>
-  <p>하락장에서 가짜 바닥을 거르고, 진짜 바닥을 단계별로 확인합니다.</p>
-  <nav class="tabs"><a href="#guide" id="t-guide">바닥 포착 가이드</a><a href="#list" id="t-list">바닥 후보 종목</a><a href="#dividend" id="t-dividend">배당주</a><a href="#analyze" id="t-analyze">AI 종목 분석</a><a href="#report" id="t-report">분석 보고서</a></nav>
+  <h1>찐바닥 종목 포착가이더</h1>
+  <p>하락장에서 가짜 바닥을 거르고, 진짜 바닥종목들을 찾아내어 상승 수익과 배당 수익을 만들어갑시다.</p>
+  <nav class="tabs"><a href="#guide" id="t-guide">바닥 포착 가이드</a><a href="#list" id="t-list">찐바닥 종목</a><a href="#dividend" id="t-dividend">찐바닥 배당주</a><a href="#analyze" id="t-analyze">AI 종목 분석</a><a href="#report" id="t-report">분석 보고서</a></nav>
 </div></header>
 
 <main class="band"><div class="wrap">
   <section id="guide"></section>
 
   <section id="list" hidden>
-    <div class="head" style="margin-top:0"><h2 id="lTitle">바닥 후보 종목</h2>
+    <div class="head" style="margin-top:0"><h2 id="lTitle">찐바닥 종목</h2>
       <div class="row"><button type="button" class="ghost" id="f70">바닥 국면 · 70점 이상</button><button type="button" class="ghost" id="fCand">바닥 국면 전체</button><button type="button" class="ghost" id="fAll">전체</button></div></div>
     <p class="small muted" id="lNote" style="margin:8px 0 0">종목 시세를 불러오는 중…</p>
     <div class="scroll" style="margin-top:12px"><table class="tbl stack" id="tbl">
       <thead><tr><th>순위</th><th>종목</th><th>찐바닥 점수</th><th>단계</th><th class="r">종가</th><th class="r">고점 대비</th><th class="r">RSI</th><th>신호</th></tr></thead>
       <tbody id="rows"></tbody></table></div>
-    <p class="small muted">기본은 바닥 국면이면서 70점 이상인 종목만 보여 줍니다. 점수 = 가이드 6개 기술적 신호 가중합(투매 15 · 과매도 10 · 다이버전스 20 · 저점 상승 20 · 20일선 회복 15 · 상승일 거래량 15) + 낙폭 가산점 최대 5. 바닥 국면(과매도·투매·고점 대비 -20% 이상)이 아니면 30%만 인정합니다. 종목명을 누르면 분석 화면으로 불러옵니다.</p>
+    <p class="small muted"><b>상승 수익</b>을 노리는 목록입니다. 크게 빠진 뒤 바닥 신호가 겹치기 시작한 종목을 찐바닥 점수 순으로 보여 줍니다. 배당까지 함께 받으려면 '찐바닥 배당주' 탭을 보세요. 기본은 바닥 국면이면서 70점 이상인 종목만 보여 줍니다. 점수 = 가이드 6개 기술적 신호 가중합(투매 15 · 과매도 10 · 다이버전스 20 · 저점 상승 20 · 20일선 회복 15 · 상승일 거래량 15) + 낙폭 가산점 최대 5. 바닥 국면(과매도·투매·고점 대비 -20% 이상)이 아니면 30%만 인정합니다. 종목명을 누르면 분석 화면으로 불러옵니다.</p>
   </section>
 
   <section id="dividend" hidden>
-    <div class="head" style="margin-top:0"><h2 id="dTitle">국내 배당주</h2><span class="small muted" id="dAsOf"></span></div>
-    <p class="small muted" style="margin:8px 0 0">코스피·코스닥·코넥스에서 배당을 주는 <b>모든 개별 종목</b>(리츠·우선주 포함, ETF 제외)입니다. 기본은 정기 배당 기준 배당수익률 순이며, 종목명을 누르면 4년간 주당배당금과 최근 배당 내역이 펼쳐집니다.</p>
+    <div class="head" style="margin-top:0"><h2 id="dTitle">찐바닥 배당주</h2><span class="small muted" id="dAsOf"></span></div>
+    <p style="margin:8px 0 0"><b>상승 수익과 배당 수익을 함께.</b> 오래 배당을 이어 온 기업이 하락장에서 바닥을 다질 때, 평소보다 높은 배당수익률(= 싼 가격)로 사 두면 반등을 기다리는 동안에도 배당이 들어옵니다.</p>
+    <p class="small muted" style="margin:6px 0 0">배당을 주는 국내 상장 종목 <b>전부</b>(코스피·코스닥·코넥스, 리츠·우선주 포함)를 <b>① 바닥이 확인됐는지 ② 지금 가격이 과거보다 싼지(배당수익률이 높아졌는지) ③ 배당이 이어질 수 있는지</b> 세 가지로 봅니다. 기본은 <b>배당을 끊김 없이 오래 이어 온 기업부터</b>(연속 배당 10년 이상, 연수가 같으면 찐바닥·가격 매력 순) 보여 줍니다. 종목명을 누르면 실적·배당성향·배당 이력·배당락 일정까지 펼쳐집니다.</p>
+    <div class="dvtabs" id="dView" role="tablist" aria-label="배당주 보기">
+      <button type="button" role="tab" data-v="list" class="on">종목 순위</button>
+      <button type="button" role="tab" data-v="buy">저가 매수 후보</button>
+      <button type="button" role="tab" data-v="cal">배당 캘린더</button>
+      <button type="button" role="tab" data-v="ind">업종별</button>
+      <button type="button" role="tab" data-v="pf">내 배당 포트폴리오</button>
+    </div>
     <div class="kpis" id="dKpis"></div>
-    <div class="dvctl">
-      <div class="row" id="dKind" role="group" aria-label="종류"><button type="button" class="ghost on" data-k="">전체</button><button type="button" class="ghost" data-k="보통주">보통주</button><button type="button" class="ghost" data-k="우선주">우선주</button><button type="button" class="ghost" data-k="리츠·인프라">리츠·인프라</button></div>
-      <div class="row" id="dMin" role="group" aria-label="최소 배당수익률"><button type="button" class="ghost on" data-m="0">전체 배당주</button><button type="button" class="ghost" data-m="3">3% 이상</button><button type="button" class="ghost" data-m="5">5% 이상</button></div>
+    <div id="dBuyNote" class="notice" hidden></div>
+    <div id="dFilters">
+      <div class="dvctl">
+        <div class="row" id="dKind" role="group" aria-label="종류"><button type="button" class="ghost on" data-k="">전체</button><button type="button" class="ghost" data-k="보통주">보통주</button><button type="button" class="ghost" data-k="우선주">우선주</button><button type="button" class="ghost" data-k="리츠·인프라">리츠·인프라</button></div>
+        <div class="row" id="dMin" role="group" aria-label="최소 배당수익률"><button type="button" class="ghost on" data-m="0">수익률 전체</button><button type="button" class="ghost" data-m="3">3% 이상</button><button type="button" class="ghost" data-m="5">5% 이상</button></div>
+      </div>
+      <div class="dvctl">
+        <label for="dHist" style="margin:0">연속 배당</label><select id="dHist"><option value="0">전체</option><option value="5">5년 이상</option><option value="10" selected>10년 이상</option><option value="15">15년 이상</option><option value="20">20년 이상</option></select>
+        <label for="dBot" style="margin:0">찐바닥</label><select id="dBot"><option value="-1">전체</option><option value="20">관찰 필요 이상(20+)</option><option value="45">바닥 형성 중 이상(45+)</option><option value="70">강한 바닥 신호(70+)</option></select>
+        <label for="dBand" style="margin:0">가격 매력</label><select id="dBand"><option value="-1">전체</option><option value="50">수익률 5년 평균 이상</option><option value="70">5년 중 상위 30%</option><option value="90">5년 중 상위 10%</option></select>
+        <label for="dStab" style="margin:0">안정성</label><select id="dStab"><option value="0">전체</option><option value="50">50점 이상</option><option value="65">65점 이상</option><option value="80">80점 이상</option></select>
+        <label for="dPay" style="margin:0">배당성향</label><select id="dPay"><option value="">전체</option><option value="60">60% 이하</option><option value="40">40% 이하</option></select>
+      </div>
+      <div class="dvctl">
+        <label for="dInd" style="margin:0">업종</label><select id="dInd"><option value="">전체</option></select>
+        <label for="dMkt" style="margin:0">시장</label><select id="dMkt"><option value="">전체</option><option>KOSPI</option><option>KOSDAQ</option><option>KONEX</option></select>
+        <label for="dCap" style="margin:0">시가총액</label><select id="dCap"><option value="0">전체</option><option value="1000">1,000억 이상</option><option value="10000">1조 이상</option><option value="100000">10조 이상</option></select>
+        <label for="dFreq" style="margin:0">주기</label><select id="dFreq"><option value="">전체</option><option value="q">분기 이상</option><option value="h">반기 이상</option></select>
+        <label for="dSort" style="margin:0">정렬</label><select id="dSort"><option value="hist">배당 이력 긴 순</option><option value="yield">배당수익률</option><option value="buy">저가 매수 점수</option><option value="bottom">찐바닥 점수</option><option value="band">가격 매력(수익률 밴드)</option><option value="stab">배당 안정성</option><option value="cns">예상 배당수익률</option><option value="payout">배당성향 낮은 순</option><option value="cagr">3년 배당 성장률</option><option value="low52">52주 저점에 가까운 순</option><option value="mcap">시가총액</option></select>
+        <input type="search" id="dQ" placeholder="종목명·코드 검색" aria-label="종목 검색">
+      </div>
     </div>
-    <div class="dvctl">
-      <label for="dMkt" style="margin:0">시장</label><select id="dMkt"><option value="">전체</option><option>KOSPI</option><option>KOSDAQ</option><option>KONEX</option></select>
-      <label for="dCap" style="margin:0">시가총액</label><select id="dCap"><option value="0">전체</option><option value="1000">1,000억 이상</option><option value="10000">1조 이상</option><option value="100000">10조 이상</option></select>
-      <label for="dFreq" style="margin:0">주기</label><select id="dFreq"><option value="">전체</option><option value="q">분기 이상</option><option value="h">반기 이상</option></select>
-      <label for="dSort" style="margin:0">정렬</label><select id="dSort"><option value="yield">배당수익률</option><option value="dps">주당배당금</option><option value="mcap">시가총액</option><option value="cagr">3년 배당 성장률</option><option value="streak">연속 유지·증가</option><option value="bottom">찐바닥 점수</option></select>
-      <input type="search" id="dQ" placeholder="종목명·코드 검색" aria-label="종목 검색">
+    <div id="dListWrap">
+      <div class="scroll" style="margin-top:12px"><table class="tbl stack dvtbl">
+        <thead><tr><th>순위</th><th>종목</th><th class="r">연속 배당</th><th>배당수익률</th><th>가격 매력<br><span class="small muted">5년 수익률 밴드</span></th><th class="r">찐바닥</th><th class="r">안정성</th><th class="r">배당성향</th><th>다음 배당락<br><span class="small muted">예상</span></th><th>52주 위치</th><th class="r">시가총액</th></tr></thead>
+        <tbody id="dRows"><tr><td colspan="11" class="muted">배당 데이터를 불러오는 중…</td></tr></tbody></table></div>
+      <div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="ghost" id="dMore" hidden>더 보기</button></div>
     </div>
-    <div class="scroll" style="margin-top:12px"><table class="tbl stack">
-      <thead><tr><th>순위</th><th>종목</th><th>배당수익률</th><th class="r">주당배당금</th><th class="r">현재가</th><th class="r">시가총액</th><th>주기</th><th>최근 배당락일</th><th class="r">연속 유지·증가</th><th class="r">3년 성장률</th><th class="r">찐바닥</th></tr></thead>
-      <tbody id="dRows"><tr><td colspan="11" class="muted">배당 데이터를 불러오는 중…</td></tr></tbody></table></div>
-    <div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="ghost" id="dMore" hidden>더 보기</button></div>
-    <div class="notice" style="margin-top:16px"><b>데이터와 주의할 점</b><br>
-      · 종목 목록, 주당배당금(최근·1~3년 전), 배당수익률, 배당 기준 연월은 네이버 증권 배당 목록 기준이고, 시가총액도 네이버 기준입니다. 배당 주기·최근 배당락일·최근 배당 내역은 Yahoo Finance 배당 이력으로 보충해 일부 종목은 비어 있거나 다를 수 있습니다.<br>
-      · 배당수익률은 지난 배당을 현재가로 나눈 값이라 다음 배당을 약속하지 않습니다. <span class="tag w">특별배당?</span>은 최근 배당이 전년의 3배를 넘는 경우로 전년 배당 기준 수익률을 크게, 네이버 수익률을 작게 보여 줍니다. <span class="tag w">첫 배당</span>은 이전 3년 배당이 없던 종목, <span class="tag w">확인 필요</span>는 수익률이 15%를 넘는 경우로 수익률 순위 맨 뒤에 둡니다.<br>
-      · 연속 유지·증가는 최근 4개 연도 중 전년보다 줄지 않은 해 수(최대 3년), 3년 성장률은 3년 전 대비 연평균 증가율입니다. 투자 전에는 회사 공시로 금액과 기준일을 꼭 확인하세요.<br>
-      · 찐바닥 점수는 바닥 후보 종목 탭과 같은 점수로, 그 리스트(204종목)에 있는 종목만 표시합니다.</div>
+    <div id="dCal" hidden></div>
+    <div id="dIndView" hidden></div>
+    <div id="dPf" hidden></div>
+    <details class="notice" style="margin-top:18px"><summary><b>점수와 데이터는 이렇게 만듭니다</b></summary>
+      <p><b>찐바닥 점수</b> · 찐바닥 종목 탭과 같은 계산입니다. 최근 250거래일 일봉으로 투매 거래량·과매도·다이버전스·저점 상승·이평선 회복·상승일 거래량 6개 신호와 고점 대비 낙폭을 점수로 매기고, 하락 국면이 아니면 30%만 인정합니다. 70점 이상 강한 바닥 신호, 45점 이상 바닥 형성 중.</p>
+      <p><b>가격 매력(5년 수익률 밴드)</b> · 매달 말 '최근 12개월 배당 합 ÷ 그 달 종가'를 지난 5년(최대 60개월) 구해, 지금 수익률이 그중 몇 %보다 높은지 봅니다. 90이면 지난 5년 중 지금보다 수익률이 높았던 달이 10%뿐, 즉 배당 대비 가격이 매우 싼 편입니다. '고배당 구간 가격'은 수익률이 5년 상위 10% 수준이 되는 주가(= 최근 12개월 배당 ÷ 그 수익률)입니다. 배당이 줄면 이 가격도 내려가니 배당 안정성과 함께 보세요.</p>
+      <p><b>연속 배당</b> · Yahoo 배당 이력에서 최근 배당부터 거슬러 올라가며 배당 사이 간격이 15개월을 넘지 않은 기간입니다(배당기준일을 연말에서 이듬해 봄으로 옮긴 경우도 끊긴 것으로 보지 않음). Yahoo에 이력이 남아 있는 기간까지만 셀 수 있어 실제보다 짧게 나올 수 있습니다.</p>
+      <p><b>배당 안정성(100점)</b> · 오래 이어 온 배당을 가장 크게 봅니다. 끊김 없는 배당 연수 35(20년 이상 만점) + 최근 3년 배당 유지·증가 15 + 배당성향 15(10~60% 만점, 100% 초과·적자 배당은 낮음, 리츠·인프라는 9로 고정) + 이익 15(3년 흑자 6, EPS 유지·증가 5, 컨센서스 EPS 유지 4) + 재무 10(부채비율 100% 이하 만점, 금융·리츠는 6으로 고정) + 일회성 아님 10(특별배당·첫 배당이면 0).</p>
+      <p><b>저가 매수 점수</b> · 찐바닥 40% + 가격 매력 30% + 배당 안정성 30%. '저가 매수 후보'는 연속 배당 10년 이상 + 찐바닥 45점 이상 + 수익률이 5년 평균 이상 + 안정성 50점 이상인 종목입니다.</p>
+      <p><b>데이터</b> · 종목·주당배당금(최근·1~3년 전)·배당수익률·시가총액·업종·PER·PBR·연간 실적과 컨센서스는 네이버 증권, 배당락일·배당 이력·주가는 Yahoo Finance 기준입니다. 배당성향 = 최근 결산 연도 주당배당금 ÷ EPS. 다음 배당락 '예상'은 최근 12개월 배당락일에 1년을 더한 날짜와 같은 회차 금액이라 회사가 일정·금액을 바꾸면 달라집니다. 세후 금액은 배당소득세 15.4% 원천징수 기준이며 금융소득이 연 2천만 원을 넘으면 종합과세 대상이 됩니다.</p>
+      <p><b>주의</b> · <span class="tag w">특별배당?</span> 최근 배당이 전년의 3배 초과(전년 배당 기준 수익률로 순위), <span class="tag w">첫 배당</span> 이전 3년 무배당, <span class="tag w">적자 배당</span> 최근 결산 EPS 적자, <span class="tag w">확인 필요</span> 수익률 15% 초과(수익률 순에서 맨 뒤). 모든 숫자는 수집 시점 스냅샷이며 투자 판단 전에는 회사 공시로 금액과 기준일을 꼭 확인하세요.</p>
+    </details>
   </section>
 
   <section id="analyze" hidden>
@@ -215,7 +269,7 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
       <label for="pick">종목 검색</label>
       <div class="row"><input type="text" id="pick" list="pickList" placeholder="이름이나 코드 입력 (예: 삼성전자, 005930)" style="flex:1 1 260px"><button type="button" id="pickGo">불러오기</button></div>
       <datalist id="pickList"></datalist>
-      <p class="small muted" style="margin:6px 0 0" id="pickNote">국내 주요 종목의 일봉을 자동으로 불러옵니다.</p>
+      <p class="small muted" style="margin:6px 0 0" id="pickNote">종목을 고르면 일봉이 자동으로 불러와집니다. 차트와 7가지 신호로 바닥을 확인하고, AI 분석팀이 상승 수익(바닥 반등)과 배당 수익 두 관점에서 판정합니다.</p>
     </div>
     <details id="manual"><summary class="small" style="cursor:pointer;margin-bottom:12px">리스트에 없는 종목은 직접 데이터 넣기</summary>
     <div class="form">
@@ -294,6 +348,10 @@ const tone = (v) => ({ '강한 바닥 신호': 'good', '분할 매수 시작': '
 /* 가이드 */
 $('disc').textContent = guide.disclaimer;
 $('guide').innerHTML = `
+  <div class="concept"><div class="eyebrow">찐바닥 종목 포착가이더</div><h2>진짜 바닥에서 사서, 두 가지로 법니다</h2>
+    <div class="grid"><div class="panel"><h3>① 상승 수익</h3><p class="small" style="margin:0">가짜 바닥(낙폭만 큰 종목, 거래량 없는 반등)을 거르고, 7가지 신호가 겹쳐 바닥이 확인된 종목을 분할 매수해 반등을 챙깁니다. → <a href="#list">찐바닥 종목</a></p></div>
+    <div class="panel"><h3>② 배당 수익</h3><p class="small" style="margin:0">오래 배당을 이어 온 기업이 바닥일 때는 배당수익률이 평소보다 높습니다. 싸게 사 두면 반등을 기다리는 동안에도 배당이 들어옵니다. → <a href="#dividend">찐바닥 배당주</a></p></div>
+    <div class="panel"><h3>③ 확인하고 기록</h3><p class="small" style="margin:0">고른 종목은 차트·신호와 AI 분석팀(기술·수급·바닥·펀더멘털·배당·리스크)으로 다시 확인하고, 판단은 보고서로 남깁니다. → <a href="#analyze">AI 종목 분석</a></p></div></div></div>
   <div class="notice">${esc(guide.draftNotice)}</div>
   <h2 style="margin-top:8px">${esc(guide.title)}</h2>
   <p class="muted" style="margin-top:-6px">${esc(guide.subtitle)}</p>
@@ -653,7 +711,7 @@ const AGENTS = [
   { id: 'flow', name: '수급·거래량 분석가', role: '투매 거래량, OBV, 상승일/하락일 거래량으로 매도세 소진과 매집 여부를 판단합니다. 거래량 없는 반등은 경계하세요.' },
   { id: 'bottom', name: '찐바닥 판정관', role: '가이드의 7가지 신호를 하나씩 판정합니다. bottomSignals 계산 결과를 출발점으로 삼고 경계선 신호는 "부분 충족"으로 두세요.', extra: '"signalChecks": [{"title": 신호 이름, "status": "충족"|"부분 충족"|"미충족"|"판단 불가", "comment": 한 줄 근거}] 7개를 추가하세요.' },
   { id: 'fundamental', name: '펀더멘털·이슈 분석가', role: '사용자 메모와 당신이 아는 이 종목·업종의 구조적 요인으로 하락 원인이 해소되는지 판단합니다. 당신의 지식에는 기준 시점이 있으니 최신 정보가 아님을 risks에 밝히고, 메모가 없으면 확인이 필요한 점검 항목을 keyPoints에 적으세요.' },
-  { id: 'dividend', name: '배당 분석가', role: '[데이터]의 배당 정보로 배당이 하락장에서 주가 하단을 받쳐 주는지 판단합니다. 현재가 기준 배당수익률이 과거보다 높아졌는지(가격 매력), 배당이 줄지 않고 이어졌는지(지속성), 특별배당·첫 배당처럼 반복되기 어려운 배당인지, 다음 배당락일 전후 수급을 봅니다. 배당수익률이 높아도 실적 악화로 배당이 깎이는 "배당 함정"을 경계하세요. 무배당 종목이면 배당이 하방을 지지하지 못한다고 쓰고, 배당 정보가 없으면 "판단 불가"로 두세요.', extra: '"dividendView": {"support": "강함"|"보통"|"약함"|"없음"|"판단 불가", "currentYieldPct": 숫자 또는 null, "sustainability": "높음"|"보통"|"낮음"|"판단 불가", "trapRisk": 한 줄, "exDateNote": 한 줄} 을 추가하세요.' },
+  { id: 'dividend', name: '배당 분석가', role: '[데이터]의 배당 정보로 배당이 하락장에서 주가 하단을 받쳐 주는지 판단합니다. 가장 먼저 끊김 없는 배당 연수를 보세요(오래 배당을 이어 온 기업일수록 신뢰). 이어서 5년 배당수익률 밴드로 지금 가격이 과거보다 싼지(고배당 구간 가격과 현재가 비교), 배당성향과 연간 실적·컨센서스로 배당이 깎일 위험이 있는지 판단합니다. 현재가 기준 배당수익률이 과거보다 높아졌는지(가격 매력), 배당이 줄지 않고 이어졌는지(지속성), 특별배당·첫 배당처럼 반복되기 어려운 배당인지, 다음 배당락일 전후 수급을 봅니다. 배당수익률이 높아도 실적 악화로 배당이 깎이는 "배당 함정"을 경계하세요. 무배당 종목이면 배당이 하방을 지지하지 못한다고 쓰고, 배당 정보가 없으면 "판단 불가"로 두세요.', extra: '"dividendView": {"support": "강함"|"보통"|"약함"|"없음"|"판단 불가", "currentYieldPct": 숫자 또는 null, "sustainability": "높음"|"보통"|"낮음"|"판단 불가", "trapRisk": 한 줄, "exDateNote": 한 줄} 을 추가하세요.' },
   { id: 'risk', name: '리스크 매니저', role: '분할 매수 원칙에 따라 진입 계획, 손절가, 목표 구간을 설계합니다. 손절가는 직전 스윙 저점 하단으로, 손익비가 나쁘면 진입하지 말라고 쓰세요.', extra: '"entryPlan": [{"step": 문자열, "weightPct": 숫자, "priceZone": 문자열, "trigger": 문자열}], "stopLoss": 문자열, "targets": [문자열] 을 추가하세요.' },
 ];
 
@@ -665,7 +723,7 @@ function dataText() {
   const recent = state.candles.slice(-30).map((c) => [c.date, c.open, c.high, c.low, c.close, c.volume].join(','));
   return `종목: ${state.name}\n사용자 메모: ${$('memo').value.trim() || '(없음)'}\n\n계산된 지표(JSON):\n${JSON.stringify(state.metrics)}\n\n${divText(runDiv)}\n\n최근 30거래일(date,open,high,low,close,volume):\n${recent.join('\n')}`;
 }
-const BASE = (who, role, extra = '') => `당신은 한국 개인투자자를 돕는 주식 분석팀의 "${who}"입니다. ${role}
+const BASE = (who, role, extra = '') => `당신은 한국 개인투자자를 돕는 주식 분석팀 '찐바닥 종목 포착가이더'의 "${who}"입니다. 팀의 목표는 하락장에서 가짜 바닥을 거르고 진짜 바닥 종목을 찾아 상승 수익(바닥 반등)과 배당 수익을 함께 만드는 것입니다. ${role}
 판단 기준은 아래 '찐 바닥 포착 가이드'이며 그 용어를 그대로 씁니다. 주어진 데이터에 없는 수치는 지어내지 말고, 매수·매도를 단정적으로 권유하지 말고 조건부로 표현하세요. 한국어로 답합니다.
 
 [가이드]
@@ -727,7 +785,7 @@ $('ai').onclick = async () => {
   if (ok.length && !signal.aborted) {
     $('verdict').innerHTML = '<div class="verdict"><span class="spin"></span> 총괄 애널리스트가 보고서를 종합하고 있습니다…</div>';
     try {
-      const c = await sample.json(`당신은 주식 분석팀의 총괄 애널리스트입니다. 아래 분석가 보고서를 종합해 최종 판정을 내리세요. 의견이 엇갈리면 다수결이 아니라 근거의 질로 판단하고, 가이드 원칙(신호 3개 미만이면 관찰, 분할 매수, 진입 전 손절가)을 지키세요. 배당은 하방 지지와 보유 중 현금 흐름의 근거로만 반영하고, 배당만으로 바닥이라고 판단하지 마세요. 매수·매도를 단정적으로 권유하지 마세요. 한국어로 답합니다.
+      const c = await sample.json(`당신은 주식 분석팀 '찐바닥 종목 포착가이더'의 총괄 애널리스트입니다. 팀의 목표는 진짜 바닥 종목을 찾아 상승 수익과 배당 수익을 함께 만드는 것입니다. 아래 분석가 보고서를 종합해 최종 판정을 내리세요. 의견이 엇갈리면 다수결이 아니라 근거의 질로 판단하고, 가이드 원칙(신호 3개 미만이면 관찰, 분할 매수, 진입 전 손절가)을 지키세요. 배당은 하방 지지와 보유 중 현금 흐름의 근거로만 반영하고, 배당만으로 바닥이라고 판단하지 마세요. 매수·매도를 단정적으로 권유하지 마세요. 한국어로 답합니다.
 
 [가이드]
 ${guideText()}
@@ -738,7 +796,7 @@ ${dataText()}
 [분석가 보고서]
 ${JSON.stringify(reports)}
 
-JSON 하나로만 답하세요: {"decision": "분할 매수 시작"|"정찰 매수만"|"관망"|"매수 금지", "bottomScore": 0~100, "confidence": 0~100, "stage": 가이드 단계 이름, "headline": 한 줄 결론, "rationale": [근거 3~5개, 의견 충돌 정리 포함], "actionPlan": [지금 할 일], "watchTriggers": [판단을 바꿀 가격·이벤트, 배당락·배당 공시 포함], "dividendNote": 배당이 이번 판단에 주는 의미 한두 문장, "shareSummary": 블로그·SNS용 3~4문장, 과장·매수 권유 표현 금지}`, { signal, modelTier: 'complex' });
+JSON 하나로만 답하세요: {"decision": "분할 매수 시작"|"정찰 매수만"|"관망"|"매수 금지", "bottomScore": 0~100, "confidence": 0~100, "stage": 가이드 단계 이름, "headline": 한 줄 결론, "rationale": [근거 3~5개, 의견 충돌 정리 포함], "actionPlan": [지금 할 일], "watchTriggers": [판단을 바꿀 가격·이벤트, 배당락·배당 공시 포함], "dividendNote": 배당이 이번 판단에 주는 의미 한두 문장, "shareSummary": 블로그·SNS용 3~4문장. '찐바닥 종목 포착가이더' 관점으로 바닥 확인 여부와 상승 수익·배당 수익 가능성을 함께 정리, 과장·매수 권유 표현 금지}`, { signal, modelTier: 'complex' });
       $('verdict').innerHTML = `<div class="verdict"><div class="small muted">총괄 애널리스트 최종 판정</div><div class="hl">${esc(c.headline)}</div>
         <div class="row"><span class="pill ${tone(c.decision)}">${esc(c.decision)}</span><span class="pill">${esc(c.stage)}</span><span class="small muted">찐바닥 점수 <span class="num">${esc(fmt(c.bottomScore))}</span> · 확신도 <span class="num">${esc(fmt(c.confidence))}</span></span></div>
         <div style="margin:12px 0">${bar(c.bottomScore)}</div>
@@ -792,7 +850,7 @@ function renderReport() {
   let no = 0; const H = (t) => `<h2><span class="no">${String(++no).padStart(2, '0')}</span>${esc(t)}</h2>`;
   const kp = [['종가', fmt(m.price.close)], ['52주 고점 대비', `${fmt(m.price.drawdownFromHighPct, 1)}%`], ['52주 저점 대비', `${fmt(m.price.fromLowPct, 1)}%`], ['RSI(14)', fmt(m.momentum.rsi14, 1)], ['20일선 대비', `${fmt(m.trend.closeVsMa20Pct, 1)}%`], ['거래량/20일 평균', `${fmt(m.volume.ratioToAvg20, 2)}배`], ['규칙 기반 점수', `${r.score}점`], ['직전 스윙 저점', fmt(m.supportLevels.recentSwingLow)]];
   const out = [];
-  out.push(`<div class="cover"><div class="eyebrow">찐 바닥 판별기 · AI 종목 분석 보고서</div><h1>${esc(r.name)}</h1>
+  out.push(`<div class="cover"><div class="eyebrow">찐바닥 종목 포착가이더 · AI 종목 분석 보고서</div><h1>${esc(r.name)}</h1>
     <div class="small muted">시세 기준일 ${esc(r.asOf)} · 작성 ${esc(fdt(r.at))} · 분석가 ${r.agents.length}/${AGENTS.length}명 응답${c ? ' · 총괄 판정 완료' : ' · 총괄 판정 없음'}</div></div>`);
   // 1. 결론
   out.push(H('결론'));
@@ -841,7 +899,7 @@ function reportDivHtml(r) {
   else if (dv.status === 'none') h = `<p>최근 배당 기록이 없는 종목입니다(${esc(dv.asOf)} 기준).</p>`;
   else {
     const y0 = Number((dv.recordYM || '').slice(0, 4)) || null;
-    h = `<div class="kpis">${[['최근 주당배당금', `${fmt(dv.dps)}원`], ['배당수익률', dpct(dv.regYieldPct)], ['주기', dv.freq ?? '-'], ['연속 유지·증가', `${dv.streak}년`], ['3년 성장률', dv.cagr3 == null ? '-' : `${dv.cagr3}%`], ['최근 배당락일', dv.lastExDate ?? '-']]
+    h = `<div class="kpis">${[['끊김 없는 배당', dv.histYears == null ? '-' : `${dv.histYears}년`], ['최근 주당배당금', `${fmt(dv.dps)}원`], ['배당수익률', dpct(dv.regYieldPct)], ['5년 수익률 밴드', dv.yb ? `${dv.yb.pct} (평균 ${dpct(dv.yb.avg)})` : '-'], ['고배당 구간 가격', dv.yb ? `${fmt(dv.yb.priceAtHi)}원` : '-'], ['배당 안정성', dv.stab == null ? '-' : `${dv.stab}점`], ['배당성향', dv.payout == null ? '-' : dv.payout === -1 ? '적자' : `${dv.payout}%`], ['주기', dv.freq ?? '-'], ['3년 성장률', dv.cagr3 == null ? '-' : `${dv.cagr3}%`], ['최근 배당락일', dv.lastExDate ?? '-']]
       .map(([l, x]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(x)}</div></div>`).join('')}</div>
       <div class="scroll"><table><thead><tr>${dv.years.map((_, k) => `<th class="r">${y0 ? y0 - 3 + k : ['3년 전', '2년 전', '1년 전', '최근'][k]}</th>`).join('')}</tr></thead><tbody><tr>${dv.years.map((a) => `<td class="r num">${fmt(a)}원</td>`).join('')}</tr></tbody></table></div>
       <p class="small muted" style="margin:6px 0 0">${esc(dv.asOf)} 수집 · 수익률은 수집 시점 주가 ${fmt(dv.price)}원 기준${dv.special ? ` · 최근 배당에 특별배당이 섞였을 수 있어 전년 배당으로 계산(최근 배당 포함 시 ${dpct(dv.yieldPct)})` : ''}${dv.firstTime ? ' · 이전 3년 무배당' : ''}</p>`;
@@ -852,10 +910,10 @@ function reportDivHtml(r) {
 }
 function reportText() {
   const r = reportsMem.find((x) => x.id === currentReport); if (!r) return '';
-  const c = r.chief, L = [`[찐 바닥 판별기 · AI 종목 분석 보고서] ${r.name}`, `시세 기준일 ${r.asOf} · 작성 ${fdt(r.at)}`, ''];
+  const c = r.chief, L = [`[찐바닥 종목 포착가이더 · AI 종목 분석 보고서] ${r.name}`, `시세 기준일 ${r.asOf} · 작성 ${fdt(r.at)}`, ''];
   if (c) L.push(`■ 결론: ${c.headline}`, `판정 ${c.decision} · ${c.stage} · AI 점수 ${c.bottomScore} · 확신도 ${c.confidence} · 규칙 점수 ${r.score}`, '판단 근거', ...(c.rationale || []).map((x) => `- ${x}`), '지금 할 일', ...(c.actionPlan || []).map((x) => `- ${x}`), '판단을 바꿀 트리거', ...(c.watchTriggers || []).map((x) => `- ${x}`), '');
   const dv = r.dividend;
-  if (dv?.status === 'pays') L.push('■ 배당', `최근 주당배당금 ${dv.dps}원(${dv.recordYM ?? ''}) · 배당수익률 ${dv.regYieldPct}% · ${dv.freq ?? '주기 미상'} · 연속 유지·증가 ${dv.streak}년 · 3년 성장률 ${dv.cagr3 ?? '-'}% · 최근 배당락 ${dv.lastExDate ?? '-'}`, `연도별: ${dv.years.join(' / ')}원`);
+  if (dv?.status === 'pays') L.push('■ 배당', `끊김 없는 배당 ${dv.histYears ?? '-'}년 · 안정성 ${dv.stab ?? '-'}점 · 배당성향 ${dv.payout ?? '-'}%${dv.yb ? ` · 5년 수익률 밴드 ${dv.yb.pct}(평균 ${dv.yb.avg}%) · 고배당 구간 가격 ${dv.yb.priceAtHi}원` : ''}`, `최근 주당배당금 ${dv.dps}원(${dv.recordYM ?? ''}) · 배당수익률 ${dv.regYieldPct}% · ${dv.freq ?? '주기 미상'} · 연속 유지·증가 ${dv.streak}년 · 3년 성장률 ${dv.cagr3 ?? '-'}% · 최근 배당락 ${dv.lastExDate ?? '-'}`, `연도별: ${dv.years.join(' / ')}원`);
   else if (dv?.status === 'none') L.push('■ 배당', '최근 배당 기록 없음');
   const dvv = r.agents.find((a) => a.id === 'dividend')?.report?.dividendView;
   if (dvv) L.push(`하방 지지 ${dvv.support} · 지속성 ${dvv.sustainability}${dvv.trapRisk ? ` · 배당 함정: ${dvv.trapRisk}` : ''}${dvv.exDateNote ? ` · 배당락: ${dvv.exDateNote}` : ''}`);
@@ -947,113 +1005,245 @@ fetch('screen.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) 
   if (!userTouched && d.stocks.length) openStock(d.stocks[0].code, false);
 }).catch(() => { $('lNote').textContent = '종목 리스트를 불러오지 못했습니다.'; });
 
-/* 국내 배당주 전체 (scripts/dividends.mjs 가 만든 dividends.json: 네이버 배당 목록 + Yahoo 배당 이력) */
-let divData = null, divLoading = false, dvKind = '', dvMin = 0, dvOpen = null, dvShow = 100;
+/* 국내 배당주 전체 (scripts/dividends.mjs + scripts/charts-dividends.mjs 가 만든 dividends.json) */
+let divData = null, dvKind = '', dvMin = 0, dvOpen = null, dvShow = 100, dvView = 'list';
 let divPromise = null;
 function divReady() {
-  divPromise ??= fetch('dividends.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { divData = d; return d; }).catch(() => { divPromise = null; return null; });
+  divPromise ??= fetch('dividends.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { divData = d; initDivFilters(); return d; }).catch(() => { divPromise = null; return null; });
   return divPromise;
 }
 function loadDividends() {
   if (divData) return renderDividends();
   divReady().then((d) => (d ? (renderDividends(), showDivBox()) : ($('dRows').innerHTML = '<tr><td colspan="11">배당 데이터를 불러오지 못했습니다.</td></tr>')));
 }
-/* AI 분석용 배당 정보: 종목 이름 '이름 (코드)' 에서 코드를 찾아 dividends.json 과 맞춘다 */
-const stockCode = () => state?.code || (state?.name.match(/\(([0-9A-Z]{6})\)\s*$/) || [])[1] || null;
-function divInfo() {
-  const code = stockCode();
-  if (!code || !divData) return { code, status: divData ? 'unknown' : 'loading' };
-  const x = divData.stocks.find((s) => s.code === code);
-  return x ? { code, status: 'pays', x } : { code, status: 'none' };
-}
-function divSnapshot() {
-  const d = divInfo(); if (d.status !== 'pays') return d.status === 'none' ? { status: 'none', asOf: divData.asOf } : null;
-  const x = d.x;
-  return { status: 'pays', asOf: divData.asOf, kind: x.kind, dps: x.dps, years: x.years, recordYM: x.recordYM, yieldPct: x.yieldPct, regYieldPct: x.regYieldPct, special: x.special, firstTime: x.firstTime,
-    streak: x.streak, cagr3: x.cagr3, freq: x.freq, lastExDate: x.lastExDate, lastAmount: x.lastAmount, recent: x.recent, mcap: x.mcap, price: x.price };
-}
-function divText(dv) {
-  if (!dv) return '배당 정보: 확인하지 못함(코드를 알 수 없거나 데이터를 불러오지 못함). 배당 관련 판단은 "판단 불가"로 두세요.';
-  if (dv.status === 'none') return `배당 정보(${dv.asOf} 네이버 배당 목록 기준): 최근 배당 기록 없음(무배당).`;
-  const y0 = Number((dv.recordYM || '').slice(0, 4)) || null, yrs = dv.years.map((a, k) => `${y0 ? y0 - 3 + k : ['3년 전', '2년 전', '1년 전', '최근'][k]}: ${a}원`).join(', ');
-  return [`배당 정보(${dv.asOf} 수집, 네이버 배당 목록 + Yahoo 배당 이력):`,
-    `- 종류 ${dv.kind}, 최근 주당배당금 ${dv.dps}원(${dv.recordYM ?? '기준월 미상'} 기준), 수집 시점 주가 ${dv.price}원 기준 배당수익률 ${dv.yieldPct}%` + (dv.special ? `, 최근 배당이 전년의 3배 초과로 특별배당 가능성 → 전년 배당 기준 정기 수익률 ${dv.regYieldPct}%` : ''),
-    `- 연도별 주당배당금: ${yrs}`, `- 연속 유지·증가 ${dv.streak}년, 3년 연평균 배당 성장률 ${dv.cagr3 == null ? '계산 불가' : dv.cagr3 + '%'}${dv.firstTime ? ', 이전 3년 무배당(첫 배당)' : ''}`,
-    `- 배당 주기 ${dv.freq ?? '미상'}, 최근 배당락일 ${dv.lastExDate ?? '미상'}${dv.lastAmount ? ` (${dv.lastAmount}원)` : ''}`,
-    dv.recent?.length ? `- 최근 배당 내역(배당락일:금액): ${dv.recent.map(([d, a]) => `${d}:${a}`).join(', ')}` : '',
-    '- 현재가(데이터 마지막 종가)가 수집 시점 주가와 다르면 수익률 = 주당배당금 ÷ 현재가로 다시 계산해 쓰세요.'].filter(Boolean).join('\n');
-}
-function showDivBox() {
-  const el = $('divBox'); if (!el || !state) return;
-  const dv = divSnapshot();
-  if (!dv) { el.hidden = true; return; }
-  el.hidden = false;
-  if (dv.status === 'none') { el.innerHTML = '<b>배당</b> · 최근 배당 기록이 없는 종목입니다. AI 분석에 "무배당"으로 들어갑니다.'; return; }
-  const cur = state.candles.at(-1)?.close, y = cur ? Math.round((dv.dps / cur) * 10000) / 100 : dv.yieldPct;
-  el.innerHTML = `<b>배당</b> · 주당 ${fmt(dv.dps)}원(${esc(dv.recordYM ?? '')}) · 현재가 기준 수익률 <b>${dpct(y)}</b>${dv.special ? ` <span class="tag w">특별배당?</span> 정기 ${dpct(dv.regYieldPct)}` : ''} · ${esc(dv.freq ?? '주기 미상')} · 연속 유지·증가 ${dv.streak}년 · 3년 성장률 ${dv.cagr3 == null ? '-' : dv.cagr3 + '%'} · 최근 배당락 ${esc(dv.lastExDate ?? '-')}<div class="small muted">AI 분석팀의 배당 분석가와 총괄 애널리스트가 이 정보를 함께 봅니다.</div>`;
-}
 const dpct = (v, d = 2) => (v == null ? '-' : `${Number(v).toFixed(d)}%`);
 const cap = (v) => (v == null ? '-' : v >= 10000 ? `${fmt(v / 10000, v >= 100000 ? 0 : 1)}조` : `${fmt(v)}억`);
 const isCheck = (x) => x.regYieldPct > 15;
+const TAX = 0.154;
+const STAB_MAX = { history: 35, growth: 15, payout: 15, earnings: 15, balance: 10, oneOff: 10 };
+const STAB_NAME = { history: '끊김 없는 배당 연수', growth: '최근 3년 유지·증가', payout: '배당성향', earnings: '이익 흐름', balance: '재무(부채비율)', oneOff: '일회성 배당 아님' };
+const nextEx = (x) => (x.nextEx || []).filter((e) => e[0] >= divData.asOf).sort((a, b) => (a[0] < b[0] ? -1 : 1))[0] || null;
+const scoreTone = (v, a = 70, b = 45) => (v == null ? '' : v >= a ? 'good' : v >= b ? 'warn' : '');
+const histLabel = (y) => (y == null ? '-' : y === 0 ? '중단?' : `${y}년`);
 function dvTags(x) {
   return (x.special ? '<span class="tag w" title="최근 배당이 전년의 3배를 넘습니다">특별배당?</span>' : '')
     + (x.firstTime ? '<span class="tag w" title="이전 3년간 배당이 없었습니다">첫 배당</span>' : '')
+    + (x.payout === -1 ? '<span class="tag w" title="최근 결산 EPS 가 적자인데 배당했습니다">적자 배당</span>' : '')
     + (isCheck(x) ? '<span class="tag w" title="수익률이 비정상적으로 높습니다">확인 필요</span>' : '');
 }
-function dvFiltered() {
-  const q = $('dQ').value.trim().toLowerCase(), f = $('dFreq').value, mk = $('dMkt').value, mc = Number($('dCap').value);
-  return divData.stocks.filter((x) => (!dvKind || x.kind === dvKind) && x.regYieldPct >= dvMin && (!mk || x.market === mk) && (!mc || (x.mcap ?? 0) >= mc)
+function initDivFilters() {
+  const inds = [...new Set(divData.stocks.map((x) => x.industry).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
+  $('dInd').innerHTML = '<option value="">전체</option>' + inds.map((i) => `<option>${esc(i)}</option>`).join('');
+}
+const fv = (id) => $(id).value;
+function dvFiltered(ignoreSearch = false) {
+  const q = ignoreSearch ? '' : fv('dQ').trim().toLowerCase(), f = fv('dFreq'), mk = fv('dMkt'), mc = Number(fv('dCap')), ind = fv('dInd');
+  const hy = Number(fv('dHist')), bt = Number(fv('dBot')), bd = Number(fv('dBand')), sb = Number(fv('dStab')), py = fv('dPay') ? Number(fv('dPay')) : null;
+  return divData.stocks.filter((x) => (!dvKind || x.kind === dvKind) && x.regYieldPct >= dvMin && (!mk || x.market === mk) && (!mc || (x.mcap ?? 0) >= mc) && (!ind || x.industry === ind)
+    && (!hy || (x.histYears ?? 0) >= hy) && (bt < 0 || (x.bottom?.score ?? -1) >= bt) && (bd < 0 || (x.yb?.pct ?? -1) >= bd) && (!sb || (x.stab ?? 0) >= sb)
+    && (py == null || (x.payout != null && x.payout > 0 && x.payout <= py))
     && (!f || (f === 'q' ? ['분기배당', '월배당'] : ['분기배당', '월배당', '반기배당']).includes(x.freq))
-    && (!q || x.name.toLowerCase().includes(q) || x.code.includes(q)));
+    && (!q || x.name.toLowerCase().includes(q) || x.code.toLowerCase().includes(q)));
+}
+function dvSorted(items) {
+  const so = fv('dSort');
+  const key = { hist: (x) => (x.histYears ?? -1) * 1e4 + (x.bottom?.score ?? 0) * 10 + (x.yb?.pct ?? 0) / 10, yield: (x) => x.regYieldPct, buy: (x) => x.buyScore ?? -1, bottom: (x) => x.bottom?.score ?? -1, band: (x) => x.yb?.pct ?? -1,
+    stab: (x) => x.stab ?? -1, cns: (x) => x.cnsYieldPct ?? -1, payout: (x) => (x.payout > 0 ? -x.payout : -1e9), cagr: (x) => x.cagr3 ?? -999,
+    low52: (x) => (x.pos52?.pos == null ? -1e9 : -x.pos52.pos), mcap: (x) => x.mcap ?? -1 }[so];
+  const sink = so === 'yield' || so === 'cns' ? isCheck : () => false; // 수익률 순에서만 이상치를 뒤로 보낸다
+  return items.sort((a, b) => sink(a) - sink(b) || key(b) - key(a));
+}
+// 5년 배당수익률 밴드 미니 게이지: 막대 = 하위 10%~상위 10% 범위, 점 = 현재
+function bandMini(yb) {
+  if (!yb) return '<span class="small muted">이력 부족</span>';
+  return `<div class="bandm" title="5년 평균 ${yb.avg}% · 범위 ${yb.lo}~${yb.hi}%"><b class="${scoreTone(yb.pct, 80, 50)}">${yb.pct}</b><span class="small">현재 ${dpct(yb.cur)} · 평균 ${dpct(yb.avg)}</span></div>`;
+}
+function pos52Mini(p) {
+  if (!p || p.pos == null) return '-';
+  return `<div class="p52" title="52주 최저 ${fmt(p.lo)} · 최고 ${fmt(p.hi)}"><div class="t"><i style="left:${p.pos}%"></i></div><span class="small">저점 대비 +${fmt(p.fromLowPct, 1)}%</span></div>`;
 }
 function renderDividends() {
   if (!divData) return;
-  const all = divData.stocks, score = (code) => screen?.stocks.find((s) => s.code === code)?.score, so = $('dSort').value;
-  const key = { yield: (x) => x.regYieldPct, dps: (x) => x.dps, mcap: (x) => x.mcap ?? -1, cagr: (x) => x.cagr3 ?? -999, streak: (x) => x.streak * 100 + x.regYieldPct, bottom: (x) => score(x.code) ?? -1 }[so];
-  const sink = so === 'yield' ? isCheck : () => false; // 수익률 순에서만 이상치를 뒤로 보낸다
-  const items = dvFiltered().sort((a, b) => sink(a) - sink(b) || key(b) - key(a));
+  for (const b of $('dView').children) { const on = b.dataset.v === dvView; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }
   for (const b of $('dKind').children) b.classList.toggle('on', b.dataset.k === dvKind);
   for (const b of $('dMin').children) b.classList.toggle('on', Number(b.dataset.m) === dvMin);
-  $('dTitle').textContent = `국내 배당주 ${fmt(items.length)}개`;
   $('dAsOf').textContent = `${divData.asOf} 수집 · 자동 갱신되지 않는 스냅샷`;
-  const avg = items.length ? items.reduce((s, x) => s + x.regYieldPct, 0) / items.length : 0;
-  $('dKpis').innerHTML = [['배당 주는 종목', `${fmt(all.length)}개`], ['지금 목록 평균 수익률', dpct(avg)], ['5% 이상', `${fmt(all.filter((x) => x.regYieldPct >= 5).length)}개`], ['분기·월배당', `${fmt(all.filter((x) => ['분기배당', '월배당'].includes(x.freq)).length)}개`], ['3년 연속 유지·증가', `${fmt(all.filter((x) => x.streak >= 3).length)}개`]]
+  $('dFilters').hidden = dvView === 'pf';
+  $('dListWrap').hidden = !(dvView === 'list' || dvView === 'buy');
+  $('dCal').hidden = dvView !== 'cal'; $('dIndView').hidden = dvView !== 'ind'; $('dPf').hidden = dvView !== 'pf';
+  $('dBuyNote').hidden = dvView !== 'buy';
+  const all = divData.stocks;
+  if (dvView === 'pf') { $('dTitle').textContent = '내 배당 포트폴리오'; renderPf(); return; }
+  const items = dvSorted(dvFiltered(dvView === 'ind'));
+  const avg = (a, f) => { const v = a.map(f).filter((z) => z != null); return v.length ? v.reduce((s, z) => s + z, 0) / v.length : null; };
+  $('dKpis').innerHTML = [['배당 주는 종목', `${fmt(all.length)}개`], ['10년 이상 연속 배당', `${fmt(all.filter((x) => x.histYears >= 10).length)}개`], ['지금 조건에 맞는 종목', `${fmt(items.length)}개`], ['그 평균 배당수익률', dpct(avg(items, (x) => x.regYieldPct))],
+    ['그중 바닥 형성 중 이상', `${fmt(items.filter((x) => x.bottom?.score >= 45).length)}개`], ['그중 수익률 5년 상위 30%', `${fmt(items.filter((x) => x.yb?.pct >= 70).length)}개`]]
     .map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('');
+  if (dvView === 'cal') { $('dTitle').textContent = '배당 캘린더'; return renderCal(items); }
+  if (dvView === 'ind') { $('dTitle').textContent = '업종별 배당'; return renderInd(items); }
+  $('dTitle').textContent = dvView === 'buy' ? `저가 매수 후보 ${fmt(items.length)}개` : `찐바닥 배당주 ${fmt(items.length)}개`;
+  if (dvView === 'buy') $('dBuyNote').innerHTML = `<b>저가 매수 후보</b> = 연속 배당 10년 이상 + 찐바닥 45점 이상(바닥 형성 중) + 배당수익률이 지난 5년 평균 이상(가격이 평소보다 쌈) + 배당 안정성 50점 이상. 저가 매수 점수(찐바닥 40% · 가격 매력 30% · 안정성 30%) 순입니다. 위 조건은 아래 필터로 바꿀 수 있습니다. 바닥 신호는 확률일 뿐이니 분할 매수와 손절 기준을 먼저 정하세요.`;
   const shown = items.slice(0, dvShow), ymax = Math.max(8, ...shown.filter((x) => !isCheck(x)).map((x) => x.regYieldPct));
   $('dRows').innerHTML = shown.length ? shown.map((x, i) => {
-    const sc = score(x.code);
+    const ne = nextEx(x), b = x.bottom;
     return `<tr>
       <td class="rank">${i + 1}</td>
-      <td data-l="종목"><button type="button" class="stock" data-dv="${esc(x.code)}" aria-expanded="${dvOpen === x.code}">${esc(x.name)}</button>${sc != null || x.chart ? `<button type="button" class="ghost chartbtn" data-chart="${esc(x.code)}" aria-label="${esc(x.name)} 기술적 차트 보기">차트</button>` : ''}<span class="code">${esc(x.code)} · ${esc(x.market)} <span class="tag k">${esc(x.kind)}</span></span></td>
-      <td data-l="배당수익률"><div class="yl"><b>${dpct(x.regYieldPct)}</b>${bar(Math.min(100, (x.regYieldPct / ymax) * 100))}</div>${x.special ? `<span class="small muted">최근 배당 포함 ${dpct(x.yieldPct)}</span>` : ''}${dvTags(x)}</td>
-      <td data-l="주당배당금" class="r num">${fmt(x.dps)}원<span class="code">${esc(x.recordYM ?? '')} 기준</span></td>
-      <td data-l="현재가" class="r num">${fmt(x.price)}</td>
-      <td data-l="시가총액" class="r num">${cap(x.mcap)}</td>
-      <td data-l="주기" class="small">${esc(x.freq ?? '-')}</td>
-      <td data-l="최근 배당락일" class="small num">${esc(x.lastExDate ?? '-')}${x.lastAmount ? `<span class="code">${fmt(x.lastAmount, 2)}원</span>` : ''}</td>
-      <td data-l="연속 유지·증가" class="r num">${x.streak ? `${x.streak}년` : '-'}</td>
-      <td data-l="3년 성장률" class="r num" style="color:${x.cagr3 > 0 ? 'var(--red)' : x.cagr3 < 0 ? 'var(--blue)' : 'inherit'}">${x.cagr3 == null ? '-' : `${x.cagr3 > 0 ? '+' : ''}${x.cagr3.toFixed(1)}%`}</td>
-      <td data-l="찐바닥" class="r num">${sc == null ? '-' : sc}</td></tr>${dvOpen === x.code ? dvDetail(x, sc != null) : ''}`;
+      <td data-l="종목"><button type="button" class="stock" data-dv="${esc(x.code)}" aria-expanded="${dvOpen === x.code}">${esc(x.name)}</button>${x.chart ? `<button type="button" class="ghost chartbtn" data-chart="${esc(x.code)}" aria-label="${esc(x.name)} 기술적 차트 보기">차트</button>` : ''}<span class="code">${esc(x.code)} · ${esc(x.market)} · ${esc(x.industry ?? '')} <span class="tag k">${esc(x.kind)}</span></span><span class="code">현재가 ${fmt(x.price)}원</span></td>
+      <td data-l="연속 배당" class="r num"><b class="${x.histYears >= 20 ? 'good' : x.histYears >= 10 ? 'warn' : ''}">${histLabel(x.histYears)}</b>${x.streak ? `<span class="code">최근 ${x.streak}년 유지·증가</span>` : ''}</td>
+      <td data-l="배당수익률"><div class="yl"><b>${dpct(x.regYieldPct)}</b>${bar(Math.min(100, (x.regYieldPct / ymax) * 100))}</div><span class="small muted">주당 ${fmt(x.dps)}원 · ${esc(x.freq ?? '주기 미상')}${x.cnsYieldPct ? ` · 예상 ${dpct(x.cnsYieldPct)}` : ''}</span>${x.special ? `<br><span class="small muted">최근 배당 포함 ${dpct(x.yieldPct)}</span>` : ''}${dvTags(x)}</td>
+      <td data-l="가격 매력">${bandMini(x.yb)}</td>
+      <td data-l="찐바닥" class="r num">${b ? `<b class="${scoreTone(b.score)}">${b.score}</b><span class="code">${esc(b.grade)}</span>` : '-'}</td>
+      <td data-l="안정성" class="r num"><b class="${scoreTone(x.stab, 80, 60)}">${x.stab ?? '-'}</b></td>
+      <td data-l="배당성향" class="r num">${x.payout == null ? '-' : x.payout === -1 ? '적자' : `${fmt(x.payout, 1)}%`}${x.finYear ? `<span class="code">${esc(x.finYear)}</span>` : ''}</td>
+      <td data-l="다음 배당락" class="small num">${ne ? `${esc(ne[0])}<span class="code">${fmt(ne[1], 0)}원 예상</span>` : '-'}</td>
+      <td data-l="52주 위치">${pos52Mini(x.pos52)}</td>
+      <td data-l="시가총액" class="r num">${cap(x.mcap)}</td></tr>${dvOpen === x.code ? `<tr class="dvd"><td colspan="11">${dvDetail(x)}</td></tr>` : ''}`;
   }).join('') : '<tr><td colspan="11" class="muted">조건에 맞는 종목이 없습니다. 위 조건을 넓혀 보세요.</td></tr>';
   $('dMore').hidden = items.length <= dvShow;
   $('dMore').textContent = `더 보기 (${fmt(Math.min(dvShow, items.length))} / ${fmt(items.length)})`;
 }
-function dvDetail(x, inScreen) {
-  const mx = Math.max(...x.years, 1), y0 = Number((x.recordYM || '').slice(0, 4)) || null;
-  const bars = x.years.map((a, k) => `<div><b>${fmt(a)}</b><span>${y0 ? `${y0 - 3 + k}` : ['3년 전', '2년 전', '1년 전', '최근'][k]}</span><i style="height:${Math.max(2, (a / mx) * 100)}%"></i></div>`).join('');
-  const recent = [...x.recent].reverse();
-  return `<tr class="dvd"><td colspan="11"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 28px">
-    <div><h3>연도별 주당배당금</h3><div class="small muted">네이버 기준 · 막대 위 숫자 = 주당배당금(원)${x.recordYM ? ` · 최근 = ${esc(x.recordYM)} 기준` : ''}</div><div class="dvbars" style="grid-template-columns:repeat(4,minmax(0,1fr))">${bars}</div></div>
-    <div><h3>최근 배당 내역</h3>${recent.length ? `<table><thead><tr><th>배당락일</th><th class="r">주당배당금</th></tr></thead><tbody>${recent.map(([d, a]) => `<tr><td class="num">${esc(d)}</td><td class="r num">${fmt(a, 2)}원</td></tr>`).join('')}</tbody></table><div class="small muted">Yahoo Finance 기준</div>` : '<p class="small muted">배당락일 내역을 찾지 못했습니다.</p>'}
-    ${inScreen ? `<div class="row" style="margin-top:12px"><button type="button" data-go="${esc(x.code)}">이 종목 AI 분석 →</button></div>` : ''}</div></div></td></tr>`;
+
+/* 종목 상세: 바닥 확인 · 가격 매력 · 안정성 · 실적과 배당 · 배당 이력 · 배당락 일정 */
+function bandSvg(yb) {
+  const W = 320, H = 110, P = 6, v = yb.series, mx = Math.max(...v.filter((y) => y != null), yb.hi, yb.cur) * 1.1, X = (i) => P + (i / Math.max(1, v.length - 1)) * (W - 2 * P), Y = (y) => H - P - (y / mx) * (H - 2 * P);
+  let pen = 'M'; const line = v.map((y, i) => { if (y == null) { pen = 'M'; return ''; } const s = `${pen}${X(i).toFixed(1)},${Y(y).toFixed(1)}`; pen = 'L'; return s; }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="bandsvg" role="img" aria-label="지난 5년 월별 배당수익률, 현재 ${yb.cur}%">
+    <rect x="${P}" y="${Y(yb.hi)}" width="${W - 2 * P}" height="${Y(yb.lo) - Y(yb.hi)}" fill="var(--soft)"/>
+    <line x1="${P}" x2="${W - P}" y1="${Y(yb.avg)}" y2="${Y(yb.avg)}" stroke="var(--muted)" stroke-dasharray="3 3"/>
+    <path d="${line}" fill="none" stroke="var(--amber)" stroke-width="1.8"/>
+    <circle cx="${X(v.length - 1)}" cy="${Y(yb.cur)}" r="4" fill="var(--green)"/>
+    <text x="${W - P}" y="${Y(yb.avg) - 3}" text-anchor="end" font-size="10" fill="var(--muted)">평균 ${yb.avg}%</text>
+    <text x="${P + 2}" y="${H - 2}" font-size="10" fill="var(--muted)">${esc(yb.from)}</text></svg>`;
 }
+function yearTotals(x) {
+  const m = new Map(); for (const [d, a] of x.hist || []) m.set(d.slice(0, 4), (m.get(d.slice(0, 4)) || 0) + a);
+  const ys = [...m.keys()].sort(), first = Number(ys[0]), last = Number(divData.asOf.slice(0, 4));
+  const out = []; for (let y = Math.max(first, last - 19); y <= last; y++) out.push([String(y), Math.round((m.get(String(y)) || 0) * 100) / 100]);
+  return out;
+}
+function dvDetail(x) {
+  const b = x.bottom, yb = x.yb, p = x.pos52, f = x.fin, ne = (x.nextEx || []).filter((e) => e[0] >= divData.asOf).sort();
+  const SIG = guide.signals.filter((g) => b?.signals && typeof b.signals[g.id] === 'boolean');
+  const sec = [];
+  // 1) 한눈 요약
+  sec.push(`<div class="dvsum">${[['저가 매수 점수', x.buyScore, '찐바닥 40% · 가격 매력 30% · 안정성 30%'], ['찐바닥', b?.score, b ? `${b.grade} · ${b.stage}` : '데이터 부족'], ['가격 매력', yb?.pct, yb ? `수익률이 지난 5년 중 ${yb.pct}%보다 높음` : '이력 부족'], ['배당 안정성', x.stab, `끊김 없는 배당 ${histLabel(x.histYears)}`]]
+    .map(([l, v, d]) => `<div><div class="l">${l}</div><div class="v ${scoreTone(v)}">${v ?? '-'}</div>${bar(v ?? 0)}<div class="small muted">${esc(d)}</div></div>`).join('')}</div>`);
+  // 2) 바닥 확인
+  sec.push(`<div><h3>① 바닥 확인</h3>${b ? `<p class="small" style="margin:4px 0">${esc(b.asOf)} 기준 · RSI ${fmt(b.rsi, 1)} · 고점 대비 ${fmt(b.dd, 1)}% · ${b.context ? '하락 국면(바닥 판정 대상)' : '하락 국면 아님(점수 30%만 인정)'}</p>
+    <ul class="checks">${SIG.map((g) => `<li><span class="dot ${b.signals[g.id] ? 'on' : ''}"></span><span><b>${esc(g.title)}</b> · ${b.signals[g.id] ? '충족' : '미충족'}</span></li>`).join('')}</ul>` : '<p class="small muted">일봉 데이터가 부족합니다.</p>'}
+    ${p ? `<div class="k">52주 위치</div><div class="p52 big"><div class="t"><i style="left:${p.pos}%"></i></div><div class="row small" style="justify-content:space-between"><span>최저 ${fmt(p.lo)}</span><span>현재 ${fmt(p.close)} (저점 +${fmt(p.fromLowPct, 1)}% · 고점 ${fmt(p.fromHighPct, 1)}%)</span><span>최고 ${fmt(p.hi)}</span></div></div>` : ''}</div>`);
+  // 3) 가격 매력
+  sec.push(`<div><h3>② 지금 가격이 싼가 · 5년 배당수익률 밴드</h3>${yb ? `${bandSvg(yb)}
+    <table><tbody><tr><td>현재 수익률(최근 12개월 배당 ${fmt(yb.ttm, 0)}원 ÷ 종가)</td><td class="r num"><b>${dpct(yb.cur)}</b></td></tr>
+    <tr><td>지난 5년 평균 · 하위 10% · 상위 10%</td><td class="r num">${dpct(yb.avg)} · ${dpct(yb.lo)} · ${dpct(yb.hi)}</td></tr>
+    <tr><td>평균 수익률이 되는 주가</td><td class="r num">${fmt(yb.priceAtAvg)}원</td></tr>
+    <tr><td><b>고배당 구간 가격</b>(수익률 상위 10% 수준)</td><td class="r num"><b>${fmt(yb.priceAtHi)}원</b></td></tr></tbody></table>
+    ${p ? `<p class="small" style="margin:6px 0"><b class="${yb.priceAtHi >= p.close ? 'good' : ''}">${yb.priceAtHi >= p.close ? `현재가 ${fmt(p.close)}원이 이미 고배당 구간 안입니다(기준 가격보다 ${fmt((1 - p.close / yb.priceAtHi) * 100, 1)}% 낮음).` : `고배당 구간까지 현재가 ${fmt(p.close)}원에서 ${fmt((1 - yb.priceAtHi / p.close) * 100, 1)}% 더 내려가야 합니다.`}</b></p>` : ''}
+    <p class="small muted" style="margin:4px 0">주황 선 = 월별 배당수익률, 초록 띠 = 5년 중 하위 10~상위 10% 범위, 점선 = 평균, 초록 점 = 현재. 배당기준일 변경으로 12개월 합이 잠깐 비는 달은 빼고 계산합니다. 배당이 줄면 기준 가격도 함께 내려갑니다.</p>` : '<p class="small muted">배당 이력이 2년 미만이라 밴드를 계산하지 못했습니다.</p>'}</div>`);
+  // 4) 안정성 분해
+  sec.push(`<div><h3>③ 배당이 이어질 수 있나 · 안정성 ${x.stab ?? '-'}점</h3><table><tbody>${Object.entries(STAB_MAX).map(([k, mx]) => `<tr><td>${STAB_NAME[k]}</td><td style="width:40%">${bar(((x.stabParts?.[k] ?? 0) / mx) * 100)}</td><td class="r num">${x.stabParts?.[k] ?? 0}/${mx}</td></tr>`).join('')}</tbody></table>
+    <p class="small" style="margin:6px 0">끊김 없는 배당 <b>${histLabel(x.histYears)}</b>${x.hist?.length ? `(Yahoo 이력 시작 ${esc(x.hist[0][0])})` : ''} · 배당성향 <b>${x.payout == null ? '-' : x.payout === -1 ? '적자 배당' : `${fmt(x.payout, 1)}%`}</b> · 3년 배당 성장률 <b>${x.cagr3 == null ? '-' : `${x.cagr3}%`}</b> · PER ${fmt(x.per, 2)} · PBR ${fmt(x.pbr, 2)}${x.foreignRate != null ? ` · 외국인 소진율 ${fmt(x.foreignRate, 2)}%` : ''}</p></div>`);
+  // 5) 실적과 배당
+  if (f?.periods?.length) {
+    const R = f.rows, dpsP = f.periods.map((_, k) => (R.eps?.[k] > 0 && R.dps?.[k] != null ? `${fmt((R.dps[k] / R.eps[k]) * 100, 1)}%` : R.eps?.[k] <= 0 && R.dps?.[k] > 0 ? '적자' : '-'));
+    const rows = [['매출액(억원)', R.rev], ['영업이익(억원)', R.op], ['당기순이익(억원)', R.ni], ['영업이익률(%)', R.opm, 2], ['EPS(원)', R.eps], ['주당배당금(원)', R.dps], ['배당성향', null, 0, dpsP], ['ROE(%)', R.roe, 2], ['부채비율(%)', R.debt, 1], ['PER(배)', R.per, 2], ['PBR(배)', R.pbr, 2]];
+    sec.push(`<div class="wide"><h3>④ 실적과 배당 (연간, 네이버)</h3><div class="scroll"><table><thead><tr><th></th>${f.periods.map(([t, e]) => `<th class="r">${esc(t)}${e ? ' <span class="tag w">예상</span>' : ''}</th>`).join('')}</tr></thead><tbody>
+      ${rows.map(([l, r, d = 0, txt]) => `<tr><td>${l}</td>${f.periods.map((_, k) => `<td class="r num">${txt ? txt[k] : fmt(r?.[k], d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="small muted" style="margin:4px 0">'예상'은 증권사 컨센서스입니다. 이익이 줄면서 배당성향이 100%에 가까워지면 다음 배당이 깎일 수 있습니다.</p></div>`);
+  }
+  // 6) 배당 이력
+  const yt = yearTotals(x), ymx = Math.max(1, ...yt.map((z) => z[1])), y0 = Number((x.recordYM || '').slice(0, 4)) || null;
+  sec.push(`<div class="wide"><h3>⑤ 배당 이력</h3><div class="two"><div><div class="small muted">연도별 배당락 기준 합계(Yahoo · 최근 20년)</div>
+    <div class="dvbars long" style="grid-template-columns:repeat(${yt.length},minmax(0,1fr))">${yt.map(([y, a]) => `<div title="${y}년 ${fmt(a, 2)}원"><i style="height:${Math.max(a ? 3 : 0, (a / ymx) * 100)}%"></i><span>${y.slice(2)}</span></div>`).join('')}</div></div>
+    <div><div class="small muted">결산 연도별 주당배당금(네이버)</div><div class="dvbars" style="grid-template-columns:repeat(4,minmax(0,1fr))">${x.years.map((a, k) => `<div><b>${fmt(a)}</b><span>${y0 ? y0 - 3 + k : ['3년 전', '2년 전', '1년 전', '최근'][k]}</span><i style="height:${Math.max(2, (a / Math.max(...x.years, 1)) * 100)}%"></i></div>`).join('')}</div></div></div>
+    <p class="small muted" style="margin:4px 0">배당기준일을 옮긴 해에는 연도별 합계가 0이거나 두 번 잡힐 수 있습니다. 네이버 결산 연도 금액이 더 정확합니다.</p></div>`);
+  // 7) 배당락 일정 + 최근 내역
+  const months = Array.from({ length: 12 }, (_, i) => i + 1), rec = [...(x.hist || [])].slice(-12).reverse();
+  sec.push(`<div><h3>⑥ 배당락 일정</h3><div class="mstrip">${months.map((m) => `<span class="${x.exMonths?.includes(m) ? 'on' : ''}">${m}월</span>`).join('')}</div>
+    <div class="small muted">최근 2년 배당락이 있었던 달 · 주기 ${esc(x.freq ?? '미상')}${x.recordYM ? ` · 네이버 최근 배당 기준 ${esc(x.recordYM)}` : ''}</div>
+    ${ne.length ? `<table style="margin-top:8px"><thead><tr><th>다음 배당락(예상)</th><th class="r">주당(세전)</th><th class="r">세후 15.4%</th></tr></thead><tbody>${ne.map(([d, a]) => `<tr><td class="num">${esc(d)}</td><td class="r num">${fmt(a, 0)}원</td><td class="r num">${fmt(a * (1 - TAX), 0)}원</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">최근 12개월 배당락이 없어 예상하지 못했습니다.</p>'}
+    <p class="small muted" style="margin:4px 0">배당락일 전날까지 보유해야 배당을 받습니다. 배당락일에는 보통 배당금만큼 주가가 내려 시작합니다.</p></div>`);
+  sec.push(`<div><h3>최근 배당 내역</h3>${rec.length ? `<table><thead><tr><th>배당락일</th><th class="r">주당배당금</th></tr></thead><tbody>${rec.map(([d, a]) => `<tr><td class="num">${esc(d)}</td><td class="r num">${fmt(a, 2)}원</td></tr>`).join('')}</tbody></table><div class="small muted">Yahoo Finance 기준</div>` : '<p class="small muted">배당락일 내역을 찾지 못했습니다.</p>'}</div>`);
+  if (x.about) sec.push(`<div class="wide"><h3>회사 개요</h3><p class="small" style="margin:4px 0">${esc(x.about)}</p><div class="small muted">네이버 증권 기업 개요</div></div>`);
+  const inPf = pfLoad().some((z) => z.code === x.code);
+  sec.push(`<div class="wide row">${x.chart ? `<button type="button" data-chart="${esc(x.code)}">기술적 차트 보기 →</button><button type="button" class="ghost" data-ai="${esc(x.code)}">이 종목 AI 분석 →</button>` : ''}<button type="button" class="ghost" data-pfadd="${esc(x.code)}">${inPf ? '포트폴리오에 담김 ✓' : '내 배당 포트폴리오에 담기'}</button></div>`);
+  return `<div class="dvgrid">${sec.join('')}</div>`;
+}
+
+/* 배당 캘린더: 앞으로 12개월, 최근 12개월 배당락일 + 1년 기준 예상 */
+function renderCal(items) {
+  const start = new Date(divData.asOf + 'T00:00:00Z'), months = Array.from({ length: 12 }, (_, i) => { const d = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + i, 1)); return d.toISOString().slice(0, 7); });
+  const by = Object.fromEntries(months.map((m) => [m, []]));
+  for (const x of items) for (const [d, a] of x.nextEx || []) if (d >= divData.asOf && by[d.slice(0, 7)]) by[d.slice(0, 7)].push({ x, d, a });
+  $('dCal').innerHTML = `<p class="small muted" style="margin:12px 0 0">위 조건(연속 배당·수익률·찐바닥 등)에 맞는 종목의 <b>예상 배당락일</b>입니다. 최근 12개월 배당락일에 1년을 더한 날짜라 실제 일정은 공시로 확인하세요. 달마다 연속 배당이 긴 순, 같으면 이번 회차 수익률 순.</p>
+  <div class="calgrid">${months.map((m) => { const L = by[m].sort((p, q) => (q.x.histYears ?? 0) - (p.x.histYears ?? 0) || q.a / q.x.price - p.a / p.x.price);
+    return `<div class="calm"><h3>${m.slice(0, 4)}년 ${Number(m.slice(5))}월 <span class="small muted">${L.length}개</span></h3>${L.length ? `<ul>${L.slice(0, 12).map(({ x, d, a }) => `<li><button type="button" class="stock" data-goto="${esc(x.code)}">${esc(x.name)}</button><span class="small muted">${d.slice(5)} · ${fmt(a, 0)}원 · 회차 ${dpct((a / x.price) * 100)} · ${histLabel(x.histYears)}</span></li>`).join('')}</ul>${L.length > 12 ? `<div class="small muted">외 ${L.length - 12}개</div>` : ''}` : '<p class="small muted">예상 배당락 없음</p>'}</div>`; }).join('')}</div>`;
+}
+
+/* 업종별 */
+function renderInd(items) {
+  const g = new Map(); for (const x of items) { if (!x.industry) continue; if (!g.has(x.industry)) g.set(x.industry, []); g.get(x.industry).push(x); }
+  const med = (a) => { const s = [...a].sort((p, q) => p - q); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
+  const rows = [...g].map(([n, L]) => ({ n, L, c: L.length, y: med(L.map((x) => x.regYieldPct)), h: med(L.map((x) => x.histYears ?? 0)), s: Math.round(L.reduce((a, x) => a + (x.stab ?? 0), 0) / L.length), b: L.filter((x) => x.bottom?.score >= 45).length, band: L.filter((x) => x.yb?.pct >= 70).length }))
+    .sort((p, q) => q.h - p.h || q.y - p.y);
+  $('dIndView').innerHTML = `<p class="small muted" style="margin:12px 0 0">위 조건에 맞는 종목을 네이버 업종으로 묶었습니다(검색어는 무시). 연속 배당 중간값이 긴 업종 순. 업종 이름을 누르면 그 업종 종목 순위로 이동합니다.</p>
+  <div class="scroll" style="margin-top:8px"><table class="tbl stack"><thead><tr><th>업종</th><th class="r">종목 수</th><th class="r">연속 배당 중간값</th><th class="r">배당수익률 중간값</th><th class="r">평균 안정성</th><th class="r">바닥 형성 중 이상</th><th class="r">수익률 5년 상위 30%</th><th>대표 종목(연속 배당 순)</th></tr></thead><tbody>
+  ${rows.map((r) => `<tr><td data-l="업종"><button type="button" class="stock" data-ind="${esc(r.n)}">${esc(r.n)}</button></td><td data-l="종목 수" class="r num">${r.c}</td><td data-l="연속 배당 중간값" class="r num">${r.h}년</td><td data-l="수익률 중간값" class="r num">${dpct(r.y)}</td><td data-l="평균 안정성" class="r num">${r.s}</td><td data-l="바닥 형성 중 이상" class="r num">${r.b}</td><td data-l="5년 상위 30%" class="r num">${r.band}</td>
+    <td data-l="대표 종목" class="small">${[...r.L].sort((p, q) => (q.histYears ?? 0) - (p.histYears ?? 0) || q.regYieldPct - p.regYieldPct).slice(0, 3).map((x) => `${esc(x.name)} ${histLabel(x.histYears)}·${dpct(x.regYieldPct, 1)}`).join(', ')}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">조건에 맞는 종목이 없습니다.</td></tr>'}</tbody></table></div>`;
+}
+
+/* 내 배당 포트폴리오: 이 브라우저에만 저장 */
+const goalGet = () => { try { return localStorage.getItem('thepick.divgoal') || 100; } catch { return 100; } };
+const PFKEY = 'thepick.divpf.v1';
+let pfMem = null;
+function pfLoad() { if (pfMem) return pfMem; try { pfMem = JSON.parse(localStorage.getItem(PFKEY) || '[]'); } catch { pfMem = []; } return pfMem; }
+function pfSave() { try { localStorage.setItem(PFKEY, JSON.stringify(pfMem)); } catch { /* 저장 불가: 이번 방문 동안만 유지 */ } }
+function pfAdd(code) { pfLoad(); if (!pfMem.some((z) => z.code === code)) { const x = divData.stocks.find((s) => s.code === code); pfMem.push({ code, qty: x ? Math.max(1, Math.round(10000000 / x.price)) : 1 }); pfSave(); } }
+function renderPf() {
+  const pf = pfLoad(), rows = pf.map((z) => ({ z, x: divData.stocks.find((s) => s.code === z.code) })).filter((r) => r.x);
+  const S = rows.map(({ z, x }) => { const ann = (x.yb?.ttm || x.dps) * z.qty, val = x.price * z.qty; return { z, x, val, ann, net: ann * (1 - TAX) }; });
+  const tv = S.reduce((a, r) => a + r.val, 0), ta = S.reduce((a, r) => a + r.ann, 0), tn = ta * (1 - TAX), stab = tv ? S.reduce((a, r) => a + (r.x.stab ?? 0) * r.val, 0) / tv : null;
+  const mon = Array(12).fill(0); for (const r of S) for (const [d, a] of r.x.nextEx || []) mon[Number(d.slice(5, 7)) - 1] += a * r.z.qty * (1 - TAX);
+  const mm = Math.max(1, ...mon), yp = tv ? (ta / tv) * 100 : 0;
+  $('dKpis').innerHTML = [['평가액', `${fmt(tv / 1e4)}만원`], ['연 배당(세전)', `${fmt(ta / 1e4, 1)}만원`], ['연 배당(세후 15.4%)', `${fmt(tn / 1e4, 1)}만원`], ['월평균(세후)', `${fmt(tn / 12 / 1e4, 1)}만원`], ['포트폴리오 수익률', dpct(yp)], ['평균 안정성(금액 가중)', stab == null ? '-' : fmt(stab)]]
+    .map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('');
+  $('dPf').innerHTML = `<div class="dvctl"><label for="pfQ" style="margin:0">종목 추가</label><input id="pfQ" list="pfList" placeholder="종목명·코드" aria-label="추가할 종목"><datalist id="pfList">${divData.stocks.map((x) => `<option value="${esc(x.name)} (${esc(x.code)})">`).join('')}</datalist><button type="button" id="pfAddBtn">담기</button>
+      <label for="pfGoal" style="margin:0">목표 월 배당(세후)</label><input id="pfGoal" type="number" min="0" step="10" value="${esc(goalGet())}" style="width:7em" aria-label="목표 월 배당 만원"><span class="small">만원</span></div>
+    <p class="small muted" id="pfGoalOut" style="margin:6px 0 0"></p>
+    ${S.length ? `<div class="scroll" style="margin-top:12px"><table class="tbl stack"><thead><tr><th>종목</th><th class="r">주식 수</th><th class="r">현재가</th><th class="r">평가액</th><th class="r">연 배당(세전)</th><th class="r">세후</th><th class="r">수익률</th><th class="r">연속 배당</th><th class="r">안정성</th><th>다음 배당락</th><th></th></tr></thead><tbody>
+      ${S.map(({ z, x, val, ann, net }) => { const ne = nextEx(x); return `<tr><td data-l="종목"><button type="button" class="stock" data-goto="${esc(x.code)}">${esc(x.name)}</button><span class="code">${esc(x.code)}</span></td>
+        <td data-l="주식 수" class="r"><input type="number" min="0" step="1" value="${z.qty}" data-qty="${esc(x.code)}" style="width:6.5em;text-align:right" aria-label="${esc(x.name)} 주식 수"></td><td data-l="현재가" class="r num">${fmt(x.price)}</td><td data-l="평가액" class="r num">${fmt(val / 1e4)}만</td>
+        <td data-l="연 배당(세전)" class="r num">${fmt(ann)}원</td><td data-l="세후" class="r num">${fmt(net)}원</td><td data-l="수익률" class="r num">${dpct(val ? (ann / val) * 100 : 0)}</td><td data-l="연속 배당" class="r num">${histLabel(x.histYears)}</td><td data-l="안정성" class="r num">${x.stab ?? '-'}</td>
+        <td data-l="다음 배당락" class="small num">${ne ? `${esc(ne[0])} · ${fmt(ne[1] * z.qty * (1 - TAX))}원` : '-'}</td><td><button type="button" class="ghost chartbtn" data-pfdel="${esc(x.code)}">빼기</button></td></tr>`; }).join('')}</tbody></table></div>
+      <h3 style="margin-top:18px">월별 예상 배당(세후, 배당락 월 기준)</h3><div class="dvbars mon" style="grid-template-columns:repeat(12,minmax(0,1fr))">${mon.map((v, i) => `<div title="${i + 1}월 ${fmt(v)}원"><b>${v ? fmt(v / 1e4, 1) : ''}</b><i style="height:${Math.max(v ? 3 : 0, (v / mm) * 100)}%"></i><span>${i + 1}월</span></div>`).join('')}</div>
+      <p class="small muted">막대 위 숫자는 만원. 배당락 월 기준이라 실제 입금은 보통 1~4개월 뒤입니다. 연 배당은 최근 12개월 배당 합(없으면 네이버 최근 주당배당금) 기준이고, 금융소득이 연 2천만 원을 넘으면 종합과세됩니다.</p>`
+    : '<p class="muted" style="margin-top:16px">아직 담은 종목이 없습니다. 위에서 종목을 추가하거나, 종목 순위에서 종목을 펼쳐 "내 배당 포트폴리오에 담기"를 누르세요. 처음 담으면 1,000만 원어치 주식 수로 들어가며 바꿀 수 있습니다.</p>'}
+    <p class="small muted">포트폴리오는 이 브라우저에만 저장되고 다른 사람에게 보이지 않습니다.</p>`;
+  const goal = () => { const g = Number($('pfGoal').value) * 1e4 * 12, y = yp > 0 ? yp : null; try { localStorage.setItem('thepick.divgoal', $('pfGoal').value); } catch { /* 무시 */ }
+    $('pfGoalOut').textContent = g > 0 ? (y ? `세후 월 ${fmt(g / 12 / 1e4)}만 원을 받으려면 지금 포트폴리오 수익률 ${dpct(y)} 기준 약 ${fmt(g / (1 - TAX) / (y / 100) / 1e8, 2)}억 원이 필요합니다(지금 평가액 ${fmt(tv / 1e8, 2)}억 원).` : `세후 월 ${fmt(g / 12 / 1e4)}만 원: 배당수익률 4%면 약 ${fmt(g / (1 - TAX) / 0.04 / 1e8, 2)}억, 6%면 약 ${fmt(g / (1 - TAX) / 0.06 / 1e8, 2)}억 원이 필요합니다.`) : ''; };
+  goal(); $('pfGoal').oninput = goal;
+  $('pfAddBtn').onclick = () => { const v = $('pfQ').value.trim(), code = (v.match(/\(([0-9A-Z]{6})\)\s*$/) || [])[1] || divData.stocks.find((s) => s.name === v || s.code === v)?.code; if (code) { pfAdd(code); renderPf(); } else $('pfQ').setCustomValidity?.('목록에서 종목을 고르세요'); };
+}
+$('dPf').addEventListener('change', (e) => { const q = e.target.closest('[data-qty]'); if (!q) return; const z = pfLoad().find((v) => v.code === q.dataset.qty); if (z) { z.qty = Math.max(0, Math.round(Number(q.value) || 0)); pfSave(); renderPf(); } });
+$('dPf').addEventListener('click', (e) => { const d = e.target.closest('[data-pfdel]'); if (d) { pfMem = pfLoad().filter((z) => z.code !== d.dataset.pfdel); pfSave(); renderPf(); } const g = e.target.closest('[data-goto]'); if (g) gotoStock(g.dataset.goto); });
+
+function gotoStock(code) { dvView = 'list'; $('dQ').value = code; for (const [id, v] of [['dHist', '0'], ['dBot', '-1'], ['dBand', '-1'], ['dStab', '0'], ['dPay', ''], ['dInd', ''], ['dMkt', ''], ['dCap', '0'], ['dFreq', '']]) $(id).value = v; dvKind = ''; dvMin = 0; dvOpen = code; dvShow = 100; renderDividends(); $('dTitle').scrollIntoView({ behavior: 'smooth' }); }
 const dvReset = () => { dvShow = 100; renderDividends(); };
+$('dView').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  const was = dvView; dvView = b.dataset.v;
+  if (dvView === 'buy') { $('dHist').value = '10'; $('dBot').value = '45'; $('dBand').value = '50'; $('dStab').value = '50'; $('dSort').value = 'buy'; }
+  else if (was === 'buy') { $('dBot').value = '-1'; $('dBand').value = '-1'; $('dStab').value = '0'; $('dSort').value = 'hist'; }
+  dvReset();
+});
+$('dCal').addEventListener('click', (e) => { const g = e.target.closest('[data-goto]'); if (g) gotoStock(g.dataset.goto); });
+$('dIndView').addEventListener('click', (e) => { const g = e.target.closest('[data-ind]'); if (g) { $('dInd').value = g.dataset.ind; dvView = 'list'; dvReset(); } });
 // 바닥 후보 리스트에 없는 배당주의 차트는 48개 묶음 파일(charts/s/{n}.json)에 들어 있다. scripts/chartData.js 의 shardOf 와 같은 계산.
 const shardOf = (code) => { let h = 0; for (const ch of String(code)) h = (h * 31 + ch.charCodeAt(0)) % 997; return h % 48; };
 const shardCache = {};
 const loadShard = (n) => (shardCache[n] ??= fetch(`charts/s/${n}.json`).then((r) => (r.ok ? r.json() : Promise.reject())).catch((e) => { delete shardCache[n]; throw e; }));
-async function openDividendChart(code, btn) {
-  if (screen?.stocks.some((s) => s.code === code)) return openStock(code, true, true);
+async function openDividendChart(code, btn, toChart = true) {
+  if (screen?.stocks.some((s) => s.code === code)) return openStock(code, true, toChart);
   const x = divData?.stocks.find((s) => s.code === code); if (!x) return;
   const label = btn.textContent; btn.disabled = true; btn.textContent = '불러오는 중';
   try {
@@ -1066,20 +1256,66 @@ async function openDividendChart(code, btn) {
     calc();
     if (state) { state.code = code; endBack = 0; drawTech(); showDivBox(); }
     btn.disabled = false; btn.textContent = label;
-    goAnalyze(true);
+    goAnalyze(toChart);
   } catch { btn.disabled = false; btn.textContent = '차트 없음'; setTimeout(() => (btn.textContent = label), 2000); }
 }
 $('dRows').addEventListener('click', (e) => {
-  const ch = e.target.closest('[data-chart]'); if (ch) return openDividendChart(ch.dataset.chart, ch);
-  const go = e.target.closest('[data-go]'); if (go) return openStock(go.dataset.go);
+  const ch = e.target.closest('[data-chart]'); if (ch) return openDividendChart(ch.dataset.chart, ch, true);
+  const ai = e.target.closest('[data-ai]'); if (ai) return openDividendChart(ai.dataset.ai, ai, false);
+  const pa = e.target.closest('[data-pfadd]'); if (pa) { pfAdd(pa.dataset.pfadd); pa.textContent = '포트폴리오에 담김 ✓'; return; }
   const b = e.target.closest('[data-dv]'); if (!b) return;
   dvOpen = dvOpen === b.dataset.dv ? null : b.dataset.dv; renderDividends();
 });
 $('dKind').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { dvKind = b.dataset.k; dvReset(); } });
 $('dMin').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { dvMin = Number(b.dataset.m); dvReset(); } });
-for (const id of ['dFreq', 'dSort', 'dMkt', 'dCap']) $(id).addEventListener('change', dvReset);
+for (const id of ['dFreq', 'dSort', 'dMkt', 'dCap', 'dInd', 'dHist', 'dBot', 'dBand', 'dStab', 'dPay']) $(id).addEventListener('change', dvReset);
 $('dQ').addEventListener('input', dvReset);
 $('dMore').onclick = () => { dvShow += 200; renderDividends(); };
+
+/* AI 분석용 배당 정보: 종목 이름 '이름 (코드)' 에서 코드를 찾아 dividends.json 과 맞춘다 */
+const stockCode = () => state?.code || (state?.name.match(/\(([0-9A-Z]{6})\)\s*$/) || [])[1] || null;
+function divInfo() {
+  const code = stockCode();
+  if (!code || !divData) return { code, status: divData ? 'unknown' : 'loading' };
+  const x = divData.stocks.find((s) => s.code === code);
+  return x ? { code, status: 'pays', x } : { code, status: 'none' };
+}
+function divSnapshot() {
+  const d = divInfo(); if (d.status !== 'pays') return d.status === 'none' ? { status: 'none', asOf: divData.asOf } : null;
+  const x = d.x;
+  return { status: 'pays', asOf: divData.asOf, kind: x.kind, industry: x.industry, dps: x.dps, years: x.years, recordYM: x.recordYM, yieldPct: x.yieldPct, regYieldPct: x.regYieldPct, special: x.special, firstTime: x.firstTime,
+    streak: x.streak, cagr3: x.cagr3, freq: x.freq, lastExDate: x.lastExDate, lastAmount: x.lastAmount, recent: (x.hist || []).slice(-8), mcap: x.mcap, price: x.price,
+    histYears: x.histYears, payout: x.payout, finYear: x.finYear, cnsDps: x.cnsDps, cnsYieldPct: x.cnsYieldPct, stab: x.stab, stabParts: x.stabParts, nextEx: x.nextEx, exMonths: x.exMonths,
+    yb: x.yb ? { cur: x.yb.cur, avg: x.yb.avg, lo: x.yb.lo, hi: x.yb.hi, pct: x.yb.pct, priceAtHi: x.yb.priceAtHi, priceAtAvg: x.yb.priceAtAvg } : null, pos52: x.pos52, buyScore: x.buyScore,
+    per: x.per, pbr: x.pbr, fin: x.fin };
+}
+function divText(dv) {
+  if (!dv) return '배당 정보: 확인하지 못함(코드를 알 수 없거나 데이터를 불러오지 못함). 배당 관련 판단은 "판단 불가"로 두세요.';
+  if (dv.status === 'none') return `배당 정보(${dv.asOf} 네이버 배당 목록 기준): 최근 배당 기록 없음(무배당).`;
+  const y0 = Number((dv.recordYM || '').slice(0, 4)) || null, yrs = dv.years.map((a, k) => `${y0 ? y0 - 3 + k : ['3년 전', '2년 전', '1년 전', '최근'][k]}: ${a}원`).join(', ');
+  const f = dv.fin, finT = f?.periods?.length ? f.periods.map(([t, e], k) => `${t}${e ? '(예상)' : ''}: 매출 ${f.rows.rev?.[k] ?? '-'}억, 영업이익 ${f.rows.op?.[k] ?? '-'}억, 순이익 ${f.rows.ni?.[k] ?? '-'}억, EPS ${f.rows.eps?.[k] ?? '-'}원, 주당배당금 ${f.rows.dps?.[k] ?? '-'}원, ROE ${f.rows.roe?.[k] ?? '-'}%, 부채비율 ${f.rows.debt?.[k] ?? '-'}%`).join('\n  ') : '없음';
+  return [`배당 정보(${dv.asOf} 수집, 네이버 배당 목록·연간 실적 + Yahoo 배당 이력):`,
+    `- 종류 ${dv.kind}, 업종 ${dv.industry ?? '미상'}, 최근 주당배당금 ${dv.dps}원(${dv.recordYM ?? '기준월 미상'} 기준), 수집 시점 주가 ${dv.price}원 기준 배당수익률 ${dv.yieldPct}%` + (dv.special ? `, 최근 배당이 전년의 3배 초과로 특별배당 가능성 → 전년 배당 기준 정기 수익률 ${dv.regYieldPct}%` : ''),
+    `- 끊김 없는 배당 연수(Yahoo 이력 기준) ${dv.histYears ?? '미상'}년 — 가장 중요하게 볼 지속성 지표`,
+    `- 결산 연도별 주당배당금: ${yrs}; 최근 3년 연속 유지·증가 ${dv.streak}년, 3년 연평균 배당 성장률 ${dv.cagr3 == null ? '계산 불가' : dv.cagr3 + '%'}${dv.firstTime ? ', 이전 3년 무배당(첫 배당)' : ''}`,
+    `- 배당성향(${dv.finYear ?? '최근 결산'}) ${dv.payout == null ? '미상' : dv.payout === -1 ? '적자 상태에서 배당' : dv.payout + '%'}, 컨센서스 주당배당금 ${dv.cnsDps ?? '없음'}${dv.cnsYieldPct ? `(예상 수익률 ${dv.cnsYieldPct}%)` : ''}, PER ${dv.per ?? '-'}, PBR ${dv.pbr ?? '-'}`,
+    `- 배당 안정성 점수 ${dv.stab}/100 (연속 배당 ${dv.stabParts?.history}/35, 유지·증가 ${dv.stabParts?.growth}/15, 배당성향 ${dv.stabParts?.payout}/15, 이익 ${dv.stabParts?.earnings}/15, 재무 ${dv.stabParts?.balance}/10, 일회성 아님 ${dv.stabParts?.oneOff}/10)`,
+    dv.yb ? `- 5년 배당수익률 밴드: 현재 ${dv.yb.cur}%, 5년 평균 ${dv.yb.avg}%, 하위 10% ${dv.yb.lo}%, 상위 10% ${dv.yb.hi}%; 현재 수익률이 지난 5년 월별 값의 ${dv.yb.pct}%보다 높음(높을수록 배당 대비 가격이 쌈). 평균 수익률 가격 ${dv.yb.priceAtAvg}원, 고배당 구간(상위 10%) 가격 ${dv.yb.priceAtHi}원` : '- 5년 배당수익률 밴드: 이력 부족',
+    dv.pos52 ? `- 52주 최저 ${dv.pos52.lo} / 최고 ${dv.pos52.hi}, 현재 ${dv.pos52.close} (52주 범위의 ${dv.pos52.pos}% 위치, 저점 대비 +${dv.pos52.fromLowPct}%)` : '',
+    `- 배당 주기 ${dv.freq ?? '미상'}, 최근 2년 배당락 월 ${dv.exMonths?.join('·') || '미상'}, 다음 배당락 예상(최근 12개월 일정+1년) ${(dv.nextEx || []).map(([d, a]) => `${d}:${a}원`).join(', ') || '없음'}`,
+    dv.recent?.length ? `- 최근 배당 내역(배당락일:금액): ${dv.recent.map(([d, a]) => `${d}:${a}`).join(', ')}` : '',
+    `- 연간 실적(네이버):\n  ${finT}`,
+    '- 현재가(데이터 마지막 종가)가 수집 시점 주가와 다르면 수익률 = 주당배당금 ÷ 현재가로 다시 계산해 쓰세요.'].filter(Boolean).join('\n');
+}
+function showDivBox() {
+  const el = $('divBox'); if (!el || !state) return;
+  const dv = divSnapshot();
+  if (!dv) { el.hidden = true; return; }
+  el.hidden = false;
+  if (dv.status === 'none') { el.innerHTML = '<b>배당</b> · 최근 배당 기록이 없는 종목입니다. AI 분석에 "무배당"으로 들어갑니다.'; return; }
+  const cur = state.candles.at(-1)?.close, y = cur ? Math.round((dv.dps / cur) * 10000) / 100 : dv.yieldPct;
+  el.innerHTML = `<b>배당</b> · 연속 배당 <b>${histLabel(dv.histYears)}</b> · 주당 ${fmt(dv.dps)}원(${esc(dv.recordYM ?? '')}) · 현재가 기준 수익률 <b>${dpct(y)}</b>${dv.special ? ` <span class="tag w">특별배당?</span> 정기 ${dpct(dv.regYieldPct)}` : ''}${dv.yb ? ` · 5년 밴드 ${dv.yb.pct}(평균 ${dpct(dv.yb.avg)})` : ''} · 안정성 ${dv.stab}점 · 배당성향 ${dv.payout == null ? '-' : dv.payout === -1 ? '적자' : dv.payout + '%'} · ${esc(dv.freq ?? '주기 미상')}<div class="small muted">AI 분석팀의 배당 분석가와 총괄 애널리스트가 실적·배당성향·수익률 밴드까지 함께 봅니다. 자세한 내용은 배당주 탭에서 이 종목을 펼쳐 보세요.</div>`;
+}
 
 /* 처음 열면 가상 예시가 채워진 상태로 보여 준다 (리스트가 오면 1위 종목으로 바뀐다) */
 $('name').value = '가상 종목 (예시)';

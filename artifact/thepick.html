@@ -1,5 +1,5 @@
 <title>찐바닥 종목 포착가이더</title>
-<meta name="claude:search" content="찐바닥 종목 포착가이더: 하락장에서 가짜 바닥을 거르고 진짜 바닥 종목을 찾아 상승 수익과 배당 수익을 함께 노리는 가이드와 분석 도구입니다. 찐바닥 7가지 신호 가이드, 국내 주요 204종목의 찐바닥 점수, 배당을 주는 국내 상장 종목 전부(약 1,400개)의 연속 배당 연수·5년 배당수익률 밴드(가격 매력)·배당 안정성·배당성향·실적·배당 캘린더·저가 매수 후보·배당 포트폴리오, 종목별 캔들차트(10분·일·주·월봉, 이동평균, 매물대, MACD, RSI, OBV)와 AI 분석팀(기술·수급·바닥·펀더멘털·배당·리스크)의 판정과 보고서를 제공합니다.">
+<meta name="claude:search" content="찐바닥 종목 포착가이더: 하락장에서 가짜 바닥을 거르고 진짜 바닥 종목을 찾아 상승 수익과 배당 수익을 함께 노리는 가이드와 분석 도구입니다. 찐바닥 7가지 신호 가이드, 국내 주요 204종목의 찐바닥 점수, 배당을 주는 국내 상장 종목 전부(약 1,400개)의 연속 배당 연수·10년 배당수익률 밴드(가격 매력)·배당 안정성·배당성향·실적·배당 캘린더·저가 매수 후보·배당 포트폴리오, 종목별 캔들차트(10분·일·주·월봉, 이동평균, 매물대, MACD, RSI, OBV)와 AI 분석팀(기술·수급·바닥·펀더멘털·배당·리스크)의 판정과 보고서를 제공합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -190,6 +190,10 @@ details.notice summary{cursor:pointer}
 .bzart{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}.bzart h3{margin:2px 0 8px}.bzart p{margin:0 0 8px;line-height:1.7}
 .bzgb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bzmood{display:flex;align-items:center;gap:8px}.bzmood .bar{flex:1;height:8px;border-radius:4px;position:relative;background:linear-gradient(90deg,var(--blue),var(--line),var(--red))}.bzmood i{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.pbwrap{overflow-x:auto}.pbsvg{width:100%;min-width:600px;max-width:1000px;height:auto;display:block;margin:6px 0 2px}.pbsvg .pbAvg{fill:var(--blue);opacity:.13}.pbsvg .pbHi{fill:var(--green);opacity:.18}
+.pbsvg .pbAvgE{fill:none;stroke:var(--blue);stroke-width:1;opacity:.7}.pbsvg .pbHiE{fill:none;stroke:var(--green);stroke-width:1;opacity:.8}
+.pbsvg text{font-size:13px}.pbsvg text.pbA{fill:var(--blue)}.pbsvg text.pbH{fill:var(--green)}.pbsvg .pbAx{fill:var(--muted)}
+.pblegend{display:flex;flex-wrap:wrap;gap:4px 16px}.pblegend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}.pblegend i.pbAvg{background:color-mix(in srgb,var(--blue) 25%,transparent);border:1px solid var(--blue)}.pblegend i.pbHi{background:color-mix(in srgb,var(--green) 30%,transparent);border:1px solid var(--green)}.pblegend i.pbP{height:2px;background:var(--ink);vertical-align:3px}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -258,7 +262,7 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
     </div>
     <div id="dListWrap">
       <div class="scroll" style="margin-top:12px"><table class="tbl stack dvtbl">
-        <thead><tr><th>순위</th><th>종목</th><th class="r">연속 배당</th><th>배당수익률<br><span class="small muted">주당배당금 ÷ 현재가</span></th><th>가격 매력<br><span class="small muted">5년 수익률 밴드</span></th><th class="r">찐바닥</th><th class="r">안정성</th><th class="r">배당성향</th><th>다음 배당락<br><span class="small muted">예상</span></th><th>52주 위치</th><th class="r">시가총액</th></tr></thead>
+        <thead><tr><th>순위</th><th>종목</th><th class="r">연속 배당</th><th>배당수익률<br><span class="small muted">주당배당금 ÷ 현재가</span></th><th>가격 매력<br><span class="small muted">10년 수익률 밴드</span></th><th class="r">찐바닥</th><th class="r">안정성</th><th class="r">배당성향</th><th>다음 배당락<br><span class="small muted">예상</span></th><th>52주 위치</th><th class="r">시가총액</th></tr></thead>
         <tbody id="dRows"><tr><td colspan="11" class="muted">배당 데이터를 불러오는 중…</td></tr></tbody></table></div>
       <div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="ghost" id="dMore" hidden>더 보기</button></div>
     </div>
@@ -267,10 +271,10 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
     <div id="dPf" hidden></div>
     <details class="notice" style="margin-top:18px"><summary><b>점수와 데이터는 이렇게 만듭니다</b></summary>
       <p><b>찐바닥 점수</b> · 찐바닥 종목 탭과 같은 계산입니다. 최근 250거래일 일봉으로 투매 거래량·과매도·다이버전스·저점 상승·이평선 회복·상승일 거래량 6개 신호와 고점 대비 낙폭을 점수로 매기고, 하락 국면이 아니면 30%만 인정합니다. 70점 이상 강한 바닥 신호, 45점 이상 바닥 형성 중.</p>
-      <p><b>가격 매력(5년 수익률 밴드)</b> · 매달 말 '최근 12개월 배당 합 ÷ 그 달 종가'를 지난 5년(최대 60개월) 구해, 지금 수익률이 그중 몇 %보다 높은지 봅니다. 90이면 지난 5년 중 지금보다 수익률이 높았던 달이 10%뿐, 즉 배당 대비 가격이 매우 싼 편입니다. '고배당 구간 가격'은 수익률이 5년 상위 10% 수준이 되는 주가(= 최근 12개월 배당 ÷ 그 수익률)입니다. 배당이 줄면 이 가격도 내려가니 배당 안정성과 함께 보세요.</p>
+      <p><b>가격 매력(10년 수익률 밴드)</b> · 매달 말 '최근 12개월 배당 합 ÷ 그 달 종가'를 지난 10년(최대 120개월, 상장 기간이 짧으면 있는 만큼) 구해, 지금 수익률이 그중 몇 %보다 높은지 봅니다. 90이면 지난 10년 중 지금보다 수익률이 높았던 달이 10%뿐, 즉 배당 대비 가격이 매우 싼 편입니다. '고배당 구간 가격'은 수익률이 10년 상위 10% 수준이 되는 주가(= 최근 12개월 배당 ÷ 그 수익률)입니다. 배당이 줄면 이 가격도 내려가니 배당 안정성과 함께 보세요.</p>
       <p><b>연속 배당</b> · Yahoo 배당 이력에서 최근 배당부터 거슬러 올라가며 배당 사이 간격이 15개월을 넘지 않은 기간입니다(배당기준일을 연말에서 이듬해 봄으로 옮긴 경우도 끊긴 것으로 보지 않음). Yahoo에 이력이 남아 있는 기간까지만 셀 수 있어 실제보다 짧게 나올 수 있습니다.</p>
       <p><b>배당 안정성(100점)</b> · 오래 이어 온 배당을 가장 크게 봅니다. 끊김 없는 배당 연수 35(20년 이상 만점) + 최근 3년 배당 유지·증가 15 + 배당성향 15(10~60% 만점, 100% 초과·적자 배당은 낮음, 리츠·인프라는 9로 고정) + 이익 15(3년 흑자 6, EPS 유지·증가 5, 컨센서스 EPS 유지 4) + 재무 10(부채비율 100% 이하 만점, 금융·리츠는 6으로 고정) + 일회성 아님 10(특별배당·첫 배당이면 0).</p>
-      <p><b>저가 매수 점수</b> · 찐바닥 40% + 가격 매력 30% + 배당 안정성 30%. '저가 매수 후보'는 연속 배당 10년 이상 + 찐바닥 45점 이상 + 수익률이 5년 평균 이상 + 안정성 50점 이상인 종목입니다.</p>
+      <p><b>저가 매수 점수</b> · 찐바닥 40% + 가격 매력 30% + 배당 안정성 30%. '저가 매수 후보'는 연속 배당 10년 이상 + 찐바닥 45점 이상 + 수익률이 10년 평균 이상 + 안정성 50점 이상인 종목입니다.</p>
       <p><b>데이터</b> · 종목·주당배당금(최근·1~3년 전)·배당수익률·시가총액·업종·PER·PBR·연간 실적과 컨센서스는 네이버 증권, 배당락일·배당 이력·주가는 Yahoo Finance 기준입니다. 배당성향 = 최근 결산 연도 주당배당금 ÷ EPS. 다음 배당락 '예상'은 최근 12개월 배당락일에 1년을 더한 날짜와 같은 회차 금액이라 회사가 일정·금액을 바꾸면 달라집니다. 세후 금액은 배당소득세 15.4% 원천징수 기준이며 금융소득이 연 2천만 원을 넘으면 종합과세 대상이 됩니다.</p>
       <p><b>주의</b> · <span class="tag w">특별배당?</span> 최근 배당이 전년의 3배 초과(전년 배당 기준 수익률로 순위), <span class="tag w">첫 배당</span> 이전 3년 무배당, <span class="tag w">적자 배당</span> 최근 결산 EPS 적자, <span class="tag w">확인 필요</span> 수익률 15% 초과(수익률 순에서 맨 뒤). 모든 숫자는 수집 시점 스냅샷이며 투자 판단 전에는 회사 공시로 금액과 기준일을 꼭 확인하세요.</p>
     </details>
@@ -1134,7 +1138,7 @@ const AGENTS = [
   { id: 'flow', name: '수급·거래량 분석가', role: '투매 거래량, OBV, 상승일/하락일 거래량으로 매도세 소진과 매집 여부를 판단합니다. 거래량 없는 반등은 경계하세요.' },
   { id: 'bottom', name: '찐바닥 판정관', role: '가이드의 7가지 신호를 하나씩 판정합니다. bottomSignals 계산 결과를 출발점으로 삼고 경계선 신호는 "부분 충족"으로 두세요.', extra: '"signalChecks": [{"title": 신호 이름, "status": "충족"|"부분 충족"|"미충족"|"판단 불가", "comment": 한 줄 근거}] 7개를 추가하세요.' },
   { id: 'fundamental', name: '펀더멘털·이슈 분석가', role: '사용자 메모와 당신이 아는 이 종목·업종의 구조적 요인으로 하락 원인이 해소되는지 판단합니다. 당신의 지식에는 기준 시점이 있으니 최신 정보가 아님을 risks에 밝히고, 메모가 없으면 확인이 필요한 점검 항목을 keyPoints에 적으세요.' },
-  { id: 'dividend', name: '배당 분석가', role: '[데이터]의 배당 정보로 배당이 하락장에서 주가 하단을 받쳐 주는지 판단합니다. 가장 먼저 끊김 없는 배당 연수를 보세요(오래 배당을 이어 온 기업일수록 신뢰). 이어서 5년 배당수익률 밴드로 지금 가격이 과거보다 싼지(고배당 구간 가격과 현재가 비교), 배당성향과 연간 실적·컨센서스로 배당이 깎일 위험이 있는지 판단합니다. 현재가 기준 배당수익률이 과거보다 높아졌는지(가격 매력), 배당이 줄지 않고 이어졌는지(지속성), 특별배당·첫 배당처럼 반복되기 어려운 배당인지, 다음 배당락일 전후 수급을 봅니다. 배당수익률이 높아도 실적 악화로 배당이 깎이는 "배당 함정"을 경계하세요. 무배당 종목이면 배당이 하방을 지지하지 못한다고 쓰고, 배당 정보가 없으면 "판단 불가"로 두세요.', extra: '"dividendView": {"support": "강함"|"보통"|"약함"|"없음"|"판단 불가", "currentYieldPct": 숫자 또는 null, "sustainability": "높음"|"보통"|"낮음"|"판단 불가", "trapRisk": 한 줄, "exDateNote": 한 줄} 을 추가하세요.' },
+  { id: 'dividend', name: '배당 분석가', role: '[데이터]의 배당 정보로 배당이 하락장에서 주가 하단을 받쳐 주는지 판단합니다. 가장 먼저 끊김 없는 배당 연수를 보세요(오래 배당을 이어 온 기업일수록 신뢰). 이어서 10년 배당수익률 밴드로 지금 가격이 과거보다 싼지(고배당 구간 가격과 현재가 비교), 배당성향과 연간 실적·컨센서스로 배당이 깎일 위험이 있는지 판단합니다. 현재가 기준 배당수익률이 과거보다 높아졌는지(가격 매력), 배당이 줄지 않고 이어졌는지(지속성), 특별배당·첫 배당처럼 반복되기 어려운 배당인지, 다음 배당락일 전후 수급을 봅니다. 배당수익률이 높아도 실적 악화로 배당이 깎이는 "배당 함정"을 경계하세요. 무배당 종목이면 배당이 하방을 지지하지 못한다고 쓰고, 배당 정보가 없으면 "판단 불가"로 두세요.', extra: '"dividendView": {"support": "강함"|"보통"|"약함"|"없음"|"판단 불가", "currentYieldPct": 숫자 또는 null, "sustainability": "높음"|"보통"|"낮음"|"판단 불가", "trapRisk": 한 줄, "exDateNote": 한 줄} 을 추가하세요.' },
   { id: 'buzz', name: '뉴스·이슈·여론 분석가', role: '[뉴스·게시판] 자료로 최근 뉴스의 호재·악재, 진행 중인 핵심 이슈, 시장에 도는 소문, 종목토론방 분위기를 추적합니다. 소문은 기사나 공시로 확인되지 않으면 반드시 "미확인"으로 두고 사실처럼 쓰지 마세요. 하락 원인이 해소되는 중인지(가이드의 "하락 원인의 해소 또는 가격 반영" 신호), 악재에도 주가가 버티는지 뉴스 날짜와 주가 흐름을 맞춰 보세요. 바닥에서는 게시판이 극단적으로 비관할 때(손절·탈출 글 급증)가 역발상 기회일 수 있고, 낙관 일색이면 경계 신호입니다. 게시판 글은 익명 개인 의견이라 근거로 쓸 때는 분위기 지표로만 쓰세요.', extra: '"newsItems": [{"title": 기사 제목, "date": 날짜, "impact": "호재"|"악재"|"중립", "why": 한 줄}] 최대 6개, "issues": [진행 중인 핵심 이슈 1~4개], "rumors": [{"claim": 소문 요약, "source": "뉴스"|"게시판", "status": "미확인"|"보도로 일부 확인"|"공시 확인 필요"}] (없으면 빈 배열), "crowd": {"mood": "극단적 비관"|"비관"|"엇갈림"|"낙관"|"과열"|"관심 적음", "note": 한 줄}, "contrarian": 군중 심리로 본 바닥 판단 한 줄 을 추가하세요.' },
   { id: 'risk', name: '리스크 매니저', role: '분할 매수 원칙에 따라 진입 계획, 손절가, 목표 구간을 설계합니다. 손절가는 직전 스윙 저점 하단으로, 손익비가 나쁘면 진입하지 말라고 쓰세요.', extra: '"entryPlan": [{"step": 문자열, "weightPct": 숫자, "priceZone": 문자열, "trigger": 문자열}], "stopLoss": 문자열, "targets": [문자열] 을 추가하세요.' },
 ];
@@ -1349,7 +1353,7 @@ function reportDivHtml(r) {
   else if (dv.status === 'none') h = `<p>최근 배당 기록이 없는 종목입니다(${esc(dv.asOf)} 기준).</p>`;
   else {
     const y0 = Number((dv.recordYM || '').slice(0, 4)) || null;
-    h = `<div class="kpis">${[['끊김 없는 배당', dv.histYears == null ? '-' : `${dv.histYears}년`], ['최근 주당배당금', `${fmt(dv.dps)}원`], ['배당수익률', dpct(dv.regYieldPct)], ['5년 수익률 밴드', dv.yb ? `${dv.yb.pct} (평균 ${dpct(dv.yb.avg)})` : '-'], ['고배당 구간 가격', dv.yb ? `${fmt(dv.yb.priceAtHi)}원` : '-'], ['배당 안정성', dv.stab == null ? '-' : `${dv.stab}점`], ['배당성향', dv.payout == null ? '-' : dv.payout === -1 ? '적자' : `${dv.payout}%`], ['주기', dv.freq ?? '-'], ['3년 성장률', dv.cagr3 == null ? '-' : `${dv.cagr3}%`], ['최근 배당락일', dv.lastExDate ?? '-']]
+    h = `<div class="kpis">${[['끊김 없는 배당', dv.histYears == null ? '-' : `${dv.histYears}년`], ['최근 주당배당금', `${fmt(dv.dps)}원`], ['배당수익률', dpct(dv.regYieldPct)], ['10년 수익률 밴드', dv.yb ? `${dv.yb.pct} (평균 ${dpct(dv.yb.avg)})` : '-'], ['고배당 구간 가격', dv.yb ? `${fmt(dv.yb.priceAtHi)}원` : '-'], ['배당 안정성', dv.stab == null ? '-' : `${dv.stab}점`], ['배당성향', dv.payout == null ? '-' : dv.payout === -1 ? '적자' : `${dv.payout}%`], ['주기', dv.freq ?? '-'], ['3년 성장률', dv.cagr3 == null ? '-' : `${dv.cagr3}%`], ['최근 배당락일', dv.lastExDate ?? '-']]
       .map(([l, x]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(x)}</div></div>`).join('')}</div>
       <div class="scroll"><table><thead><tr>${dv.years.map((_, k) => `<th class="r">${y0 ? y0 - 3 + k : ['3년 전', '2년 전', '1년 전', '최근'][k]}</th>`).join('')}</tr></thead><tbody><tr>${dv.years.map((a) => `<td class="r num">${fmt(a)}원</td>`).join('')}</tr></tbody></table></div>
       <p class="small muted" style="margin:6px 0 0">${esc(dv.asOf)} 수집 · 수익률은 수집 시점 주가 ${fmt(dv.price)}원 기준${dv.special ? ` · 최근 배당에 특별배당이 섞였을 수 있어 전년 배당으로 계산(최근 배당 포함 시 ${dpct(dv.yieldPct)})` : ''}${dv.firstTime ? ' · 이전 3년 무배당' : ''}</p>`;
@@ -1363,7 +1367,7 @@ function reportText() {
   const c = r.chief, L = [`[찐바닥 종목 포착가이더 · AI 종목 분석 보고서] ${r.name}`, `시세 기준일 ${r.asOf} · 작성 ${fdt(r.at)}`, ''];
   if (c) L.push(`■ 결론: ${c.headline}`, `판정 ${c.decision} · ${c.stage} · AI 점수 ${c.bottomScore} · 확신도 ${c.confidence} · 규칙 점수 ${r.score}`, '판단 근거', ...(c.rationale || []).map((x) => `- ${x}`), '지금 할 일', ...(c.actionPlan || []).map((x) => `- ${x}`), '판단을 바꿀 트리거', ...(c.watchTriggers || []).map((x) => `- ${x}`), '');
   const dv = r.dividend;
-  if (dv?.status === 'pays') L.push('■ 배당', `끊김 없는 배당 ${dv.histYears ?? '-'}년 · 안정성 ${dv.stab ?? '-'}점 · 배당성향 ${dv.payout ?? '-'}%${dv.yb ? ` · 5년 수익률 밴드 ${dv.yb.pct}(평균 ${dv.yb.avg}%) · 고배당 구간 가격 ${dv.yb.priceAtHi}원` : ''}`, `최근 주당배당금 ${dv.dps}원(${dv.recordYM ?? ''}) · 배당수익률 ${dv.regYieldPct}% · ${dv.freq ?? '주기 미상'} · 연속 유지·증가 ${dv.streak}년 · 3년 성장률 ${dv.cagr3 ?? '-'}% · 최근 배당락 ${dv.lastExDate ?? '-'}`, `연도별: ${dv.years.join(' / ')}원`);
+  if (dv?.status === 'pays') L.push('■ 배당', `끊김 없는 배당 ${dv.histYears ?? '-'}년 · 안정성 ${dv.stab ?? '-'}점 · 배당성향 ${dv.payout ?? '-'}%${dv.yb ? ` · 10년 수익률 밴드 ${dv.yb.pct}(평균 ${dv.yb.avg}%) · 고배당 구간 가격 ${dv.yb.priceAtHi}원` : ''}`, `최근 주당배당금 ${dv.dps}원(${dv.recordYM ?? ''}) · 배당수익률 ${dv.regYieldPct}% · ${dv.freq ?? '주기 미상'} · 연속 유지·증가 ${dv.streak}년 · 3년 성장률 ${dv.cagr3 ?? '-'}% · 최근 배당락 ${dv.lastExDate ?? '-'}`, `연도별: ${dv.years.join(' / ')}원`);
   else if (dv?.status === 'none') L.push('■ 배당', '최근 배당 기록 없음');
   const dvv = r.agents.find((a) => a.id === 'dividend')?.report?.dividendView;
   if (dvv) L.push(`하방 지지 ${dvv.support} · 지속성 ${dvv.sustainability}${dvv.trapRisk ? ` · 배당 함정: ${dvv.trapRisk}` : ''}${dvv.exDateNote ? ` · 배당락: ${dvv.exDateNote}` : ''}`);
@@ -1562,7 +1566,7 @@ const DF = [
   ['수익률 · 가격', [
     ['dMinY', '배당수익률', [['0', '전체'], ['2', '2% 이상'], ['3', '3% 이상'], ['4', '4% 이상'], ['5', '5% 이상'], ['6', '6% 이상'], ['8', '8% 이상'], ['x15', '15% 초과(확인 필요) 제외']], (x, v) => (v === 'x15' ? !isCheck(x) : x.regYieldPct >= +v), '0'],
     ['dCnsY', '예상 배당수익률', [['', '전체'], ['3', '3% 이상'], ['4', '4% 이상'], ['5', '5% 이상'], ['up', '올해보다 늘어날 예상']], (x, v) => (v === 'up' ? x.cnsDps != null && x.cnsDps > x.dps : (x.cnsYieldPct ?? 0) >= +v), ''],
-    ['dBand', '가격 매력', [['-1', '전체'], ['50', '수익률 5년 평균 이상'], ['70', '5년 중 상위 30%'], ['90', '5년 중 상위 10%']], (x, v) => (x.yb?.pct ?? -1) >= +v, '-1'],
+    ['dBand', '가격 매력', [['-1', '전체'], ['50', '수익률 10년 평균 이상'], ['70', '10년 중 상위 30%'], ['90', '10년 중 상위 10%']], (x, v) => (x.yb?.pct ?? -1) >= +v, '-1'],
     ['dZone', '고배당 구간 가격', [['', '전체'], ['in', '이미 구간 안(현재가 ≤ 기준가)'], ['10', '구간까지 10% 이내'], ['20', '구간까지 20% 이내']], (x, v) => { const g = zoneGap(x); return g != null && (v === 'in' ? g >= 0 : g >= -+v); }, ''],
     ['dPos', '52주 위치', [['', '전체'], ['33', '하단 1/3'], ['l10', '저점 +10% 이내'], ['l20', '저점 +20% 이내'], ['h30', '고점 -30% 이하']], (x, v) => { const p = x.pos52; if (!p) return false; return v === '33' ? p.pos <= 33 : v === 'l10' ? p.fromLowPct <= 10 : v === 'l20' ? p.fromLowPct <= 20 : p.fromHighPct <= -30; }, ''],
   ]],
@@ -1627,10 +1631,10 @@ function dvSorted(items) {
   const sink = so === 'yield' || so === 'cns' ? isCheck : () => false; // 수익률 순에서만 이상치를 뒤로 보낸다
   return items.sort((a, b) => sink(a) - sink(b) || key(b) - key(a));
 }
-// 5년 배당수익률 밴드 미니 게이지: 막대 = 하위 10%~상위 10% 범위, 점 = 현재
+// 10년 배당수익률 밴드 미니 게이지: 막대 = 하위 10%~상위 10% 범위, 점 = 현재
 function bandMini(yb) {
   if (!yb) return '<span class="small muted">이력 부족</span>';
-  return `<div class="bandm" title="5년 평균 ${yb.avg}% · 범위 ${yb.lo}~${yb.hi}%"><b class="${scoreTone(yb.pct, 80, 50)}">${yb.pct}</b><span class="small">현재 ${dpct(yb.cur)} · 평균 ${dpct(yb.avg)}</span></div>`;
+  return `<div class="bandm" title="10년 평균 ${yb.avg}% · 범위 ${yb.lo}~${yb.hi}%"><b class="${scoreTone(yb.pct, 80, 50)}">${yb.pct}</b><span class="small">현재 ${dpct(yb.cur)} · 평균 ${dpct(yb.avg)}</span></div>`;
 }
 function pos52Mini(p) {
   if (!p || p.pos == null) return '-';
@@ -1651,12 +1655,12 @@ function renderDividends() {
   const items = dvSorted(dvFiltered(dvView === 'ind'));
   const avg = (a, f) => { const v = a.map(f).filter((z) => z != null); return v.length ? v.reduce((s, z) => s + z, 0) / v.length : null; };
   $('dKpis').innerHTML = [['배당 주는 종목', `${fmt(all.length)}개`], ['10년 이상 연속 배당', `${fmt(all.filter((x) => x.histYears >= 10).length)}개`], ['지금 조건에 맞는 종목', `${fmt(items.length)}개`], ['그 평균 배당수익률', dpct(avg(items, (x) => x.regYieldPct))],
-    ['그중 바닥 형성 중 이상', `${fmt(items.filter((x) => x.bottom?.score >= 45).length)}개`], ['그중 수익률 5년 상위 30%', `${fmt(items.filter((x) => x.yb?.pct >= 70).length)}개`]]
+    ['그중 바닥 형성 중 이상', `${fmt(items.filter((x) => x.bottom?.score >= 45).length)}개`], ['그중 수익률 10년 상위 30%', `${fmt(items.filter((x) => x.yb?.pct >= 70).length)}개`]]
     .map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('');
   if (dvView === 'cal') { $('dTitle').textContent = '배당 캘린더'; return renderCal(items); }
   if (dvView === 'ind') { $('dTitle').textContent = '업종별 배당'; return renderInd(items); }
   $('dTitle').textContent = dvView === 'buy' ? `저가 매수 후보 ${fmt(items.length)}개` : `찐바닥 배당주 ${fmt(items.length)}개`;
-  if (dvView === 'buy') $('dBuyNote').innerHTML = `<b>저가 매수 후보</b> = 연속 배당 10년 이상 + 찐바닥 45점 이상(바닥 형성 중) + 배당수익률이 지난 5년 평균 이상(가격이 평소보다 쌈) + 배당 안정성 50점 이상. 저가 매수 점수(찐바닥 40% · 가격 매력 30% · 안정성 30%) 순입니다. 조건은 아래 상세 필터로 바꿀 수 있습니다. 바닥 신호는 확률일 뿐이니 분할 매수와 손절 기준을 먼저 정하세요.`;
+  if (dvView === 'buy') $('dBuyNote').innerHTML = `<b>저가 매수 후보</b> = 연속 배당 10년 이상 + 찐바닥 45점 이상(바닥 형성 중) + 배당수익률이 지난 10년 평균 이상(가격이 평소보다 쌈) + 배당 안정성 50점 이상. 저가 매수 점수(찐바닥 40% · 가격 매력 30% · 안정성 30%) 순입니다. 조건은 아래 상세 필터로 바꿀 수 있습니다. 바닥 신호는 확률일 뿐이니 분할 매수와 손절 기준을 먼저 정하세요.`;
   const shown = items.slice(0, dvShow), ymax = Math.max(8, ...shown.filter((x) => !isCheck(x)).map((x) => x.regYieldPct));
   $('dRows').innerHTML = shown.length ? shown.map((x, i) => {
     const ne = nextEx(x), b = x.bottom;
@@ -1673,6 +1677,7 @@ function renderDividends() {
       <td data-l="52주 위치">${pos52Mini(x.pos52)}</td>
       <td data-l="시가총액" class="r num">${cap(x.mcap)}</td></tr>${dvOpen === x.code ? `<tr class="dvd"><td colspan="11">${dvDetail(x)}</td></tr>` : ''}`;
   }).join('') : `<tr><td colspan="11" class="muted">${fv('dFreq') === 'm' ? '국내 상장 개별 종목 중에는 지금 데이터 기준 월배당 종목이 없습니다(최근 1~2년 배당 횟수 기준 최대 분기배당 49개). 월배당은 주로 ETF·일부 해외 리츠에서 나옵니다. 주기를 "분기 이상"으로 바꿔 보세요.' : '조건에 맞는 종목이 없습니다. 위 조건을 넓혀 보세요.'}</td></tr>`;
+  document.querySelectorAll('.pbwrap').forEach((e) => (e.scrollLeft = e.scrollWidth));
   $('dMore').hidden = items.length <= dvShow;
   $('dMore').textContent = `더 보기 (${fmt(Math.min(dvShow, items.length))} / ${fmt(items.length)})`;
 }
@@ -1681,13 +1686,40 @@ function renderDividends() {
 function bandSvg(yb) {
   const W = 320, H = 110, P = 6, v = yb.series, mx = Math.max(...v.filter((y) => y != null), yb.hi, yb.cur) * 1.1, X = (i) => P + (i / Math.max(1, v.length - 1)) * (W - 2 * P), Y = (y) => H - P - (y / mx) * (H - 2 * P);
   let pen = 'M'; const line = v.map((y, i) => { if (y == null) { pen = 'M'; return ''; } const s = `${pen}${X(i).toFixed(1)},${Y(y).toFixed(1)}`; pen = 'L'; return s; }).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" class="bandsvg" role="img" aria-label="지난 5년 월별 배당수익률, 현재 ${yb.cur}%">
+  return `<svg viewBox="0 0 ${W} ${H}" class="bandsvg" role="img" aria-label="지난 10년 월별 배당수익률, 현재 ${yb.cur}%">
     <rect x="${P}" y="${Y(yb.hi)}" width="${W - 2 * P}" height="${Y(yb.lo) - Y(yb.hi)}" fill="var(--soft)"/>
     <line x1="${P}" x2="${W - P}" y1="${Y(yb.avg)}" y2="${Y(yb.avg)}" stroke="var(--muted)" stroke-dasharray="3 3"/>
     <path d="${line}" fill="none" stroke="var(--amber)" stroke-width="1.8"/>
     <circle cx="${X(v.length - 1)}" cy="${Y(yb.cur)}" r="4" fill="var(--green)"/>
     <text x="${W - P}" y="${Y(yb.avg) - 3}" text-anchor="end" font-size="10" fill="var(--muted)">평균 ${yb.avg}%</text>
     <text x="${P + 2}" y="${H - 2}" font-size="10" fill="var(--muted)">${esc(yb.from)}</text></svg>`;
+}
+// 배당수익률 가격 밴드: 매달 '최근 12개월 배당 합 ÷ 기준 수익률' 을 주가로 바꿔 구간으로 칠하고 그 위에 실제 주가를 그린다.
+// 고배당 구간 = 수익률 상위 10%(p90)~최고 수익률, 평균 구간 = 평균 ± 0.5 표준편차. 각 구간의 위·아래 가장자리가 상한선·하한선.
+function priceBandSvg(yb) {
+  if (!yb.px || !yb.tt) return '';
+  const W = 1000, H = 300, L = 8, R = 150, T = 10, B = 24, n = yb.px.length, X = (i) => L + (i / Math.max(1, n - 1)) * (W - L - R);
+  const pr = (i, y) => (yb.tt[i] ? (yb.tt[i] / y) * 100 : null);
+  const vals = [...yb.px, ...yb.px.map((_, i) => pr(i, yb.avgLo)), ...yb.px.map((_, i) => pr(i, yb.max))].filter((v) => v > 0);
+  const mn = Math.min(...vals) * 0.95, mx = Math.max(...vals) * 1.03, Y = (v) => T + (1 - (v - mn) / (mx - mn)) * (H - T - B);
+  const segs = []; let cur = [];
+  for (let i = 0; i < n; i++) { if (yb.tt[i]) cur.push(i); else if (cur.length) { segs.push(cur); cur = []; } }
+  if (cur.length) segs.push(cur);
+  const area = (yTop, yBot, cls) => segs.map((g) => `<path class="${cls}" d="M${g.map((i) => `${X(i).toFixed(1)},${Y(pr(i, yTop)).toFixed(1)}`).join('L')}L${g.slice().reverse().map((i) => `${X(i).toFixed(1)},${Y(pr(i, yBot)).toFixed(1)}`).join('L')}Z"/>`).join('');
+  const edge = (y, cls) => segs.map((g) => `<path class="${cls}" d="M${g.map((i) => `${X(i).toFixed(1)},${Y(pr(i, y)).toFixed(1)}`).join('L')}"/>`).join('');
+  const price = `M${yb.px.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('L')}`;
+  const last = n - 1;
+  // 오른쪽 라벨: 지금 배당 기준 각 선의 주가 (겹치면 조금씩 띄운다)
+  const tags = [[yb.priceAvgUp, `평균 상한 ${fmt(yb.priceAvgUp)}`, 'pbA'], [yb.priceAvgDn, `평균 하한 ${fmt(yb.priceAvgDn)}`, 'pbA'], [yb.priceAtHi, `고배당 상한 ${fmt(yb.priceAtHi)}`, 'pbH'], [yb.priceAtMax, `고배당 하한 ${fmt(yb.priceAtMax)}`, 'pbH']]
+    .map(([v, t, c]) => [Math.min(H - B, Math.max(T + 4, Y(v))), t, c]).sort((a, b) => a[0] - b[0]);
+  for (let k = 1; k < tags.length; k++) if (tags[k][0] - tags[k - 1][0] < 15) tags[k][0] = tags[k - 1][0] + 15;
+  return `<svg viewBox="0 0 ${W} ${H}" class="pbsvg" role="img" aria-label="최근 ${Math.round(yb.months / 12)}년 주가와 배당수익률 가격 밴드: 평균 구간 ${fmt(yb.priceAvgDn)}~${fmt(yb.priceAvgUp)}원, 고배당 구간 ${fmt(yb.priceAtMax)}~${fmt(yb.priceAtHi)}원, 현재 ${fmt(yb.px[last])}원">
+    ${area(yb.avgLo, yb.avgHi, 'pbAvg')}${area(yb.hi, yb.max, 'pbHi')}
+    ${edge(yb.avgLo, 'pbAvgE')}${edge(yb.avgHi, 'pbAvgE')}${edge(yb.hi, 'pbHiE')}${edge(yb.max, 'pbHiE')}
+    <path d="${price}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+    <circle cx="${X(last)}" cy="${Y(yb.px[last])}" r="4" fill="var(--ink)"/>
+    ${tags.map(([y, t, c]) => `<text x="${W - R + 6}" y="${(y + 3.5).toFixed(1)}" class="${c}">${t}</text>`).join('')}
+    <text x="${L}" y="${H - 6}" class="pbAx">${esc(yb.from)}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" class="pbAx">${esc(yb.to ?? '')}</text></svg>`;
 }
 function yearTotals(x) {
   const m = new Map(); for (const [d, a] of x.hist || []) m.set(d.slice(0, 4), (m.get(d.slice(0, 4)) || 0) + a);
@@ -1700,20 +1732,24 @@ function dvDetail(x) {
   const SIG = guide.signals.filter((g) => b?.signals && typeof b.signals[g.id] === 'boolean');
   const sec = [];
   // 1) 한눈 요약
-  sec.push(`<div class="dvsum">${[['저가 매수 점수', x.buyScore, '찐바닥 40% · 가격 매력 30% · 안정성 30%'], ['찐바닥', b?.score, b ? `${b.grade} · ${b.stage}` : '데이터 부족'], ['가격 매력', yb?.pct, yb ? `수익률이 지난 5년 중 ${yb.pct}%보다 높음` : '이력 부족'], ['배당 안정성', x.stab, `끊김 없는 배당 ${histLabel(x.histYears)}`]]
+  sec.push(`<div class="dvsum">${[['저가 매수 점수', x.buyScore, '찐바닥 40% · 가격 매력 30% · 안정성 30%'], ['찐바닥', b?.score, b ? `${b.grade} · ${b.stage}` : '데이터 부족'], ['가격 매력', yb?.pct, yb ? `수익률이 지난 10년 중 ${yb.pct}%보다 높음` : '이력 부족'], ['배당 안정성', x.stab, `끊김 없는 배당 ${histLabel(x.histYears)}`]]
     .map(([l, v, d]) => `<div><div class="l">${l}</div><div class="v ${scoreTone(v)}">${v ?? '-'}</div>${bar(v ?? 0)}<div class="small muted">${esc(d)}</div></div>`).join('')}</div>`);
   // 2) 바닥 확인
   sec.push(`<div><h3>① 바닥 확인</h3>${b ? `<p class="small" style="margin:4px 0">${esc(b.asOf)} 기준 · RSI ${fmt(b.rsi, 1)} · 고점 대비 ${fmt(b.dd, 1)}% · ${b.context ? '하락 국면(바닥 판정 대상)' : '하락 국면 아님(점수 30%만 인정)'}</p>
     <ul class="checks">${SIG.map((g) => `<li><span class="dot ${b.signals[g.id] ? 'on' : ''}"></span><span><b>${esc(g.title)}</b> · ${b.signals[g.id] ? '충족' : '미충족'}</span></li>`).join('')}</ul>` : '<p class="small muted">일봉 데이터가 부족합니다.</p>'}
     ${p ? `<div class="k">52주 위치</div><div class="p52 big"><div class="t"><i style="left:${p.pos}%"></i></div><div class="row small" style="justify-content:space-between"><span>최저 ${fmt(p.lo)}</span><span>현재 ${fmt(p.close)} (저점 +${fmt(p.fromLowPct, 1)}% · 고점 ${fmt(p.fromHighPct, 1)}%)</span><span>최고 ${fmt(p.hi)}</span></div></div>` : ''}</div>`);
   // 3) 가격 매력
-  sec.push(`<div><h3>② 지금 가격이 싼가 · 5년 배당수익률 밴드</h3>${yb ? `${bandSvg(yb)}
+  sec.push(`<div class="wide"><h3>② 지금 가격이 싼가 · 10년 배당수익률 밴드</h3>${yb ? `<div class="scroll pbwrap">${priceBandSvg(yb)}</div>
+    <div class="pblegend small"><span><i class="pbAvg"></i>평균 수익률 구간 ${fmt(yb.priceAvgDn)}~${fmt(yb.priceAvgUp)}원 (수익률 ${dpct(yb.avgLo)}~${dpct(yb.avgHi)})</span><span><i class="pbHi"></i>고배당 구간 ${fmt(yb.priceAtMax)}~${fmt(yb.priceAtHi)}원 (수익률 ${dpct(yb.hi)}~${dpct(yb.max)})</span><span><i class="pbP"></i>월말 주가</span></div>
+    <p class="small muted" style="margin:4px 0 10px">${yb.months < 110 ? `상장·배당 이력이 짧아 최근 ${Math.round(yb.months / 12)}년(${yb.months}개월)으로 계산했습니다. ` : ''}색 띠는 그 달의 최근 12개월 배당을 기준 수익률로 나눈 주가 범위이고, 띠의 위·아래 선이 상한선·하한선입니다. 오른쪽 숫자는 지금 배당(${fmt(yb.ttm, 0)}원) 기준 가격입니다.</p>
+    <div class="dvgrid" style="margin:0"><div>${bandSvg(yb)}<p class="small muted" style="margin:2px 0 0">수익률 추이</p></div><div>
     <table><tbody><tr><td>현재 수익률(최근 12개월 배당 ${fmt(yb.ttm, 0)}원 ÷ 종가)</td><td class="r num"><b>${dpct(yb.cur)}</b></td></tr>
-    <tr><td>지난 5년 평균 · 하위 10% · 상위 10%</td><td class="r num">${dpct(yb.avg)} · ${dpct(yb.lo)} · ${dpct(yb.hi)}</td></tr>
+    <tr><td>지난 10년 평균 · 하위 10% · 상위 10%</td><td class="r num">${dpct(yb.avg)} · ${dpct(yb.lo)} · ${dpct(yb.hi)}</td></tr>
     <tr><td>평균 수익률이 되는 주가</td><td class="r num">${fmt(yb.priceAtAvg)}원</td></tr>
-    <tr><td><b>고배당 구간 가격</b>(수익률 상위 10% 수준)</td><td class="r num"><b>${fmt(yb.priceAtHi)}원</b></td></tr></tbody></table>
+    <tr><td>평균 구간 상한선 · 하한선</td><td class="r num">${fmt(yb.priceAvgUp)} · ${fmt(yb.priceAvgDn)}원</td></tr>
+    <tr><td><b>고배당 구간 가격</b> 상한선 · 하한선</td><td class="r num"><b>${fmt(yb.priceAtHi)}</b> · ${fmt(yb.priceAtMax)}원</td></tr></tbody></table></div></div>
     ${p ? `<p class="small" style="margin:6px 0"><b class="${yb.priceAtHi >= p.close ? 'good' : ''}">${yb.priceAtHi >= p.close ? `현재가 ${fmt(p.close)}원이 이미 고배당 구간 안입니다(기준 가격보다 ${fmt((1 - p.close / yb.priceAtHi) * 100, 1)}% 낮음).` : `고배당 구간까지 현재가 ${fmt(p.close)}원에서 ${fmt((1 - yb.priceAtHi / p.close) * 100, 1)}% 더 내려가야 합니다.`}</b></p>` : ''}
-    <p class="small muted" style="margin:4px 0">주황 선 = 월별 배당수익률, 초록 띠 = 5년 중 하위 10~상위 10% 범위, 점선 = 평균, 초록 점 = 현재. 배당기준일 변경으로 12개월 합이 잠깐 비는 달은 빼고 계산합니다. 배당이 줄면 기준 가격도 함께 내려갑니다.</p>` : '<p class="small muted">배당 이력이 2년 미만이라 밴드를 계산하지 못했습니다.</p>'}</div>`);
+    <p class="small muted" style="margin:4px 0">주황 선 = 월별 배당수익률, 초록 띠 = 10년 중 하위 10~상위 10% 범위, 점선 = 평균, 초록 점 = 현재. 배당기준일 변경으로 12개월 합이 잠깐 비는 달은 빼고 계산합니다. 배당이 줄면 기준 가격도 함께 내려갑니다.</p>` : '<p class="small muted">배당 이력이 2년 미만이라 밴드를 계산하지 못했습니다.</p>'}</div>`);
   // 4) 안정성 분해
   sec.push(`<div><h3>③ 배당이 이어질 수 있나 · 안정성 ${x.stab ?? '-'}점</h3><table><tbody>${Object.entries(STAB_MAX).map(([k, mx]) => `<tr><td>${STAB_NAME[k]}</td><td style="width:40%">${bar(((x.stabParts?.[k] ?? 0) / mx) * 100)}</td><td class="r num">${x.stabParts?.[k] ?? 0}/${mx}</td></tr>`).join('')}</tbody></table>
     <p class="small" style="margin:6px 0">끊김 없는 배당 <b>${histLabel(x.histYears)}</b>${x.hist?.length ? `(Yahoo 이력 시작 ${esc(x.hist[0][0])})` : ''} · 배당성향 <b>${x.payout == null ? '-' : x.payout === -1 ? '적자 배당' : `${fmt(x.payout, 1)}%`}</b> · 3년 배당 성장률 <b>${x.cagr3 == null ? '-' : `${x.cagr3}%`}</b> · PER ${fmt(x.per, 2)} · PBR ${fmt(x.pbr, 2)}${x.foreignRate != null ? ` · 외국인 소진율 ${fmt(x.foreignRate, 2)}%` : ''}</p></div>`);
@@ -1761,8 +1797,8 @@ function renderInd(items) {
   const rows = [...g].map(([n, L]) => ({ n, L, c: L.length, y: med(L.map((x) => x.regYieldPct)), h: med(L.map((x) => x.histYears ?? 0)), s: Math.round(L.reduce((a, x) => a + (x.stab ?? 0), 0) / L.length), b: L.filter((x) => x.bottom?.score >= 45).length, band: L.filter((x) => x.yb?.pct >= 70).length }))
     .sort((p, q) => q.h - p.h || q.y - p.y);
   $('dIndView').innerHTML = `<p class="small muted" style="margin:12px 0 0">위 조건에 맞는 종목을 네이버 업종으로 묶었습니다(검색어는 무시). 연속 배당 중간값이 긴 업종 순. 업종 이름을 누르면 그 업종 종목 순위로 이동합니다.</p>
-  <div class="scroll" style="margin-top:8px"><table class="tbl stack"><thead><tr><th>업종</th><th class="r">종목 수</th><th class="r">연속 배당 중간값</th><th class="r">배당수익률 중간값</th><th class="r">평균 안정성</th><th class="r">바닥 형성 중 이상</th><th class="r">수익률 5년 상위 30%</th><th>대표 종목(연속 배당 순)</th></tr></thead><tbody>
-  ${rows.map((r) => `<tr><td data-l="업종"><button type="button" class="stock" data-ind="${esc(r.n)}">${esc(r.n)}</button></td><td data-l="종목 수" class="r num">${r.c}</td><td data-l="연속 배당 중간값" class="r num">${r.h}년</td><td data-l="수익률 중간값" class="r num">${dpct(r.y)}</td><td data-l="평균 안정성" class="r num">${r.s}</td><td data-l="바닥 형성 중 이상" class="r num">${r.b}</td><td data-l="5년 상위 30%" class="r num">${r.band}</td>
+  <div class="scroll" style="margin-top:8px"><table class="tbl stack"><thead><tr><th>업종</th><th class="r">종목 수</th><th class="r">연속 배당 중간값</th><th class="r">배당수익률 중간값</th><th class="r">평균 안정성</th><th class="r">바닥 형성 중 이상</th><th class="r">수익률 10년 상위 30%</th><th>대표 종목(연속 배당 순)</th></tr></thead><tbody>
+  ${rows.map((r) => `<tr><td data-l="업종"><button type="button" class="stock" data-ind="${esc(r.n)}">${esc(r.n)}</button></td><td data-l="종목 수" class="r num">${r.c}</td><td data-l="연속 배당 중간값" class="r num">${r.h}년</td><td data-l="수익률 중간값" class="r num">${dpct(r.y)}</td><td data-l="평균 안정성" class="r num">${r.s}</td><td data-l="바닥 형성 중 이상" class="r num">${r.b}</td><td data-l="10년 상위 30%" class="r num">${r.band}</td>
     <td data-l="대표 종목" class="small">${[...r.L].sort((p, q) => (q.histYears ?? 0) - (p.histYears ?? 0) || q.regYieldPct - p.regYieldPct).slice(0, 3).map((x) => `${esc(x.name)} ${histLabel(x.histYears)}·${dpct(x.regYieldPct, 1)}`).join(', ')}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">조건에 맞는 종목이 없습니다.</td></tr>'}</tbody></table></div>`;
 }
 
@@ -1876,7 +1912,7 @@ function divText(dv) {
     `- 결산 연도별 주당배당금: ${yrs}; 최근 3년 연속 유지·증가 ${dv.streak}년, 3년 연평균 배당 성장률 ${dv.cagr3 == null ? '계산 불가' : dv.cagr3 + '%'}${dv.firstTime ? ', 이전 3년 무배당(첫 배당)' : ''}`,
     `- 배당성향(${dv.finYear ?? '최근 결산'}) ${dv.payout == null ? '미상' : dv.payout === -1 ? '적자 상태에서 배당' : dv.payout + '%'}, 컨센서스 주당배당금 ${dv.cnsDps ?? '없음'}${dv.cnsYieldPct ? `(예상 수익률 ${dv.cnsYieldPct}%)` : ''}, PER ${dv.per ?? '-'}, PBR ${dv.pbr ?? '-'}`,
     `- 배당 안정성 점수 ${dv.stab}/100 (연속 배당 ${dv.stabParts?.history}/35, 유지·증가 ${dv.stabParts?.growth}/15, 배당성향 ${dv.stabParts?.payout}/15, 이익 ${dv.stabParts?.earnings}/15, 재무 ${dv.stabParts?.balance}/10, 일회성 아님 ${dv.stabParts?.oneOff}/10)`,
-    dv.yb ? `- 5년 배당수익률 밴드: 현재 ${dv.yb.cur}%, 5년 평균 ${dv.yb.avg}%, 하위 10% ${dv.yb.lo}%, 상위 10% ${dv.yb.hi}%; 현재 수익률이 지난 5년 월별 값의 ${dv.yb.pct}%보다 높음(높을수록 배당 대비 가격이 쌈). 평균 수익률 가격 ${dv.yb.priceAtAvg}원, 고배당 구간(상위 10%) 가격 ${dv.yb.priceAtHi}원` : '- 5년 배당수익률 밴드: 이력 부족',
+    dv.yb ? `- 10년 배당수익률 밴드: 현재 ${dv.yb.cur}%, 10년 평균 ${dv.yb.avg}%, 하위 10% ${dv.yb.lo}%, 상위 10% ${dv.yb.hi}%; 현재 수익률이 지난 10년 월별 값의 ${dv.yb.pct}%보다 높음(높을수록 배당 대비 가격이 쌈). 평균 수익률 가격 ${dv.yb.priceAtAvg}원, 고배당 구간(상위 10%) 가격 ${dv.yb.priceAtHi}원` : '- 10년 배당수익률 밴드: 이력 부족',
     dv.pos52 ? `- 52주 최저 ${dv.pos52.lo} / 최고 ${dv.pos52.hi}, 현재 ${dv.pos52.close} (52주 범위의 ${dv.pos52.pos}% 위치, 저점 대비 +${dv.pos52.fromLowPct}%)` : '',
     `- 배당 주기 ${dv.freq ?? '미상'}, 최근 2년 배당락 월 ${dv.exMonths?.join('·') || '미상'}, 다음 배당락 예상(최근 12개월 일정+1년) ${(dv.nextEx || []).map(([d, a]) => `${d}:${a}원`).join(', ') || '없음'}`,
     dv.recent?.length ? `- 최근 배당 내역(배당락일:금액): ${dv.recent.map(([d, a]) => `${d}:${a}`).join(', ')}` : '',
@@ -2013,7 +2049,7 @@ function showDivBox() {
   el.hidden = false;
   if (dv.status === 'none') { el.innerHTML = '<b>배당</b> · 최근 배당 기록이 없는 종목입니다. AI 분석에 "무배당"으로 들어갑니다.'; return; }
   const cur = state.candles.at(-1)?.close, y = cur ? Math.round((dv.dps / cur) * 10000) / 100 : dv.yieldPct;
-  el.innerHTML = `<b>배당</b> · 연속 배당 <b>${histLabel(dv.histYears)}</b> · 주당 ${fmt(dv.dps)}원(${esc(dv.recordYM ?? '')}) · 현재가 기준 수익률 <b>${dpct(y)}</b>${dv.special ? ` <span class="tag w">특별배당?</span> 정기 ${dpct(dv.regYieldPct)}` : ''}${dv.yb ? ` · 5년 밴드 ${dv.yb.pct}(평균 ${dpct(dv.yb.avg)})` : ''} · 안정성 ${dv.stab}점 · 배당성향 ${dv.payout == null ? '-' : dv.payout === -1 ? '적자' : dv.payout + '%'} · ${esc(dv.freq ?? '주기 미상')}<div class="small muted">AI 분석팀의 배당 분석가와 총괄 애널리스트가 실적·배당성향·수익률 밴드까지 함께 봅니다. 자세한 내용은 배당주 탭에서 이 종목을 펼쳐 보세요.</div>`;
+  el.innerHTML = `<b>배당</b> · 연속 배당 <b>${histLabel(dv.histYears)}</b> · 주당 ${fmt(dv.dps)}원(${esc(dv.recordYM ?? '')}) · 현재가 기준 수익률 <b>${dpct(y)}</b>${dv.special ? ` <span class="tag w">특별배당?</span> 정기 ${dpct(dv.regYieldPct)}` : ''}${dv.yb ? ` · 10년 밴드 ${dv.yb.pct}(평균 ${dpct(dv.yb.avg)})` : ''} · 안정성 ${dv.stab}점 · 배당성향 ${dv.payout == null ? '-' : dv.payout === -1 ? '적자' : dv.payout + '%'} · ${esc(dv.freq ?? '주기 미상')}<div class="small muted">AI 분석팀의 배당 분석가와 총괄 애널리스트가 실적·배당성향·수익률 밴드까지 함께 봅니다. 자세한 내용은 배당주 탭에서 이 종목을 펼쳐 보세요.</div>`;
 }
 
 /* 처음 열면 가상 예시가 채워진 상태로 보여 준다 (리스트가 오면 1위 종목으로 바뀐다) */

@@ -54,23 +54,27 @@ for (const x of div.stocks) {
   // 52주 위치: 0 = 52주 최저가, 100 = 52주 최고가
   const y1 = c.d.slice(-250), lo = Math.min(...y1.map((b) => b[3])), hi = Math.max(...y1.map((b) => b[2])), cl = c.d.at(-1)[4];
   x.pos52 = { lo, hi, close: cl, pos: hi > lo ? Math.round(((cl - lo) / (hi - lo)) * 100) : null, fromLowPct: r2((cl / lo - 1) * 100), fromHighPct: r2((cl / hi - 1) * 100) };
-  // 배당수익률 밴드: 매달 말 기준 '최근 12개월 배당 합 ÷ 그 달 종가' 를 지난 60개월 구해 현재 값과 비교
+  // 배당수익률 밴드: 매달 말 기준 '최근 12개월 배당 합 ÷ 그 달 종가' 를 지난 10년(120개월) 구해 현재 값과 비교
+  // 가격 밴드 차트용으로 매달 종가(px)와 12개월 배당 합(tt)도 남긴다.
   const hist = (x.hist || []).map(([d, a]) => [Date.parse(d), a]);
   if (hist.length) {
     const Y = 365 * 864e5, series = [];
-    for (const b of c.m.slice(-61)) {
+    for (const b of c.m.slice(-121)) {
       const end = Date.parse(b[0]) + 31 * 864e5, ttm = hist.filter(([t]) => t <= end && t > end - Y).reduce((s, [, a]) => s + a, 0);
-      if (b[4] > 0) series.push([b[0].slice(0, 7), r2((ttm / b[4]) * 100)]);
+      if (b[4] > 0) series.push([b[0].slice(0, 7), r2((ttm / b[4]) * 100), Math.round(b[4]), r2(ttm)]);
     }
     const now = Date.now(), ttmNow = hist.filter(([t]) => t > now - Y).reduce((s, [, a]) => s + a, 0), cur = r2((ttmNow / cl) * 100);
-    // 배당기준일을 옮긴 해에는 12개월 합에서 한 회차가 빠져 수익률이 잠깐 급락한다. 5년 중간값의 절반 아래인 달은 빼고 본다.
+    // 배당기준일을 옮긴 해에는 12개월 합에서 한 회차가 빠져 수익률이 잠깐 급락한다. 중간값의 절반 아래인 달은 빼고 본다.
     const med = pctile(series.map((s) => s[1]).filter((v) => v > 0), 0.5) || 0;
-    for (const s of series) if (s[1] < med * 0.5) s[1] = null;
+    for (const s of series) if (!(s[1] >= med * 0.5) || !(s[1] > 0)) { s[1] = null; s[3] = null; }
     const past = series.slice(0, -1).map((s) => s[1]).filter((v) => v > 0);
     if (past.length >= 24 && cur > 0) {
-      const avg = r2(past.reduce((a, b) => a + b, 0) / past.length), hi5 = pctile(past, 0.9), lo5 = pctile(past, 0.1);
-      x.yb = { cur, avg, hi: hi5, lo: lo5, pct: Math.round((past.filter((v) => v < cur).length / past.length) * 100), months: past.length, ttm: r2(ttmNow),
-        priceAtHi: Math.round(ttmNow / (hi5 / 100)), priceAtAvg: Math.round(ttmNow / (avg / 100)), series: series.map((s) => s[1]), from: series[0][0] };
+      const avg = r2(past.reduce((a, b) => a + b, 0) / past.length), sd = Math.sqrt(past.reduce((a, b) => a + (b - avg) ** 2, 0) / past.length);
+      const hi = pctile(past, 0.9), lo = pctile(past, 0.1), mx = r2(Math.max(...past));
+      const avgLo = r2(Math.max(0.01, avg - sd / 2)), avgHi = r2(avg + sd / 2), P = (y) => Math.round(ttmNow / (y / 100));
+      x.yb = { cur, avg, sd: r2(sd), hi, lo, max: mx, avgLo, avgHi, pct: Math.round((past.filter((v) => v < cur).length / past.length) * 100), months: past.length, ttm: r2(ttmNow),
+        priceAtHi: P(hi), priceAtAvg: P(avg), priceAtMax: P(mx), priceAvgUp: P(avgLo), priceAvgDn: P(avgHi),
+        series: series.map((s) => s[1]), px: series.map((s) => s[2]), tt: series.map((s) => s[3]), from: series[0][0], to: series.at(-1)[0] };
       ny++;
     }
   }
@@ -80,4 +84,4 @@ for (const x of div.stocks) {
 await writeFile(A('dividends.json'), JSON.stringify(div));
 console.log(`\n차트 ${div.stocks.filter((x) => x.chart).length} · 찐바닥 ${nb} · 수익률 밴드 ${ny} · 실패 ${failed.length}${failed.length ? ': ' + failed.slice(0, 10).join('; ') : ''}`);
 for (const x of [...div.stocks].filter((x) => x.buyScore != null).sort((a, b) => b.buyScore - a.buyScore).slice(0, 12))
-  console.log(x.buyScore, x.name, '바닥', x.bottom.score, '밴드', x.yb.pct, `${x.yb.cur}% (5년 평균 ${x.yb.avg}%)`, '안정', x.stab);
+  console.log(x.buyScore, x.name, '바닥', x.bottom.score, '밴드', x.yb.pct, `${x.yb.cur}% (10년 평균 ${x.yb.avg}%)`, '안정', x.stab);

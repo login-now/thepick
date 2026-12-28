@@ -194,6 +194,8 @@ details.notice summary{cursor:pointer}
 .pbsvg .pbAvgE{fill:none;stroke:var(--blue);stroke-width:1;opacity:.7}.pbsvg .pbHiE{fill:none;stroke:var(--green);stroke-width:1;opacity:.8}
 .pbsvg text{font-size:13px}.pbsvg text.pbA{fill:var(--blue)}.pbsvg text.pbH{fill:var(--green)}.pbsvg .pbAx{fill:var(--muted)}
 .pblegend{display:flex;flex-wrap:wrap;gap:4px 16px}.pblegend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}.pblegend i.pbAvg{background:color-mix(in srgb,var(--blue) 25%,transparent);border:1px solid var(--blue)}.pblegend i.pbHi{background:color-mix(in srgb,var(--green) 30%,transparent);border:1px solid var(--green)}.pblegend i.pbP{height:2px;background:var(--ink);vertical-align:3px}
+.tfig .tbAvg{fill:var(--blue);opacity:.1}.tfig .tbHi{fill:var(--green);opacity:.14}.tfig .tbAvgE{stroke:var(--blue);stroke-dasharray:5 3;opacity:.75}.tfig .tbHiE{stroke:var(--green);stroke-dasharray:5 3;opacity:.85}
+.tfig text.tbAvgT,.tfig text.tbHiT{font-weight:700;stroke:var(--bg);stroke-width:3px;paint-order:stroke}.tfig text.tbAvgT{fill:var(--blue)}.tfig text.tbHiT{fill:var(--green)}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -469,7 +471,7 @@ function calc() {
   const m = state.metrics;
   $('result').hidden = false;
   $('ai').hidden = !sample;
-  divReady().then(showDivBox);
+  divReady().then(() => { showDivBox(); if (state) drawTech(); });
   $('aiNote').textContent = sample ? '' : sampleChecked ? '이 화면에서는 AI 분석을 쓸 수 없습니다. claude.ai에서 열어 주세요.' : '';
   $('verdict').innerHTML = '';
   $('agentsWrap').hidden = true;
@@ -616,11 +618,23 @@ function drawTech() {
     const pocP = plo + (poc + 0.5) * bh;
     out.push(`<text x="${W - R + 6}" y="${py(pocP) + 4}" style="fill:var(--amber);font-weight:700">${fmt(pocP)}</text>`);
   }
+  // 배당수익률 밴드: 지금 배당 기준 평균 수익률 구간·고배당 구간 주가를 연한 박스와 상한선·하한선으로 (배당주만, 일·주·월봉)
+  const ybx = tf !== 'i' && divData ? divData.stocks.find((q) => q.code === state?.code)?.yb : null;
+  if (ybx) {
+    const top = P.price.top, bot = P.price.top + P.price.h, cy = (v) => Math.min(bot, Math.max(top, py(v)));
+    for (const [up, dn, cls, name] of [[ybx.priceAvgUp, ybx.priceAvgDn, 'tbAvg', '평균 수익률 구간'], [ybx.priceAtHi, ybx.priceAtMax, 'tbHi', '고배당 구간']]) {
+      const y1 = cy(up), y2 = cy(dn), rng = `${name} ${fmt(dn)}~${fmt(up)}`;
+      if (y2 - y1 >= 1) out.push(`<rect x="${L}" y="${y1}" width="${W - L - R}" height="${y2 - y1}" class="${cls}"/>`
+        + [[up, '상한'], [dn, '하한']].filter(([v]) => py(v) >= top && py(v) <= bot).map(([v]) => `<line x1="${L}" x2="${W - R}" y1="${py(v)}" y2="${py(v)}" class="${cls}E"/>`).join('')
+        + `<text x="${L + 4}" y="${Math.min(bot - 4, Math.max(top + 26, y1 + 13))}" class="${cls}T">${rng}</text>`);
+      else out.push(`<text x="${L + 4}" y="${y1 <= top ? top + 26 : bot - 4}" class="${cls}T">${rng} ${y1 <= top ? '↑' : '↓'} (화면 밖)</text>`);
+    }
+  }
   out[axisAt] = axis(P.price, [plo, (plo + phi) / 2, phi].filter((t) => vpMax <= 0 || Math.abs(py(t) - py(plo + (poc + 0.5) * bh)) > 14), py);
   out.push(c.map((d, i) => { const up = d.close >= d.open, col = up ? 'var(--red)' : 'var(--blue)'; const yt = py(Math.max(d.open, d.close)), yb = py(Math.min(d.open, d.close));
     return `<line x1="${x(i)}" x2="${x(i)}" y1="${py(d.high)}" y2="${py(d.low)}" stroke="${col}"/><rect x="${x(i) - bw / 2}" y="${yt}" width="${bw}" height="${Math.max(1, yb - yt)}" fill="${col}"/>`; }).join(''));
   out.push(`<g clip-path="url(#pclip)">${mas.map(([k, col, a]) => line(a, py, col, k === 20 ? 1.7 : 1.3, k === 240 ? '5 3' : '')).join('')}</g>`);
-  out.push(label(P.price, `${TF[tf]} · 이동평균 · 매물대`));
+  out.push(label(P.price, `${TF[tf]} · 이동평균 · 매물대${ybx ? ' · 10년 배당수익률 밴드' : ''}`));
 
   // 거래량
   const vmax = Math.max(1, ...c.map((d) => d.volume)), vy = scale(P.vol, 0, vmax);

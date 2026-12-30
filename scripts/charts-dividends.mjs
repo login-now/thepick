@@ -71,14 +71,14 @@ for (const x of div.stocks) {
     if (past.length >= 24 && cur > 0) {
       const avg = r2(past.reduce((a, b) => a + b, 0) / past.length), sd = Math.sqrt(past.reduce((a, b) => a + (b - avg) ** 2, 0) / past.length);
       const hi = pctile(past, 0.9), lo = pctile(past, 0.1), mx = r2(Math.max(...past));
-      // 밴드 폭은 좁게: 평균 구간은 평균 ±(표준편차/2, 최대 평균의 10%), 고배당 구간은 상위 10% 수익률부터 그 1.15배까지.
+      // 밴드 폭: 가격 기준 상한~하한 차이 약 10%. 평균 구간은 평균 수익률 가격의 ±5%, 고배당 구간은 상위 10% 수익률 가격부터 10% 아래까지.
       // 어떤 구간도 수익률 3% 아래(너무 비싼 가격)로는 잡지 않는다.
-      const FLOOR = 3, w = Math.min(sd / 2, avg * 0.1);
-      const avgLo = r2(Math.max(FLOOR, avg - w)), avgHi = r2(Math.max(avg + w, avgLo * 1.2));
-      const bHi = r2(Math.max(hi, avgHi, FLOOR)), bMax = r2(Math.max(bHi * 1.05, Math.min(mx, bHi * 1.15)));
+      const FLOOR = 3, w = 0;
+      const avgLo = r2(Math.max(FLOOR, avg / 1.05)), avgHi = r2(avgLo * (1.05 / 0.95));
+      const bHi = r2(Math.max(hi, avgHi, FLOOR)), bMax = r2(bHi / 0.9);
       const P = (y) => Math.round(ttmNow / (y / 100));
       x.yb = { cur, avg, sd: r2(sd), hi, lo, max: mx, avgLo, avgHi, pct: Math.round((past.filter((v) => v < cur).length / past.length) * 100), months: past.length, ttm: r2(ttmNow),
-        bHi, bMax, floor: FLOOR, floored: avg - w < FLOOR,
+        bHi, bMax, floor: FLOOR, floored: avg / 1.05 < FLOOR,
         priceAtHi: P(bHi), priceAtAvg: P(Math.max(avg, FLOOR)), priceAtMax: P(bMax), priceAvgUp: P(avgLo), priceAvgDn: P(avgHi),
         series: series.map((s) => s[1]), px: series.map((s) => s[2]), tt: series.map((s) => s[3]), from: series[0][0], to: series.at(-1)[0] };
       ny++;

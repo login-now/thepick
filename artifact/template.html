@@ -125,7 +125,7 @@ summary{font-weight:700}
 .doc ul{padding-left:20px;margin:6px 0}
 .doc li{margin-bottom:4px}
 .doc .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px}
-.doc .fig{min-height:260px}
+.doc .fig{min-height:0;margin:10px 0}.doc .fig>svg{position:static;width:100%;height:auto;display:block}
 .doc .ag{border-left:3px solid var(--line);padding:4px 0 4px 16px;margin:18px 0}
 .doc .ag .t{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .doc .k{font-size:13px;font-weight:700;color:var(--muted);margin-top:10px}
@@ -219,6 +219,7 @@ svg.pic .pz{fill:#00a86222}svg .pt{font-size:10px;fill:var(--muted)}svg .pt.b{fo
 .fill{height:8px;border-radius:4px;background:var(--line);margin:8px 0 4px;overflow:hidden}.fill i{display:block;height:100%;background:#00a862}
 @media(max-width:820px){.flow{flex-direction:column}.farrow{transform:rotate(90deg)}}
 .rulechips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}.rulechips div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600}.rulechips .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#00a862;color:#fff;font-size:12px;margin-right:8px}
+svg.pic .pd.f{stroke:#c2378f}svg .pt.f{fill:#c2378f;font-weight:700}.sigh{margin:14px 0 8px;font-size:16px}.dsig .n{color:#c2378f}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -413,6 +414,10 @@ const PIC = {
   maReclaim: '<path d="M6 30 Q40 50 70 46 T114 32" class="pd m"/><path d="M6 20 L24 44 L44 58 L62 52 L80 38 L98 24 L114 14" class="pl"/><circle cx="76" cy="41" r="4" class="pc"/>',
   volumeOnUp: '<rect x="10" y="50" width="12" height="24" class="pv g"/><rect x="28" y="64" width="12" height="10" class="pv r"/><rect x="46" y="44" width="12" height="30" class="pv g"/><rect x="64" y="62" width="12" height="12" class="pv r"/><rect x="82" y="36" width="12" height="38" class="pv g"/><path d="M8 40 L40 32 L70 24 L104 12" class="pl g"/>',
   fundamental: '<path d="M6 12 L30 40 L60 46 L86 44 L114 30" class="pl"/><rect x="50" y="8" width="30" height="20" rx="3" class="pn"/><text x="65" y="22" text-anchor="middle" class="pt b">악재</text><path d="M65 28 L65 40" class="pd r"/>',
+  divHiBand: '<rect x="4" y="50" width="112" height="16" class="pz"/><path d="M6 12 L30 22 L54 34 L78 46 L98 56 L114 54" class="pl"/><circle cx="104" cy="56" r="4" class="pc"/>',
+  divFair: '<path d="M4 44 L116 44" class="pd f"/><path d="M6 14 L34 26 L60 38 L84 52 L114 50" class="pl"/><text x="8" y="40" class="pt f">적정가</text>',
+  divStreak: '<rect x="8" y="56" width="10" height="16" class="pv g"/><rect x="24" y="52" width="10" height="20" class="pv g"/><rect x="40" y="50" width="10" height="22" class="pv g"/><rect x="56" y="46" width="10" height="26" class="pv g"/><rect x="72" y="42" width="10" height="30" class="pv g"/><rect x="88" y="38" width="10" height="34" class="pv g"/><rect x="104" y="34" width="10" height="38" class="pv g"/><text x="60" y="22" text-anchor="middle" class="pt b">10년+</text>',
+  divSafe: '<path d="M60 8 L96 20 L96 42 Q96 62 60 72 Q24 62 24 42 L24 20 Z" class="pn"/><path d="M44 40 L56 52 L78 28" class="pl g"/>',
   f0: '<path d="M6 10 L30 30 L44 26 L70 50 L90 46 L114 72" class="pl"/><text x="40" y="20" class="pt b">-30%</text><text x="98" y="62" class="pt b r">-60%</text>',
   f1: '<path d="M6 14 L40 50 L58 40 L76 58 L114 70" class="pl"/><rect x="54" y="66" width="8" height="6" class="pv"/><rect x="40" y="62" width="8" height="10" class="pv"/><text x="58" y="34" class="pt b r">?</text>',
   f2: '<path d="M6 16 L34 40 L54 34 L74 40 L114 70" class="pl"/><path d="M6 42 L114 42" class="pd r"/>',
@@ -447,9 +452,12 @@ $('guide').innerHTML = `
   <div class="panel combo"><h3>${esc(guide.combo.title)}</h3><div class="lamps" id="lamps"></div><p class="small muted" style="margin:10px 0 0">${esc(guide.combo.note)}</p></div>
   <h2>이런 건 바닥이 아닙니다</h2>
   <div class="grid three">${guide.fakeBottoms.map((f, i) => `<div class="panel pcard">${pic('f' + i)}<h3><span class="xmark">✕</span> ${esc(f.title)}</h3><p class="small muted">${esc(f.short)}</p></div>`).join('')}</div>
-  <h2>찐 바닥 7가지 신호</h2>
-  <p class="muted" style="margin-top:-6px">여러 개가 겹칠수록 믿을 만합니다. 그림을 누르면 판정 기준이 보입니다.</p>
+  <h2>찐 바닥 ${guide.signals.length + guide.divSignals.length}가지 신호</h2>
+  <p class="muted" style="margin-top:-6px">차트 신호 ${guide.signals.length}가지 + 배당 신호 ${guide.divSignals.length}가지. 여러 개가 겹칠수록 믿을 만합니다. 그림을 누르면 판정 기준이 보입니다.</p>
+  <h3 class="sigh">차트 신호</h3>
   <div class="sigs">${guide.signals.map((s, i) => `<details class="panel scard"><summary>${pic(s.id)}<div><span class="n">${i + 1}</span> <b>${esc(s.title.replace(/ \(.*\)/, ''))}</b><div class="small muted">${esc(s.short)}</div></div></summary><p class="small">${esc(s.desc)}</p><div class="rule small">판정 기준 · ${esc(s.check)}</div></details>`).join('')}</div>
+  <h3 class="sigh">배당 신호 <span class="small muted">· 배당주만, 자동 계산</span></h3>
+  <div class="sigs">${guide.divSignals.map((s, i) => `<details class="panel scard dsig"><summary>${pic(s.id)}<div><span class="n">${guide.signals.length + i + 1}</span> <b>${esc(s.title)}</b><div class="small muted">${esc(s.short)}</div></div></summary><p class="small">${esc(s.desc)}</p><div class="rule small">판정 기준 · ${esc(s.check)}</div></details>`).join('')}</div>
   <h2>단계별 대응</h2>
   <div class="flow">${guide.stages.map((s, i) => { const pct = [0, 25, 60, 100][i];
     return `<div class="fstep"><div class="fhead"><b>${esc(s.name)}</b></div><div class="small">${esc(s.condition)}</div><div class="fill" title="투입 비중 ${pct}%"><i style="width:${pct}%"></i></div><div class="small muted">${i === 0 ? '아직 0%' : `누적 약 ${pct}%`}</div></div>`; }).join('<div class="farrow" aria-hidden="true">→</div>')}</div>
@@ -563,6 +571,12 @@ function renderChecks() {
     h += `<li class="sep"><span class="dot ${inHi ? 'on' : ''}"></span><span>고배당 주가밴드 ${fmt(yb.priceAtMax)}~${fmt(yb.priceAtHi)}원 <span class="small muted">· ${hiTxt}</span></span></li>`
       + (() => { const f = fairCode(state.code); return f ? `<li><span class="dot ${cl <= f.price ? 'on' : ''}"></span><span>배당 적정가 ${fmt(f.price)}원 이하 <span class="small muted">· ${cl <= f.price ? `현재가가 ${fmt((1 - cl / f.price) * 100, 1)}% 아래` : `${fmt((cl / f.price - 1) * 100, 1)}% 위`}</span></span></li>` : ''; })()
       + `<li><span class="dot ${inAvg ? 'on' : ''}"></span><span>평균 수익률 주가밴드 ${fmt(yb.priceAvgDn)}~${fmt(yb.priceAvgUp)}원 이하 <span class="small muted">· ${avgTxt}</span></span></li>`;
+  }
+  const dx = divData?.stocks.find((q) => q.code === state.code);
+  if (dx) {
+    const yrs = dx.histYears ?? 0, st = dx.stab ?? 0;
+    h += `<li${yb && cl ? '' : ' class="sep"'}><span class="dot ${yrs >= 10 ? 'on' : ''}"></span><span>10년 넘게 끊김 없는 배당 <span class="small muted">· 연속 ${yrs}년</span></span></li>`
+      + `<li><span class="dot ${st >= 70 ? 'on' : ''}"></span><span>배당이 깎일 위험 낮음 <span class="small muted">· 배당 안정성 ${st}점${dx.payout != null && dx.payout >= 0 ? ` · 배당성향 ${dx.payout}%` : ''}</span></span></li>`;
   }
   $('checks').innerHTML = h;
 }
@@ -875,7 +889,7 @@ const AGENTS = [
 ];
 
 function guideText() {
-  return [guide.title, guide.subtitle, ...guide.intro, '시장 온도 3지표:', ...guide.gauges.map((g) => `- ${g.title}(${g.scope}): ${g.what} 구간: ${g.zones.map((z) => `${z[0]}~${z[1]} ${z[2]}`).join(', ')}. 주의: ${g.caution}`), `${guide.combo.title}: ${guide.combo.items.join(' + ')}. ${guide.combo.note}`, '가짜 바닥:', ...guide.fakeBottoms.map((f) => `- ${f.title}: ${f.desc}`), '찐 바닥 7가지 신호:', ...guide.signals.map((s) => `- ${s.title}: ${s.desc} (기준: ${s.check})`), '단계별 대응:', ...guide.stages.map((s) => `- ${s.name}: ${s.condition} → ${s.action}`), '원칙:', ...guide.rules.map((r) => `- ${r}`)].join('\n');
+  return [guide.title, guide.subtitle, ...guide.intro, '시장 온도 3지표:', ...guide.gauges.map((g) => `- ${g.title}(${g.scope}): ${g.what} 구간: ${g.zones.map((z) => `${z[0]}~${z[1]} ${z[2]}`).join(', ')}. 주의: ${g.caution}`), `${guide.combo.title}: ${guide.combo.items.join(' + ')}. ${guide.combo.note}`, '가짜 바닥:', ...guide.fakeBottoms.map((f) => `- ${f.title}: ${f.desc}`), '찐 바닥 7가지 신호:', ...guide.signals.map((s) => `- ${s.title}: ${s.desc} (기준: ${s.check})`), '배당 신호 4가지(배당주만):', ...guide.divSignals.map((s) => `- ${s.title}: ${s.desc} (기준: ${s.check})`), '단계별 대응:', ...guide.stages.map((s) => `- ${s.name}: ${s.condition} → ${s.action}`), '원칙:', ...guide.rules.map((r) => `- ${r}`)].join('\n');
 }
 let runDiv = null; // AI 실행 때 고정한 배당 스냅샷
 function dataText() {

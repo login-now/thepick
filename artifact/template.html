@@ -398,7 +398,6 @@ $('guide').innerHTML = `
   <div class="stages">${guide.stages.map((s) => `<div class="stage"><b>${esc(s.name)}</b><div class="small">${esc(s.condition)}</div><div class="small muted">${esc(s.action)}</div></div>`).join('')}</div>
   <h2>반드시 지킬 원칙</h2>
   <ol class="rules">${guide.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>
-  <p class="small muted" style="margin-top:20px">시장 온도 3지표 부분은 <a href="${esc(guide.source.url)}" target="_blank" rel="noopener noreferrer">${esc(guide.source.name)}</a>의 아이디어를 참고해 새로 정리했습니다. 원문의 저작권은 원작자에게 있습니다.</p>
   <div class="cta"><div><h3>내 종목은 지금 몇 단계일까?</h3><div class="small muted">7가지 신호를 계산하고 AI 분석팀이 판정합니다.</div></div><a class="btn" href="#analyze">AI 종목 분석 →</a></div>`;
 
 /* 탭 */

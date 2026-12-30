@@ -146,9 +146,10 @@ summary{font-weight:700}
 .tag.g{background:var(--greenSoft,var(--panel));color:var(--green)}
 .chartbtn{min-height:30px;padding:2px 10px;font-size:13px;margin-left:8px;vertical-align:1px;border-radius:999px}
 .chartbtn:hover{border-color:var(--green);color:var(--green)}
-.dvtabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:1px solid var(--line)}
-.dvtabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);font-weight:700;padding:8px 12px;min-height:40px}
-.dvtabs button.on{color:var(--ink);border-bottom-color:var(--green)}
+.dvtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:18px 0 0;padding:10px;border:2px solid var(--green);border-radius:14px;background:color-mix(in srgb,#00a862 8%,var(--bg))}
+.dvtabs button{background:var(--bg);border:1.5px solid color-mix(in srgb,#00a862 45%,var(--line));border-radius:10px;color:var(--ink);font-weight:800;font-size:16px;padding:12px 10px;min-height:50px;cursor:pointer;transition:transform .1s}
+.dvtabs button:hover{border-color:#00a862;transform:translateY(-1px)}
+.dvtabs button.on{background:#00a862;border-color:#00a862;color:#fff;box-shadow:0 4px 12px #00a86255}
 b.good{color:var(--green)}b.warn{color:var(--amber)}.v.good{color:var(--green)}.v.warn{color:var(--amber)}
 .bandm{display:flex;flex-direction:column;min-width:110px}.bandm b{font:700 18px "Space Grotesk"}
 .p52{min-width:110px}.p52 .t{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--line) 50%,var(--red));margin:6px 0 4px}
@@ -200,6 +201,24 @@ svg text.tbAvgT,svg text.tbHiT{font-weight:700;stroke:var(--bg);stroke-width:3px
 .checks li.sep{border-top:1px dashed var(--line);margin-top:4px;padding-top:8px}
 svg .fairL{stroke:#c2378f;stroke-width:1.6;stroke-dasharray:8 4}svg text.fairT{fill:#c2378f;font-weight:700;stroke:var(--bg);stroke-width:3px;paint-order:stroke}.pblegend i.pbF{height:0;border-top:2px dashed #c2378f;vertical-align:3px}
 .top .brand{font-size:14px;font-weight:700;opacity:.85;margin-bottom:2px}.top .motto{font-weight:700;font-size:18px;margin:2px 0 4px}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.ccard{display:block;text-decoration:none;color:inherit}.ccard:hover{border-color:var(--green)}.ccard h3{margin:6px 0 2px}.ccard p{margin:0 0 8px}.ccard .go{color:var(--green);font-weight:700;font-size:14px}
+svg.ico{width:44px;height:40px}svg.dial{width:100%;max-width:260px;display:block;margin:4px auto 0}svg .dtk{font-size:11px;fill:var(--muted)}svg .dval{font-size:15px;font-weight:700;fill:var(--ink)}
+.zchips{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:12.5px}.zchips i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.combo{margin-top:14px;border-color:var(--green)}.lamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.lamp{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.lamp .small{grid-column:2}
+.lamp .bulb{grid-row:span 2;width:22px;height:22px;border-radius:50%;background:var(--line)}.lamp.on .bulb{background:#00a862;box-shadow:0 0 10px #00a86299}.lamp.na .bulb{background:none;border:2px dashed var(--muted)}
+svg.pic{width:100%;max-width:200px;height:auto;display:block;margin:0 auto 6px;background:color-mix(in srgb,var(--line) 25%,transparent);border-radius:8px}
+svg.pic .pl{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}svg.pic .pl.g{stroke:#00a862}svg.pic .pl.s{stroke:#7c5cff;stroke-width:2}
+svg.pic .pd{fill:none;stroke-width:2;stroke-dasharray:4 3}svg.pic .pd.r{stroke:#e0452b}svg.pic .pd.g{stroke:#00a862}svg.pic .pd.m{stroke:#d9922e}
+svg.pic .pv{fill:var(--muted);opacity:.55}svg.pic .pv.hi{fill:#e0452b;opacity:1}svg.pic .pv.g{fill:#00a862;opacity:.8}svg.pic .pv.r{fill:#e0452b;opacity:.6}
+svg.pic .pz{fill:#00a86222}svg .pt{font-size:10px;fill:var(--muted)}svg .pt.b{font-weight:700;fill:var(--ink)}svg .pt.r{fill:#e0452b}svg.pic .pc{fill:#00a862}svg .pc2{fill:#f2c94c}svg .pn{fill:var(--bg);stroke:var(--muted);stroke-width:1.5}
+.pcard h3{margin:4px 0 2px;font-size:16px}.pcard p{margin:0}.xmark{color:#e0452b}
+.sigs{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.scard summary{list-style:none;cursor:pointer}.scard summary::-webkit-details-marker{display:none}.scard .n{font:700 16px "Space Grotesk";color:var(--green)}.scard[open]{border-color:var(--green)}.scard .rule{color:var(--muted)}
+.flow{display:flex;align-items:stretch;gap:6px}.fstep{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px}.fhead{margin-bottom:4px}.farrow{align-self:center;color:var(--green);font-weight:700}
+.fill{height:8px;border-radius:4px;background:var(--line);margin:8px 0 4px;overflow:hidden}.fill i{display:block;height:100%;background:#00a862}
+@media(max-width:820px){.flow{flex-direction:column}.farrow{transform:rotate(90deg)}}
+.rulechips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}.rulechips div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600}.rulechips .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#00a862;color:#fff;font-size:12px;margin-right:8px}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -375,29 +394,67 @@ const tone = (v) => ({ '강한 바닥 신호': 'good', '분할 매수 시작': '
 
 /* 가이드 */
 $('disc').textContent = guide.disclaimer;
+// 가이드 그림: 계기판·신호 그림·단계 흐름 (모두 인라인 SVG)
+const ZC = { buy: '#00a862', buy2: '#7fd3a8', mid: '#c9ced6', sell2: '#f2b46b', sell: '#e0702b' };
+function dialSvg(g, val, valLabel) {
+  const cx = 110, cy = 112, r = 80, A = (v) => Math.PI * (1 - (Math.min(g.max, Math.max(g.min, v)) - g.min) / (g.max - g.min));
+  const pt = (v, rr) => [cx + rr * Math.cos(A(v)), cy - rr * Math.sin(A(v))];
+  const arc = ([a, b, , t]) => { const [x1, y1] = pt(a, r), [x2, y2] = pt(b, r); return `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0 1 ${x2.toFixed(1)},${y2.toFixed(1)}" stroke="${ZC[t]}" stroke-width="18" fill="none"/>`; };
+  const ticks = [...new Set(g.zones.flatMap(([a, b]) => [a, b]))].map((v) => { const [x, y] = pt(v, r + 18); return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" class="dtk">${v}</text>`; }).join('');
+  let needle = '';
+  if (val != null) { const [x, y] = pt(val, r - 14); needle = `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/><text x="${cx}" y="${cy + 26}" text-anchor="middle" class="dval">${esc(valLabel)}</text>`; }
+  return `<svg viewBox="0 0 220 146" class="dial" role="img" aria-label="${esc(g.title)} 계기판">${g.zones.map(arc).join('')}${ticks}${needle}</svg>`;
+}
+const PIC = {
+  capitulation: '<path d="M6 10 L30 16 L50 14 L72 40 L80 46" class="pl"/><rect x="66" y="50" width="10" height="24" class="pv hi"/><rect x="18" y="66" width="8" height="8" class="pv"/><rect x="34" y="64" width="8" height="10" class="pv"/><rect x="50" y="62" width="8" height="12" class="pv"/><rect x="82" y="64" width="8" height="10" class="pv"/><path d="M80 46 L96 34" class="pl g"/>',
+  oversold: '<rect x="4" y="44" width="112" height="30" class="pz"/><text x="110" y="42" text-anchor="end" class="pt">30</text><path d="M6 14 L26 24 L46 34 L66 56 L84 60 L100 50 L114 36" class="pl"/>',
+  divergence: '<path d="M6 10 L28 34 L44 22 L70 42 L90 26" class="pl"/><path d="M28 34 L70 42" class="pd r"/><path d="M6 52 L28 72 L44 60 L70 66 L90 54" class="pl s"/><path d="M28 72 L70 66" class="pd g"/>',
+  higherLow: '<path d="M6 12 L30 56 L52 26 L76 44 L98 18 L114 14" class="pl"/><path d="M30 56 L114 56" class="pd r"/><circle cx="76" cy="44" r="4" class="pc"/>',
+  maReclaim: '<path d="M6 30 Q40 50 70 46 T114 32" class="pd m"/><path d="M6 20 L24 44 L44 58 L62 52 L80 38 L98 24 L114 14" class="pl"/><circle cx="76" cy="41" r="4" class="pc"/>',
+  volumeOnUp: '<rect x="10" y="50" width="12" height="24" class="pv g"/><rect x="28" y="64" width="12" height="10" class="pv r"/><rect x="46" y="44" width="12" height="30" class="pv g"/><rect x="64" y="62" width="12" height="12" class="pv r"/><rect x="82" y="36" width="12" height="38" class="pv g"/><path d="M8 40 L40 32 L70 24 L104 12" class="pl g"/>',
+  fundamental: '<path d="M6 12 L30 40 L60 46 L86 44 L114 30" class="pl"/><rect x="50" y="8" width="30" height="20" rx="3" class="pn"/><text x="65" y="22" text-anchor="middle" class="pt b">악재</text><path d="M65 28 L65 40" class="pd r"/>',
+  f0: '<path d="M6 10 L30 30 L44 26 L70 50 L90 46 L114 72" class="pl"/><text x="40" y="20" class="pt b">-30%</text><text x="98" y="62" class="pt b r">-60%</text>',
+  f1: '<path d="M6 14 L40 50 L58 40 L76 58 L114 70" class="pl"/><rect x="54" y="66" width="8" height="6" class="pv"/><rect x="40" y="62" width="8" height="10" class="pv"/><text x="58" y="34" class="pt b r">?</text>',
+  f2: '<path d="M6 16 L34 40 L54 34 L74 40 L114 70" class="pl"/><path d="M6 42 L114 42" class="pd r"/>',
+};
+const pic = (k) => `<svg viewBox="0 0 120 78" class="pic" aria-hidden="true">${PIC[k]}</svg>`;
+const ICON = { up: '<path d="M4 30 L16 18 L24 24 L40 8" class="pl g"/><path d="M32 8 L40 8 L40 16" class="pl g"/>', coin: '<circle cx="22" cy="20" r="14" class="pc2"/><text x="22" y="26" text-anchor="middle" class="pt b">₩</text>', doc: '<rect x="10" y="4" width="24" height="32" rx="3" class="pn"/><path d="M15 13 H29 M15 20 H29 M15 27 H24" class="pd m"/>' };
+const icon = (k) => `<svg viewBox="0 0 44 40" class="ico" aria-hidden="true">${ICON[k]}</svg>`;
+function gaugeVal(id) {
+  if (!market) return [null, ''];
+  if (id === 'fg') return market.fg ? [market.fg.score, `지금 ${fmt(market.fg.score, 0)}`] : [null, ''];
+  if (id === 'vix') return [market.vix.close, `지금 ${fmt(market.vix.close, 1)}`];
+  return [market.kospi.rsi14, `코스피 ${fmt(market.kospi.rsi14, 0)}`];
+}
+function renderGauges() {
+  const el = $('gauges'); if (!el) return;
+  el.innerHTML = guide.gauges.map((g) => { const [v, l] = gaugeVal(g.id);
+    return `<div class="panel gpanel"><div class="small muted">${esc(g.scope)}</div><h3>${esc(g.title)}</h3>${dialSvg(g, v, l)}
+      <div class="zchips">${g.zones.map(([a, b, n, t]) => `<span><i style="background:${ZC[t]}"></i>${esc(n)}</span>`).join('')}</div>
+      <p class="small" style="margin:8px 0 0">${esc(g.what)}</p><p class="small muted" style="margin:4px 0 0">⚠ ${esc(g.caution)}</p></div>`; }).join('');
+  const f = market?.fg?.score, x = market?.vix?.close, on = [f != null && f <= 25, x != null && x >= 30, null];
+  $('lamps').innerHTML = guide.combo.items.map((t, i) => `<div class="lamp ${on[i] === true ? 'on' : on[i] === null ? 'na' : ''}"><span class="bulb"></span><b>${esc(t)}</b><div class="small muted">${on[i] === null ? '종목마다 확인' : on[i] ? '지금 켜짐' : '지금 꺼짐'}</div></div>`).join('');
+}
 $('guide').innerHTML = `
-  <div class="concept"><div class="eyebrow">찐바닥 배당주 포착레이더</div><h2>진짜 바닥에서 사서, 두 가지로 법니다</h2>
-    <div class="grid"><div class="panel"><h3>① 상승 수익</h3><p class="small" style="margin:0">가짜 바닥(낙폭만 큰 종목, 거래량 없는 반등)을 거르고, 7가지 신호가 겹쳐 바닥이 확인된 종목을 분할 매수해 반등을 챙깁니다. → <a href="#list">찐바닥 종목</a></p></div>
-    <div class="panel"><h3>② 배당 수익</h3><p class="small" style="margin:0">오래 배당을 이어 온 기업이 바닥일 때는 배당수익률이 평소보다 높습니다. 싸게 사 두면 반등을 기다리는 동안에도 배당이 들어옵니다. → <a href="#dividend">찐바닥 배당주</a></p></div>
-    <div class="panel"><h3>③ 확인하고 기록</h3><p class="small" style="margin:0">고른 종목은 차트·신호와 AI 분석팀(기술·수급·바닥·펀더멘털·배당·리스크)으로 다시 확인하고, 판단은 보고서로 남깁니다. → <a href="#analyze">AI 종목 분석</a></p></div></div></div>
+  <div class="concept"><h2>진짜 바닥에서 사서, 두 가지로 법니다</h2>
+    <div class="grid three"><a class="panel ccard" href="#list">${icon('up')}<h3>상승 수익</h3><p class="small muted">바닥이 확인된 종목을 나눠 사서 반등을 챙깁니다</p><span class="go">찐바닥 종목 →</span></a>
+    <a class="panel ccard" href="#dividend">${icon('coin')}<h3>배당 수익</h3><p class="small muted">기다리는 동안에도 배당이 들어옵니다</p><span class="go">찐바닥 배당주 →</span></a>
+    <a class="panel ccard" href="#analyze">${icon('doc')}<h3>확인과 기록</h3><p class="small muted">AI 분석팀이 다시 보고, 보고서로 남깁니다</p><span class="go">AI 종목 분석 →</span></a></div></div>
   <h2 style="margin-top:8px">지금 시장 온도</h2>
   <div id="mkt" class="mktgrid"><p class="small muted">시장 지표를 불러오는 중…</p></div>
-  <h2>${esc(guide.title)} · 바닥을 재는 3가지 온도계</h2>
-  <p class="muted" style="margin-top:-6px">종목(나무)은 RSI로, 시장(숲)은 공포탐욕지수와 VIX로 봅니다.</p>
-  <div class="grid">${guide.gauges.map((g) => `<div class="panel"><div class="small muted">${esc(g.scope)}</div><h3>${esc(g.title)}</h3><p class="small" style="margin:0 0 8px">${esc(g.what)}</p>
-    <table class="gz"><tbody>${g.zones.map(([r, n, d]) => `<tr><td class="num"><b>${esc(r)}</b></td><td><b>${esc(n)}</b><div class="small muted">${esc(d)}</div></td></tr>`).join('')}</tbody></table>
-    <p class="small" style="margin:8px 0 0"><b>주의</b> · ${esc(g.caution)}</p></div>`).join('')}</div>
-  <div class="panel" style="margin-top:14px;border-color:var(--green)"><h3>${esc(guide.combo.title)}</h3><ol>${guide.combo.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p class="small" style="margin:0">${esc(guide.combo.note)}</p></div>
-  <h2>왜 가격만 보고 사면 안 되나</h2>
-  ${guide.intro.map((p) => `<p>${esc(p)}</p>`).join('')}
+  <h2>레이더 3채널 읽는 법</h2>
+  <div class="grid three" id="gauges"></div>
+  <div class="panel combo"><h3>${esc(guide.combo.title)}</h3><div class="lamps" id="lamps"></div><p class="small muted" style="margin:10px 0 0">${esc(guide.combo.note)}</p></div>
   <h2>이런 건 바닥이 아닙니다</h2>
-  <div class="grid">${guide.fakeBottoms.map((f) => `<div class="panel"><h3>${esc(f.title)}</h3><p class="small muted" style="margin:0">${esc(f.desc)}</p></div>`).join('')}</div>
+  <div class="grid three">${guide.fakeBottoms.map((f, i) => `<div class="panel pcard">${pic('f' + i)}<h3><span class="xmark">✕</span> ${esc(f.title)}</h3><p class="small muted">${esc(f.short)}</p></div>`).join('')}</div>
   <h2>찐 바닥 7가지 신호</h2>
-  <div>${guide.signals.map((s, i) => `<div class="sig"><span class="n">${i + 1}</span><div><h3>${esc(s.title)}</h3><div>${esc(s.desc)}</div><div class="rule">판정 기준 · ${esc(s.check)}</div></div></div>`).join('')}</div>
+  <p class="muted" style="margin-top:-6px">여러 개가 겹칠수록 믿을 만합니다. 그림을 누르면 판정 기준이 보입니다.</p>
+  <div class="sigs">${guide.signals.map((s, i) => `<details class="panel scard"><summary>${pic(s.id)}<div><span class="n">${i + 1}</span> <b>${esc(s.title.replace(/ \(.*\)/, ''))}</b><div class="small muted">${esc(s.short)}</div></div></summary><p class="small">${esc(s.desc)}</p><div class="rule small">판정 기준 · ${esc(s.check)}</div></details>`).join('')}</div>
   <h2>단계별 대응</h2>
-  <div class="stages">${guide.stages.map((s) => `<div class="stage"><b>${esc(s.name)}</b><div class="small">${esc(s.condition)}</div><div class="small muted">${esc(s.action)}</div></div>`).join('')}</div>
+  <div class="flow">${guide.stages.map((s, i) => { const pct = [0, 25, 60, 100][i];
+    return `<div class="fstep"><div class="fhead"><b>${esc(s.name)}</b></div><div class="small">${esc(s.condition)}</div><div class="fill" title="투입 비중 ${pct}%"><i style="width:${pct}%"></i></div><div class="small muted">${i === 0 ? '아직 0%' : `누적 약 ${pct}%`}</div></div>`; }).join('<div class="farrow" aria-hidden="true">→</div>')}</div>
   <h2>반드시 지킬 원칙</h2>
-  <ol class="rules">${guide.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>
+  <div class="rulechips">${guide.rulesShort.map((r, i) => `<div><span class="n">${i + 1}</span>${esc(r)}</div>`).join('')}</div>
   <div class="cta"><div><h3>내 종목은 지금 몇 단계일까?</h3><div class="small muted">7가지 신호를 계산하고 AI 분석팀이 판정합니다.</div></div><a class="btn" href="#analyze">AI 종목 분석 →</a></div>`;
 
 /* 탭 */
@@ -818,7 +875,7 @@ const AGENTS = [
 ];
 
 function guideText() {
-  return [guide.title, guide.subtitle, ...guide.intro, '시장 온도 3지표:', ...guide.gauges.map((g) => `- ${g.title}(${g.scope}): ${g.what} 구간: ${g.zones.map((z) => `${z[0]} ${z[1]}`).join(', ')}. 주의: ${g.caution}`), `${guide.combo.title}: ${guide.combo.items.join(' + ')}. ${guide.combo.note}`, '가짜 바닥:', ...guide.fakeBottoms.map((f) => `- ${f.title}: ${f.desc}`), '찐 바닥 7가지 신호:', ...guide.signals.map((s) => `- ${s.title}: ${s.desc} (기준: ${s.check})`), '단계별 대응:', ...guide.stages.map((s) => `- ${s.name}: ${s.condition} → ${s.action}`), '원칙:', ...guide.rules.map((r) => `- ${r}`)].join('\n');
+  return [guide.title, guide.subtitle, ...guide.intro, '시장 온도 3지표:', ...guide.gauges.map((g) => `- ${g.title}(${g.scope}): ${g.what} 구간: ${g.zones.map((z) => `${z[0]}~${z[1]} ${z[2]}`).join(', ')}. 주의: ${g.caution}`), `${guide.combo.title}: ${guide.combo.items.join(' + ')}. ${guide.combo.note}`, '가짜 바닥:', ...guide.fakeBottoms.map((f) => `- ${f.title}: ${f.desc}`), '찐 바닥 7가지 신호:', ...guide.signals.map((s) => `- ${s.title}: ${s.desc} (기준: ${s.check})`), '단계별 대응:', ...guide.stages.map((s) => `- ${s.name}: ${s.condition} → ${s.action}`), '원칙:', ...guide.rules.map((r) => `- ${r}`)].join('\n');
 }
 let runDiv = null; // AI 실행 때 고정한 배당 스냅샷
 function dataText() {
@@ -1608,7 +1665,7 @@ function divText(dv) {
 }
 /* 시장 온도 (scripts/market.mjs 가 만든 market.json) */
 let market = null;
-const mktReady = fetch('market.json').then((r) => (r.ok ? r.json() : null)).then((d) => { market = d; renderMarket(); return d; }).catch(() => null);
+const mktReady = fetch('market.json').then((r) => (r.ok ? r.json() : null)).then((d) => { market = d; renderMarket(); return d; }).catch(() => null).finally(() => renderGauges());
 const zoneOf = (v, z) => { for (const [lim, name, tone] of z) if (v <= lim) return [name, tone]; return z.at(-1).slice(1); };
 const FGZ = [[25, '극도의 공포', 'good'], [45, '공포', 'good'], [55, '중립', ''], [75, '탐욕', 'warn'], [101, '극도의 탐욕', 'warn']];
 const FGR = { 'extreme fear': '극도의 공포', fear: '공포', neutral: '중립', greed: '탐욕', 'extreme greed': '극도의 탐욕' };
@@ -1625,13 +1682,14 @@ const VIXZ = [[20, '평온', ''], [30, '경계', 'warn'], [1e9, '패닉', 'good'
 function spark(s, w = 220, h = 46) { const v = s.map((z) => z[1]), mn = Math.min(...v), mx = Math.max(...v), X = (i) => (i / (v.length - 1)) * w, Y = (y) => h - 3 - ((y - mn) / (mx - mn || 1)) * (h - 6);
   return `<svg viewBox="0 0 ${w} ${h}" class="mspark" aria-hidden="true"><path d="${v.map((y, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join('')}" fill="none" stroke="var(--green)" stroke-width="1.6"/></svg>`; }
 function renderMarket() {
+  renderGauges();
   const el = $('mkt'); if (!el) return;
   if (!market) { el.innerHTML = '<p class="small muted">시장 지표를 불러오지 못했습니다.</p>'; return; }
   const v = market.vix, k = market.kospi, q = market.kosdaq, [vz, vt] = zoneOf(v.close, VIXZ), [kz, kt] = zoneOf(k.rsi14, RSIZ), [qz, qt] = zoneOf(q.rsi14, RSIZ);
   el.innerHTML = '<div class="mktcards">' + [[`VIX (${v.date})`, fmt(v.close, 2), `${vz} · 1년 범위 ${fmt(v.low1y, 1)}~${fmt(v.high1y, 1)}`, vt, v.series], [`코스피 RSI(14) (${k.date})`, fmt(k.rsi14, 1), `${kz} · 지수 ${fmt(k.close, 2)}`, kt, k.series], [`코스닥 RSI(14) (${q.date})`, fmt(q.rsi14, 1), `${qz} · 지수 ${fmt(q.close, 2)}`, qt, q.series]]
     .map(([l, val, d, t, s]) => `<div class="panel"><div class="small muted">${esc(l)}</div><div class="mv ${t}">${esc(val)}</div><div class="small">${esc(d)}</div>${spark(s)}</div>`).join('')
     + fgCard(market.fg) + '</div>'
-    + `<p class="small muted" style="margin:0">${esc(market.asOf)} 수집 스냅샷 · Yahoo Finance, CNN · 3박자 점검: ${tri()}</p>`;
+    + `<p class="small muted" style="margin:0">${esc(market.asOf)} 수집 스냅샷 · Yahoo Finance, CNN · 레이더 3채널: ${tri()}</p>`;
 }
 function tri() {
   const f = market?.fg, v = market?.vix;

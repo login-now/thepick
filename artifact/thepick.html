@@ -225,7 +225,7 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
   <h1>하락장을 살피는 배당주 관제실</h1>
   <p class="motto">“가짜 바닥은 거르고, 배당주만 포착한다”</p>
   <p>모두가 겁먹은 하락장에서 레이더를 켜고, 가짜 신호를 걸러 낸 뒤 조건이 맞는 배당주를 보여 주는 플랫폼입니다.</p>
-  <nav class="tabs"><a href="#guide" id="t-guide">찐바닥 종목 포착가이더</a><a href="#list" id="t-list">찐바닥 종목</a><a href="#dividend" id="t-dividend">찐바닥 배당주</a><a href="#analyze" id="t-analyze">AI 종목 분석</a><a href="#report" id="t-report">분석 보고서</a></nav>
+  <nav class="tabs"><a href="#guide" id="t-guide">찐바닥 배당주 포착레이더</a><a href="#list" id="t-list">찐바닥 종목</a><a href="#dividend" id="t-dividend">찐바닥 배당주</a><a href="#analyze" id="t-analyze">AI 종목 분석</a><a href="#report" id="t-report">분석 보고서</a></nav>
 </div></header>
 
 <main class="band"><div class="wrap">
@@ -363,12 +363,12 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
 
 <script>
 {
-// '찐바닥 종목 포착가이더' 가이드 콘텐츠.
+// '찐바닥 배당주 포착레이더' 가이드 콘텐츠.
 // 가이드 페이지(public/bottom-guide.html)와 AI 에이전트 프롬프트가 모두 이 파일을 읽는다.
 // 원문(Notion) 내용으로 교체할 때는 이 파일만 고치면 페이지와 에이전트 판정 기준이 함께 바뀐다.
 
 const guide = {
-  title: '찐바닥 종목 포착가이더',
+  title: '찐바닥 배당주 포착레이더',
   subtitle: '하락장에서 가짜 바닥을 거르고, 진짜 바닥종목들을 찾아내어 상승 수익과 배당 수익을 만들어갑시다.',
   draftNotice: null,
   // 시장 온도 3지표(RSI·공포탐욕지수·VIX)는 아래 원문의 아이디어를 참고해 새로 쓴 요약이다. 원문 문장은 옮기지 않는다(원문에 무단 복제·수정·재배포 금지 표시).
@@ -778,7 +778,7 @@ const tone = (v) => ({ '강한 바닥 신호': 'good', '분할 매수 시작': '
 /* 가이드 */
 $('disc').textContent = guide.disclaimer;
 $('guide').innerHTML = `
-  <div class="concept"><div class="eyebrow">찐바닥 종목 포착가이더</div><h2>진짜 바닥에서 사서, 두 가지로 법니다</h2>
+  <div class="concept"><div class="eyebrow">찐바닥 배당주 포착레이더</div><h2>진짜 바닥에서 사서, 두 가지로 법니다</h2>
     <div class="grid"><div class="panel"><h3>① 상승 수익</h3><p class="small" style="margin:0">가짜 바닥(낙폭만 큰 종목, 거래량 없는 반등)을 거르고, 7가지 신호가 겹쳐 바닥이 확인된 종목을 분할 매수해 반등을 챙깁니다. → <a href="#list">찐바닥 종목</a></p></div>
     <div class="panel"><h3>② 배당 수익</h3><p class="small" style="margin:0">오래 배당을 이어 온 기업이 바닥일 때는 배당수익률이 평소보다 높습니다. 싸게 사 두면 반등을 기다리는 동안에도 배당이 들어옵니다. → <a href="#dividend">찐바닥 배당주</a></p></div>
     <div class="panel"><h3>③ 확인하고 기록</h3><p class="small" style="margin:0">고른 종목은 차트·신호와 AI 분석팀(기술·수급·바닥·펀더멘털·배당·리스크)으로 다시 확인하고, 판단은 보고서로 남깁니다. → <a href="#analyze">AI 종목 분석</a></p></div></div></div>
@@ -1228,8 +1228,8 @@ function dataText() {
   const recent = state.candles.slice(-30).map((c) => [c.date, c.open, c.high, c.low, c.close, c.volume].join(','));
   return `종목: ${state.name}\n사용자 메모: ${$('memo').value.trim() || '(없음)'}\n\n계산된 지표(JSON):\n${JSON.stringify(state.metrics)}\n\n${divText(runDiv)}\n\n${buzzShort(runBuzz)}\n\n${marketText()}\n\n최근 30거래일(date,open,high,low,close,volume):\n${recent.join('\n')}`;
 }
-const BASE = (who, role, extra = '', more = '') => `당신은 한국 개인투자자를 돕는 주식 분석팀 '찐바닥 종목 포착가이더'의 "${who}"입니다. 팀의 목표는 하락장에서 가짜 바닥을 거르고 진짜 바닥 종목을 찾아 상승 수익(바닥 반등)과 배당 수익을 함께 만드는 것입니다. ${role}
-판단 기준은 아래 '찐바닥 종목 포착가이더' 가이드이며 그 용어를 그대로 씁니다. 주어진 데이터에 없는 수치는 지어내지 말고, 매수·매도를 단정적으로 권유하지 말고 조건부로 표현하세요. 한국어로 답합니다.
+const BASE = (who, role, extra = '', more = '') => `당신은 한국 개인투자자를 돕는 주식 분석팀 '찐바닥 배당주 포착레이더'의 "${who}"입니다. 팀의 목표는 하락장에서 가짜 바닥을 거르고 진짜 바닥 종목을 찾아 상승 수익(바닥 반등)과 배당 수익을 함께 만드는 것입니다. ${role}
+판단 기준은 아래 '찐바닥 배당주 포착레이더' 가이드이며 그 용어를 그대로 씁니다. 주어진 데이터에 없는 수치는 지어내지 말고, 매수·매도를 단정적으로 권유하지 말고 조건부로 표현하세요. 한국어로 답합니다.
 
 [가이드]
 ${guideText()}
@@ -1300,7 +1300,7 @@ $('ai').onclick = async () => {
   if (ok.length && !signal.aborted) {
     $('verdict').innerHTML = '<div class="verdict"><span class="spin"></span> 총괄 애널리스트가 보고서를 종합하고 있습니다…</div>';
     try {
-      const c = await sample.json(`당신은 주식 분석팀 '찐바닥 종목 포착가이더'의 총괄 애널리스트입니다. 팀의 목표는 진짜 바닥 종목을 찾아 상승 수익과 배당 수익을 함께 만드는 것입니다. 아래 분석가 보고서를 종합해 최종 판정을 내리세요. 의견이 엇갈리면 다수결이 아니라 근거의 질로 판단하고, 가이드 원칙(신호 3개 미만이면 관찰, 분할 매수, 진입 전 손절가)을 지키세요. 배당은 하방 지지와 보유 중 현금 흐름의 근거로만 반영하고, 배당만으로 바닥이라고 판단하지 마세요. 확인되지 않은 소문과 게시판 의견은 근거로 쓰지 말고 감시할 위험(트리거)으로만 다루세요. 매수·매도를 단정적으로 권유하지 마세요. 한국어로 답합니다.
+      const c = await sample.json(`당신은 주식 분석팀 '찐바닥 배당주 포착레이더'의 총괄 애널리스트입니다. 팀의 목표는 진짜 바닥 종목을 찾아 상승 수익과 배당 수익을 함께 만드는 것입니다. 아래 분석가 보고서를 종합해 최종 판정을 내리세요. 의견이 엇갈리면 다수결이 아니라 근거의 질로 판단하고, 가이드 원칙(신호 3개 미만이면 관찰, 분할 매수, 진입 전 손절가)을 지키세요. 배당은 하방 지지와 보유 중 현금 흐름의 근거로만 반영하고, 배당만으로 바닥이라고 판단하지 마세요. 확인되지 않은 소문과 게시판 의견은 근거로 쓰지 말고 감시할 위험(트리거)으로만 다루세요. 매수·매도를 단정적으로 권유하지 마세요. 한국어로 답합니다.
 
 [가이드]
 ${guideText()}
@@ -1311,7 +1311,7 @@ ${dataText()}
 [분석가 보고서]
 ${JSON.stringify(reports)}
 
-JSON 하나로만 답하세요: {"decision": "분할 매수 시작"|"정찰 매수만"|"관망"|"매수 금지", "bottomScore": 0~100, "confidence": 0~100, "stage": 가이드 단계 이름, "headline": 한 줄 결론, "rationale": [근거 3~5개, 의견 충돌 정리 포함], "actionPlan": [지금 할 일], "watchTriggers": [판단을 바꿀 가격·이벤트, 배당락·배당 공시 포함], "dividendNote": 배당이 이번 판단에 주는 의미 한두 문장, "newsNote": 뉴스·이슈·소문·게시판 분위기가 이번 판단에 주는 의미 한두 문장, "shareSummary": 블로그·SNS용 3~4문장. '찐바닥 종목 포착가이더' 관점으로 바닥 확인 여부와 상승 수익·배당 수익 가능성을 함께 정리, 과장·매수 권유 표현 금지}`, { signal, modelTier: 'complex' });
+JSON 하나로만 답하세요: {"decision": "분할 매수 시작"|"정찰 매수만"|"관망"|"매수 금지", "bottomScore": 0~100, "confidence": 0~100, "stage": 가이드 단계 이름, "headline": 한 줄 결론, "rationale": [근거 3~5개, 의견 충돌 정리 포함], "actionPlan": [지금 할 일], "watchTriggers": [판단을 바꿀 가격·이벤트, 배당락·배당 공시 포함], "dividendNote": 배당이 이번 판단에 주는 의미 한두 문장, "newsNote": 뉴스·이슈·소문·게시판 분위기가 이번 판단에 주는 의미 한두 문장, "shareSummary": 블로그·SNS용 3~4문장. '찐바닥 배당주 포착레이더' 관점으로 바닥 확인 여부와 상승 수익·배당 수익 가능성을 함께 정리, 과장·매수 권유 표현 금지}`, { signal, modelTier: 'complex' });
       $('verdict').innerHTML = `<div class="verdict"><div class="small muted">총괄 애널리스트 최종 판정</div><div class="hl">${esc(c.headline)}</div>
         <div class="row"><span class="pill ${tone(c.decision)}">${esc(c.decision)}</span><span class="pill">${esc(c.stage)}</span><span class="small muted">찐바닥 점수 <span class="num">${esc(fmt(c.bottomScore))}</span> · 확신도 <span class="num">${esc(fmt(c.confidence))}</span></span></div>
         <div style="margin:12px 0">${bar(c.bottomScore)}</div>
@@ -1371,7 +1371,7 @@ function reportDoc(r) {
   let no = 0; const H = (t) => `<h2><span class="no">${String(++no).padStart(2, '0')}</span>${esc(t)}</h2>`;
   const kp = [['종가', fmt(m.price.close)], ['52주 고점 대비', `${fmt(m.price.drawdownFromHighPct, 1)}%`], ['52주 저점 대비', `${fmt(m.price.fromLowPct, 1)}%`], ['RSI(14)', fmt(m.momentum.rsi14, 1)], ['20일선 대비', `${fmt(m.trend.closeVsMa20Pct, 1)}%`], ['거래량/20일 평균', `${fmt(m.volume.ratioToAvg20, 2)}배`], ['규칙 기반 점수', `${r.score}점`], ['직전 스윙 저점', fmt(m.supportLevels.recentSwingLow)]];
   const out = [];
-  out.push(`<div class="cover"><div class="eyebrow">찐바닥 종목 포착가이더 · AI 종목 분석 보고서</div><h1>${esc(r.name)}</h1>
+  out.push(`<div class="cover"><div class="eyebrow">찐바닥 배당주 포착레이더 · AI 종목 분석 보고서</div><h1>${esc(r.name)}</h1>
     <div class="small muted">시세 기준일 ${esc(r.asOf)} · 작성 ${esc(fdt(r.at))} · 분석가 ${r.agents.length}/${AGENTS.length}명 응답${c ? ' · 총괄 판정 완료' : ' · 총괄 판정 없음'}</div></div>`);
   // 1. 결론
   out.push(H('결론'));
@@ -1441,7 +1441,7 @@ function reportDivHtml(r) {
 }
 function reportText() {
   const r = reportsMem.find((x) => x.id === currentReport); if (!r) return '';
-  const c = r.chief, L = [`[찐바닥 종목 포착가이더 · AI 종목 분석 보고서] ${r.name}`, `시세 기준일 ${r.asOf} · 작성 ${fdt(r.at)}`, ''];
+  const c = r.chief, L = [`[찐바닥 배당주 포착레이더 · AI 종목 분석 보고서] ${r.name}`, `시세 기준일 ${r.asOf} · 작성 ${fdt(r.at)}`, ''];
   if (c) L.push(`■ 결론: ${c.headline}`, `판정 ${c.decision} · ${c.stage} · AI 점수 ${c.bottomScore} · 확신도 ${c.confidence} · 규칙 점수 ${r.score}`, '판단 근거', ...(c.rationale || []).map((x) => `- ${x}`), '지금 할 일', ...(c.actionPlan || []).map((x) => `- ${x}`), '판단을 바꿀 트리거', ...(c.watchTriggers || []).map((x) => `- ${x}`), '');
   const dv = r.dividend;
   if (dv?.status === 'pays') L.push('■ 배당', `끊김 없는 배당 ${dv.histYears ?? '-'}년 · 안정성 ${dv.stab ?? '-'}점 · 배당성향 ${dv.payout ?? '-'}%${dv.yb ? ` · 10년 수익률 밴드 ${dv.yb.pct}(평균 ${dv.yb.avg}%) · 고배당 구간 가격 ${dv.yb.priceAtHi}원` : ''}`, `최근 주당배당금 ${dv.dps}원(${dv.recordYM ?? ''}) · 배당수익률 ${dv.regYieldPct}% · ${dv.freq ?? '주기 미상'} · 연속 유지·증가 ${dv.streak}년 · 3년 성장률 ${dv.cagr3 ?? '-'}% · 최근 배당락 ${dv.lastExDate ?? '-'}`, `연도별: ${dv.years.join(' / ')}원`);
@@ -2095,7 +2095,7 @@ async function runBuzzAi(code, b) {
   if (!sample || buzzBusy[code]) return;
   buzzBusy[code] = true; delete buzzErr[code]; renderBuzzAi(code, b);
   try {
-    const r = await sample.json(`당신은 한국 개인투자자를 돕는 분석팀 '찐바닥 종목 포착가이더'의 뉴스·커뮤니티 담당 기자입니다. 아래 종목 "${b.name}"(${code})의 최근 뉴스와 종목토론방 글을 읽고 투자자가 읽을 분석글 두 편을 씁니다. 팀의 목표는 하락장에서 가짜 바닥을 거르고 진짜 바닥 종목을 찾는 것이므로, 하락 원인이 해소되는지, 악재가 이미 주가에 반영됐는지에 초점을 맞추세요.
+    const r = await sample.json(`당신은 한국 개인투자자를 돕는 분석팀 '찐바닥 배당주 포착레이더'의 뉴스·커뮤니티 담당 기자입니다. 아래 종목 "${b.name}"(${code})의 최근 뉴스와 종목토론방 글을 읽고 투자자가 읽을 분석글 두 편을 씁니다. 팀의 목표는 하락장에서 가짜 바닥을 거르고 진짜 바닥 종목을 찾는 것이므로, 하락 원인이 해소되는지, 악재가 이미 주가에 반영됐는지에 초점을 맞추세요.
 규칙: 자료에 없는 사실·수치는 지어내지 마세요. 기사나 공시로 확인되지 않은 소문은 반드시 미확인으로 쓰세요. 게시판 글은 익명 개인 의견이므로 사실 근거가 아니라 분위기로만 다루고, 글을 그대로 길게 인용하거나 작성자를 특정하지 마세요. 매수·매도를 단정적으로 권유하지 마세요. 한국어로 씁니다.
 
 [주가·지표]

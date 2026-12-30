@@ -1382,7 +1382,7 @@ $('ai').onclick = async () => {
   $('agentsWrap').hidden = false;
   $('agents').innerHTML = AGENTS.map(agentCard).join('');
   $('verdict').innerHTML = '';
-  const run = { id: String(Date.now()), at: new Date().toISOString(), name: state.name, asOf: state.metrics.asOf, memo: $('memo').value.trim(), metrics: state.metrics, score: bottomScore(state.metrics), chart: snapChart(), dividend: runDiv, buzz: runBuzz ? { asOf: runBuzz.asOf, stats: runBuzz.stats } : null, agents: [], chief: null };
+  const run = { id: String(Date.now()), at: new Date().toISOString(), name: state.name, asOf: state.metrics.asOf, memo: $('memo').value.trim(), metrics: state.metrics, score: bottomScore(state.metrics), chart: snapChart(), tech: snapTech(), code: state.code || null, dividend: runDiv, buzz: runBuzz ? { asOf: runBuzz.asOf, stats: runBuzz.stats } : null, agents: [], chief: null };
   const reports = await Promise.all(AGENTS.map(async (a) => {
     try {
       const r = await sample.json(BASE(a.name, a.role, a.extra, a.id === 'buzz' ? buzzFull(runBuzz) : ''), { signal, modelTier: 'default' });
@@ -1445,6 +1445,10 @@ let reportsMem = [], currentReport = null;
 function loadReports() { try { const a = JSON.parse(localStorage.getItem(RKEY) || '[]'); if (Array.isArray(a)) reportsMem = a; } catch {} return reportsMem; }
 function storeReports() { try { localStorage.setItem(RKEY, JSON.stringify(reportsMem)); } catch { try { reportsMem = reportsMem.slice(0, 5); localStorage.setItem(RKEY, JSON.stringify(reportsMem)); } catch {} } }
 function saveReport(run) { loadReports(); reportsMem = [run, ...reportsMem.filter((r) => r.id !== run.id)].slice(0, 20); currentReport = run.id; storeReports(); }
+function snapTech() { // 기술적 차트(캔들·이동평균·매물대·거래량·MACD·RSI·OBV)를 그대로 복사
+  const r = tfig.getBoundingClientRect();
+  return r.width && tsvg.innerHTML ? { w: Math.round(r.width), h: Math.round(r.height), svg: tsvg.innerHTML.replace(/id="pclip"/g, 'id="pclip-r"').replace(/url\(#pclip\)/g, 'url(#pclip-r)'), note: $('tfNote').textContent } : null;
+}
 function snapChart() { // 요약 차트를 그대로 복사해 보고서에 넣는다
   const r = fig.getBoundingClientRect();
   return r.width ? { w: Math.round(r.width), h: Math.round(r.height), svg: svg.innerHTML } : null;
@@ -1482,8 +1486,9 @@ function reportDoc(r) {
   // 2. 지표
   out.push(H('핵심 지표'), `<div class="kpis">${kp.map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>`);
   if (r.chart) out.push(`<div class="fig"><svg viewBox="0 0 ${r.chart.w} ${r.chart.h}" role="img" aria-label="최근 120거래일 종가, 20일선, 직전 스윙 저점">${r.chart.svg}</svg></div><p class="small muted" style="margin:6px 0 0">검은 선 종가 · 초록 점선 20일 이동평균 · 앰버 점선 직전 스윙 저점</p>`);
+  if (r.tech) out.push(`<div class="k" style="margin-top:14px">기술적 차트 · ${esc(r.tech.note)}</div><div class="fig tfigr"><svg viewBox="0 0 ${r.tech.w} ${r.tech.h}" role="img" aria-label="캔들차트와 이동평균, 거래량, MACD, RSI, OBV">${r.tech.svg}</svg></div><p class="small muted" style="margin:6px 0 0"><span style="color:var(--red)">■</span> 상승 <span style="color:var(--blue)">■</span> 하락 · 이동평균선 · 앰버 막대 매물대 · 파란 띠 평균 수익률 주가밴드 · 초록 띠 고배당 주가밴드 · 파란 실선 평균 수익률 적정가 · 분홍 점선 배당 적정가 · 분홍 '배' 배당락일</p>`);
   // 2-0. 뉴스·이슈·여론
-  out.push(H('뉴스 · 이슈 · 소문 · 게시판'), reportBuzzHtml(r));
+  out.push(H('뉴스 · 이슈 · 소문 · 게시판'), reportBuzzHtml(r) + reportBuzzArt(r));
   // 2-1. 배당
   out.push(H('배당'), reportDivHtml(r));
   // 3. 신호
@@ -1512,6 +1517,10 @@ function reportDoc(r) {
   if (r.memo) out.push(H('분석에 쓴 메모'), `<div class="share">${esc(r.memo)}</div>`);
   out.push(`<p class="small muted" style="margin-top:28px;border-top:1px solid var(--line);padding-top:12px">${esc(guide.disclaimer)} 시세는 ${esc(r.asOf)} 종가 기준 스냅샷이며, AI 분석은 작성 시점의 정보와 모델 지식에 기반합니다.</p>`);
   return `<article class="doc">${out.join('')}</article>`;
+}
+function reportBuzzArt(r) {
+  const sv = r.code ? bzGet()[r.code] : null; if (!sv?.r?.news) return '';
+  try { return `<div class="k" style="margin-top:12px">뉴스 분석 · 커뮤니티 분석 (AI 분석글)</div><div class="bzrep">${bzArticle(sv, { asOf: sv.asOf })}</div>`; } catch { return ''; }
 }
 function reportBuzzHtml(r) {
   const bz = r.agents.find((a) => a.id === 'buzz')?.report, st = r.buzz?.stats;

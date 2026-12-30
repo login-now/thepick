@@ -63,7 +63,7 @@ for (const x of div.stocks) {
       const end = Date.parse(b[0]) + 31 * 864e5, ttm = hist.filter(([t]) => t <= end && t > end - Y).reduce((s, [, a]) => s + a, 0);
       if (b[4] > 0) series.push([b[0].slice(0, 7), r2((ttm / b[4]) * 100), Math.round(b[4]), r2(ttm)]);
     }
-    const now = Date.now(), ttmNow = hist.filter(([t]) => t > now - Y).reduce((s, [, a]) => s + a, 0), cur = r2((ttmNow / cl) * 100);
+    const now = Date.parse(c.d.at(-1)[0]) + 864e5, ttmNow = hist.filter(([t]) => t > now - Y).reduce((s, [, a]) => s + a, 0), cur = r2((ttmNow / cl) * 100);
     // 배당기준일을 옮긴 해에는 12개월 합에서 한 회차가 빠져 수익률이 잠깐 급락한다. 중간값의 절반 아래인 달은 빼고 본다.
     const med = pctile(series.map((s) => s[1]).filter((v) => v > 0), 0.5) || 0;
     for (const s of series) if (!(s[1] >= med * 0.5) || !(s[1] > 0)) { s[1] = null; s[3] = null; }
@@ -71,9 +71,15 @@ for (const x of div.stocks) {
     if (past.length >= 24 && cur > 0) {
       const avg = r2(past.reduce((a, b) => a + b, 0) / past.length), sd = Math.sqrt(past.reduce((a, b) => a + (b - avg) ** 2, 0) / past.length);
       const hi = pctile(past, 0.9), lo = pctile(past, 0.1), mx = r2(Math.max(...past));
-      const avgLo = r2(Math.max(0.01, avg - sd / 2)), avgHi = r2(avg + sd / 2), P = (y) => Math.round(ttmNow / (y / 100));
+      // 밴드 폭은 좁게: 평균 구간은 평균 ±(표준편차/2, 최대 평균의 10%), 고배당 구간은 상위 10% 수익률부터 그 1.15배까지.
+      // 어떤 구간도 수익률 3% 아래(너무 비싼 가격)로는 잡지 않는다.
+      const FLOOR = 3, w = Math.min(sd / 2, avg * 0.1);
+      const avgLo = r2(Math.max(FLOOR, avg - w)), avgHi = r2(Math.max(avg + w, avgLo * 1.2));
+      const bHi = r2(Math.max(hi, avgHi, FLOOR)), bMax = r2(Math.max(bHi * 1.05, Math.min(mx, bHi * 1.15)));
+      const P = (y) => Math.round(ttmNow / (y / 100));
       x.yb = { cur, avg, sd: r2(sd), hi, lo, max: mx, avgLo, avgHi, pct: Math.round((past.filter((v) => v < cur).length / past.length) * 100), months: past.length, ttm: r2(ttmNow),
-        priceAtHi: P(hi), priceAtAvg: P(avg), priceAtMax: P(mx), priceAvgUp: P(avgLo), priceAvgDn: P(avgHi),
+        bHi, bMax, floor: FLOOR, floored: avg - w < FLOOR,
+        priceAtHi: P(bHi), priceAtAvg: P(Math.max(avg, FLOOR)), priceAtMax: P(bMax), priceAvgUp: P(avgLo), priceAvgDn: P(avgHi),
         series: series.map((s) => s[1]), px: series.map((s) => s[2]), tt: series.map((s) => s[3]), from: series[0][0], to: series.at(-1)[0] };
       ny++;
     }

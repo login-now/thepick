@@ -146,8 +146,8 @@ summary{font-weight:700}
 .tag.g{background:var(--greenSoft,var(--panel));color:var(--green)}
 .chartbtn{min-height:30px;padding:2px 10px;font-size:13px;margin-left:8px;vertical-align:1px;border-radius:999px}
 .chartbtn:hover{border-color:var(--green);color:var(--green)}
-.dvtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:18px 0 0;padding:10px;border:2px solid var(--green);border-radius:14px;background:color-mix(in srgb,#00a862 8%,var(--bg))}
-.dvtabs button{background:var(--bg);border:1.5px solid color-mix(in srgb,#00a862 45%,var(--line));border-radius:10px;color:var(--ink);font-weight:800;font-size:16px;padding:12px 10px;min-height:50px;cursor:pointer;transition:transform .1s}
+.dvtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:18px 0 0;padding:10px;border:2px solid var(--green);border-radius:14px;background:rgba(0,168,98,.08)}
+.dvtabs button{background:var(--bg);border:1.5px solid rgba(0,168,98,.45);border-radius:10px;color:var(--ink);font-weight:800;font-size:16px;padding:12px 10px;min-height:50px;cursor:pointer;transition:transform .1s}
 .dvtabs button:hover{border-color:#00a862;transform:translateY(-1px)}
 .dvtabs button.on{background:#00a862;border-color:#00a862;color:#fff;box-shadow:0 4px 12px #00a86255}
 b.good{color:var(--green)}b.warn{color:var(--amber)}.v.good{color:var(--green)}.v.warn{color:var(--amber)}
@@ -194,7 +194,7 @@ details.notice summary{cursor:pointer}
 .pbwrap{overflow-x:auto}.pbsvg{width:100%;min-width:600px;max-width:1000px;height:auto;display:block;margin:6px 0 2px}.pbsvg .pbAvg{fill:var(--blue);opacity:.13}.pbsvg .pbHi{fill:var(--green);opacity:.18}
 .pbsvg .pbAvgE{fill:none;stroke:var(--blue);stroke-width:1;opacity:.7}.pbsvg .pbHiE{fill:none;stroke:var(--green);stroke-width:1;opacity:.8}
 .pbsvg text{font-size:13px}.pbsvg text.pbA{fill:var(--blue)}.pbsvg text.pbH{fill:var(--green)}.pbsvg .pbAx{fill:var(--muted)}
-.pblegend{display:flex;flex-wrap:wrap;gap:4px 16px}.pblegend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}.pblegend i.pbAvg{background:color-mix(in srgb,var(--blue) 25%,transparent);border:1px solid var(--blue)}.pblegend i.pbHi{background:color-mix(in srgb,var(--green) 30%,transparent);border:1px solid var(--green)}.pblegend i.pbP{height:2px;background:var(--ink);vertical-align:3px}
+.pblegend{display:flex;flex-wrap:wrap;gap:4px 16px}.pblegend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}.pblegend i.pbAvg{background:rgba(31,95,214,.25);border:1px solid var(--blue)}.pblegend i.pbHi{background:rgba(0,168,98,.30);border:1px solid var(--green)}.pblegend i.pbP{height:2px;background:var(--ink);vertical-align:3px}
 svg .tbAvg{fill:var(--blue);opacity:.1}svg .tbHi{fill:var(--green);opacity:.14}svg .tbAvgE{stroke:var(--blue);stroke-dasharray:5 3;opacity:.75}svg .tbHiE{stroke:var(--green);stroke-dasharray:5 3;opacity:.85}
 svg text.tbAvgT,svg text.tbHiT{font-weight:700;stroke:var(--bg);stroke-width:3px;paint-order:stroke}svg text.tbAvgT{fill:var(--blue)}svg text.tbHiT{fill:var(--green)}
 .figrange input{width:140px}
@@ -210,7 +210,7 @@ svg.ico{width:44px;height:40px}svg.dial{width:100%;max-width:260px;display:block
 .combo{margin-top:14px;border-color:var(--green)}.lamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
 .lamp{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.lamp .small{grid-column:2}
 .lamp .bulb{grid-row:span 2;width:22px;height:22px;border-radius:50%;background:var(--line)}.lamp.on .bulb{background:#00a862;box-shadow:0 0 10px #00a86299}.lamp.na .bulb{background:none;border:2px dashed var(--muted)}
-svg.pic{width:100%;max-width:200px;height:auto;display:block;margin:0 auto 6px;background:color-mix(in srgb,var(--line) 25%,transparent);border-radius:8px}
+svg.pic{width:100%;max-width:200px;height:auto;display:block;margin:0 auto 6px;background:rgba(128,128,128,.08);border-radius:8px}
 svg.pic .pl{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}svg.pic .pl.g{stroke:#00a862}svg.pic .pl.s{stroke:#7c5cff;stroke-width:2}
 svg.pic .pd{fill:none;stroke-width:2;stroke-dasharray:4 3}svg.pic .pd.r{stroke:#e0452b}svg.pic .pd.g{stroke:#00a862}svg.pic .pd.m{stroke:#d9922e}
 svg.pic .pv{fill:var(--muted);opacity:.55}svg.pic .pv.hi{fill:#e0452b;opacity:1}svg.pic .pv.g{fill:#00a862;opacity:.8}svg.pic .pv.r{fill:#e0452b;opacity:.6}
@@ -224,6 +224,16 @@ svg.pic .pz{fill:#00a86222}svg .pt{font-size:10px;fill:var(--muted)}svg .pt.b{fo
 svg.pic .pd.f{stroke:#c2378f}svg .pt.f{fill:#c2378f;font-weight:700}.sigh{margin:14px 0 8px;font-size:16px}.dsig .n{color:#c2378f}
 #dHead th[data-s]{cursor:pointer;user-select:none;white-space:nowrap}#dHead th[data-s]:hover{color:var(--green)}#dHead th[data-s]::after{content:attr(data-arrow);margin-left:3px;color:var(--green);font-size:11px}#dHead th.son{color:var(--green)}#dHead th br+span{white-space:normal}
 .repdv{margin:8px 0 4px}.repdv .dvgrid{grid-template-columns:minmax(0,1fr)}.repdv h3{font-size:15px;margin:12px 0 6px}.repdv .pbwrap{overflow:visible}.repdv .pbsvg{min-width:0}
+.rdials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.rdial{text-align:center}.rdial svg.dial{max-width:220px}
+.strack{display:flex;gap:4px;margin:4px 0 14px}.strack div{flex:1;text-align:center;padding:8px 4px;border-radius:8px;background:var(--line);font-size:13px;font-weight:700;color:var(--muted)}.strack span{display:block;font:700 16px "Space Grotesk"}.strack .past{background:rgba(0,168,98,.25);color:var(--ink)}.strack .on{background:#00a862;color:#fff}
+.kvis{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:center;margin:10px 0}@media(max-width:640px){.kvis{grid-template-columns:minmax(0,1fr)}.rdials{grid-template-columns:minmax(0,1fr)}}
+.meters{display:grid;gap:12px}.meter .ml{display:flex;justify-content:space-between;gap:8px;font-size:14px}.meter .mt{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#00a86233,var(--line),#e0702b33);margin:4px 0 2px}.meter .mt i{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-sizing:border-box}.meter .mt em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--muted)}.meter .mr{display:flex;justify-content:space-between}
+.sigmeter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline;margin:8px 0 12px;font-size:15px}.sigmeter b{font-size:30px}.sigmeter .ht{grid-column:1/-1}
+.ht{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.ht i{display:block;height:100%;background:var(--muted)}.ht i.good{background:#00a862}.ht i.warn{background:#d9922e}.ht i.bad{background:#e0452b}
+.rsigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}.rsig{border:1px solid var(--line);border-radius:10px;padding:10px;break-inside:avoid}.rsig.on{border-color:#00a862;background:rgba(0,168,98,.06)}.rsig .n{font:700 14px "Space Grotesk";color:#00a862}.rsig.div .n{color:#c2378f}.rsig svg.pic{max-width:160px}
+.hbars{display:grid;gap:8px;margin:8px 0 16px}.hb{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 36px auto;gap:10px;align-items:center}.hb .hn{font-weight:700;font-size:14px}@media(max-width:640px){.hb{grid-template-columns:minmax(0,1fr) 36px auto}.hb .ht{grid-column:1/-1;grid-row:2}}
+.stackw{display:flex;gap:2px;border-radius:10px;overflow:hidden;margin:8px 0 12px}.stackw div{background:#00a862;color:#fff;padding:10px 8px;display:flex;flex-direction:column;font-size:13px;min-width:0}.stackw span{font:700 18px "Space Grotesk"}
+.agd summary{list-style:none;cursor:pointer}.agd summary::-webkit-details-marker{display:none}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -1047,6 +1057,21 @@ function renderReport() {
   $('rPdf').hidden = $('rPdfAll').hidden = !downloadsCap;
   $('rPdfAll').textContent = `모든 보고서 PDF (${reportsMem.length}개)`;
 }
+// 보고서 그림 도구
+const SCORE_G = { min: 0, max: 100, title: '점수', zones: [[0, 40, '약함', 'sell'], [40, 70, '보통', 'mid'], [70, 100, '강함', 'buy']] };
+const RSI_G = { min: 0, max: 100, title: 'RSI', zones: [[0, 30, '과매도', 'buy'], [30, 70, '보통', 'mid'], [70, 100, '과열', 'sell']] };
+const repDial = (g, v, label, cap) => `<div class="rdial">${dialSvg(g, v == null ? null : Number(v), label)}<div class="small muted">${esc(cap)}</div></div>`;
+function stageTrack(stage) {
+  const idx = guide.stages.findIndex((s) => stage && (s.name.includes(stage) || stage.includes(s.name.split('·').pop().trim())));
+  return `<div class="strack">${guide.stages.map((s, i) => `<div class="${i === idx ? 'on' : i < idx ? 'past' : ''}"><span>${i + 1}</span>${esc(s.name.split('·').pop().trim())}</div>`).join('')}</div>`;
+}
+function meter(label, v, lo, hi, txt, mid) { // 가로 눈금 막대: 점 = 현재값, mid = 기준선
+  const P = (x) => Math.max(0, Math.min(100, ((x - lo) / (hi - lo || 1)) * 100));
+  return `<div class="meter"><div class="ml"><span>${esc(label)}</span><b>${esc(txt)}</b></div><div class="mt">${mid != null ? `<em style="left:${P(mid)}%"></em>` : ''}<i style="left:${P(v)}%"></i></div><div class="mr small muted"><span>${fmt(lo)}</span><span>${fmt(hi)}</span></div></div>`;
+}
+function hbars(rows) { // [이름, 점수, 판정]
+  return `<div class="hbars">${rows.map(([n, v, t]) => `<div class="hb"><span class="hn">${esc(n)}</span><div class="ht"><i class="${scoreTone(v)}" style="width:${Math.max(0, Math.min(100, Number(v) || 0))}%"></i></div><b class="num">${v == null ? '-' : fmt(v)}</b><span class="pill ${tone(t)}">${esc(t || '응답 없음')}</span></div>`).join('')}</div>`;
+}
 function reportDoc(r) {
   const m = r.metrics, c = r.chief;
   let no = 0; const H = (t) => `<h2><span class="no">${String(++no).padStart(2, '0')}</span>${esc(t)}</h2>`;
@@ -1058,11 +1083,18 @@ function reportDoc(r) {
   out.push(H('결론'));
   if (c) out.push(`<div class="lead">${esc(c.headline)}</div>
     <div class="row"><span class="pill ${tone(c.decision)}">${esc(c.decision)}</span><span class="pill">${esc(c.stage)}</span><span class="small muted">AI 찐바닥 점수 <span class="num">${esc(fmt(c.bottomScore))}</span> · 확신도 <span class="num">${esc(fmt(c.confidence))}</span> · 규칙 기반 점수 <span class="num">${r.score}</span></span></div>
-    <div style="margin:12px 0">${bar(c.bottomScore)}</div>
+    <div class="rdials">${repDial(SCORE_G, c.bottomScore, `${fmt(c.bottomScore)}점`, 'AI 찐바닥 점수')}${repDial(SCORE_G, c.confidence, `${fmt(c.confidence)}`, '확신도')}${repDial(SCORE_G, r.score, `${r.score}점`, '규칙 기반 점수')}</div>
+    ${stageTrack(c.stage)}
     <div class="two"><div><div class="k">판단 근거</div>${list(c.rationale)}</div><div><div class="k">지금 할 일</div>${list(c.actionPlan)}<div class="k">판단을 바꿀 트리거</div>${list(c.watchTriggers)}</div></div>`);
   else out.push(`<p class="muted">총괄 애널리스트 판정을 받지 못했습니다. 아래 분석가별 의견과 규칙 기반 지표를 참고하세요. 규칙 기반 단계: <b>${esc(m.ruleBasedStage)}</b></p>`);
   // 2. 지표
-  out.push(H('핵심 지표'), `<div class="kpis">${kp.map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>`);
+  const cl = m.price.close, hi52 = cl / (1 + m.price.drawdownFromHighPct / 100), lo52 = cl / (1 + m.price.fromLowPct / 100);
+  out.push(H('핵심 지표'), `<div class="kvis">${repDial(RSI_G, m.momentum.rsi14, `RSI ${fmt(m.momentum.rsi14, 0)}`, 'RSI(14)')}<div class="meters">
+    ${meter('52주 범위 위치', cl, Math.round(lo52), Math.round(hi52), `${fmt(cl)}원 · 고점 ${fmt(m.price.drawdownFromHighPct, 1)}%`)}
+    ${meter('20일선 대비', m.trend.closeVsMa20Pct, -20, 20, `${fmt(m.trend.closeVsMa20Pct, 1)}%`, 0)}
+    ${meter('거래량 / 20일 평균', m.volume.ratioToAvg20, 0, 4, `${fmt(m.volume.ratioToAvg20, 2)}배`, 1)}
+    ${meter('규칙 기반 점수', r.score, 0, 100, `${r.score}점`, 70)}</div></div>
+    <details class="small"><summary>숫자로 보기</summary><div class="kpis">${kp.map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('')}</div></details>`);
   if (r.chart) out.push(`<div class="fig"><svg viewBox="0 0 ${r.chart.w} ${r.chart.h}" role="img" aria-label="최근 120거래일 종가, 20일선, 직전 스윙 저점">${r.chart.svg}</svg></div><p class="small muted" style="margin:6px 0 0">검은 선 종가 · 초록 점선 20일 이동평균 · 앰버 점선 직전 스윙 저점</p>`);
   if (r.tech) out.push(`<div class="k" style="margin-top:14px">기술적 차트 · ${esc(r.tech.note)}</div><div class="fig tfigr"><svg viewBox="0 0 ${r.tech.w} ${r.tech.h}" role="img" aria-label="캔들차트와 이동평균, 거래량, MACD, RSI, OBV">${r.tech.svg}</svg></div><p class="small muted" style="margin:6px 0 0"><span style="color:var(--red)">■</span> 상승 <span style="color:var(--blue)">■</span> 하락 · 이동평균선 · 앰버 막대 매물대 · 파란 띠 평균 수익률 주가밴드 · 초록 띠 고배당 주가밴드 · 파란 실선 평균 수익률 적정가 · 분홍 점선 배당 적정가 · 분홍 '배' 배당락일</p>`);
   // 2-0. 뉴스·이슈·여론
@@ -1071,22 +1103,26 @@ function reportDoc(r) {
   out.push(H('배당'), reportDivHtml(r));
   // 3. 신호
   const bot = r.agents.find((a) => a.id === 'bottom')?.report;
-  out.push(H('찐 바닥 7가지 신호'), `<div class="scroll"><table><thead><tr><th>신호</th><th>규칙 계산</th><th>AI 판정</th><th>근거</th></tr></thead><tbody>${guide.signals.map((g, i) => {
-    const rule = m.bottomSignals[g.id]?.hit ?? null, ai = bot?.signalChecks?.find((x) => x.title && (x.title.includes(g.title) || g.title.includes(x.title))) || bot?.signalChecks?.[i];
-    return `<tr><td><b>${esc(g.title)}</b></td><td>${rule === true ? '충족' : rule === false ? '미충족' : 'AI 판단'}</td><td>${ai ? `<span class="dot ${ST_DOT(ai.status)}" style="display:inline-block;margin:0 6px -1px 0"></span>${esc(ai.status)}` : '-'}</td><td class="small">${esc(ai?.comment || '')}</td></tr>`; }).join('')}</tbody></table></div>`);
+  const dsg = r.dividend?.lines?.sigs || [];
+  const tiles = guide.signals.map((g, i) => { const rule = m.bottomSignals[g.id]?.hit ?? null, ai = bot?.signalChecks?.find((x) => x.title && (x.title.includes(g.title) || g.title.includes(x.title))) || bot?.signalChecks?.[i];
+    const on = rule === true || ai?.status === '충족';
+    return `<div class="rsig${on ? ' on' : ''}">${pic(g.id)}<div><span class="n">${i + 1}</span> <b>${esc(g.title.replace(/ \(.*\)/, ''))}</b></div><div class="small">규칙 <span class="dot ${rule === true ? 'on' : rule === null ? 'na' : ''}" style="display:inline-block;margin:0 2px -1px"></span>${rule === true ? '충족' : rule === false ? '미충족' : 'AI 판단'} · AI ${ai ? `<span class="dot ${ST_DOT(ai.status)}" style="display:inline-block;margin:0 2px -1px"></span>${esc(ai.status)}` : '-'}</div>${ai?.comment ? `<div class="small muted">${esc(ai.comment)}</div>` : ''}</div>`; })
+    .concat(guide.divSignals.map((g, k) => { const d = dsg[k]; if (!d) return ''; return `<div class="rsig div${d.hit ? ' on' : ''}">${pic(g.id)}<div><span class="n">${guide.signals.length + k + 1}</span> <b>${esc(g.title)}</b></div><div class="small"><span class="dot ${d.hit === true ? 'on' : d.hit === null ? 'na' : ''}" style="display:inline-block;margin:0 2px -1px"></span>${d.hit === true ? '켜짐' : d.hit === null ? '판단 불가' : '꺼짐'} · ${esc(d.note)}</div></div>`; })).filter(Boolean);
+  const nOn = tiles.filter((t) => /class="rsig( div)? on"/.test(t)).length, nAll = tiles.length;
+  out.push(H(`찐 바닥 ${nAll}가지 신호`), `<div class="sigmeter"><b class="num">${nOn}</b><span>/ ${nAll} 켜짐</span><div class="ht"><i class="${nOn >= 5 ? 'good' : nOn >= 3 ? 'warn' : 'bad'}" style="width:${(nOn / (nAll || 1)) * 100}%"></i></div></div><div class="rsigs">${tiles.join('')}</div>`);
   // 4. 분석가 의견
-  out.push(H('분석가별 의견'));
+  out.push(H('분석가별 의견'), hbars(AGENTS.map((a) => { const q = r.agents.find((y) => y.id === a.id)?.report; return [a.name, q?.score ?? null, q?.verdict]; })));
   for (const a of AGENTS) {
     const x = r.agents.find((y) => y.id === a.id);
     if (!x) { out.push(`<div class="ag"><div class="t"><h3>${esc(a.name)}</h3><span class="pill bad">응답 없음</span></div></div>`); continue; }
     const q = x.report;
-    out.push(`<div class="ag"><div class="t"><h3>${esc(a.name)}</h3><span class="pill ${tone(q.verdict)}">${esc(q.verdict)}</span><span class="small muted">바닥 점수 <span class="num">${esc(fmt(q.score))}</span></span></div>
-      <p style="margin:8px 0">${esc(q.summary)}</p>
-      <div class="two"><div><div class="k">근거</div>${list(q.keyPoints)}</div><div><div class="k">반대 시나리오</div>${list(q.risks)}</div></div></div>`);
+    out.push(`<details class="ag agd"><summary><div class="t"><h3>${esc(a.name)}</h3><span class="pill ${tone(q.verdict)}">${esc(q.verdict)}</span><span class="small muted">바닥 점수 <span class="num">${esc(fmt(q.score))}</span> · 눌러서 근거 보기</span></div>
+      <p style="margin:8px 0">${esc(q.summary)}</p></summary>
+      <div class="two"><div><div class="k">근거</div>${list(q.keyPoints)}</div><div><div class="k">반대 시나리오</div>${list(q.risks)}</div></div></details>`);
   }
   // 5. 매매 계획
   const risk = r.agents.find((a) => a.id === 'risk')?.report;
-  if (risk?.entryPlan) out.push(H('분할 진입 · 손절 · 목표'), `<div class="scroll"><table><thead><tr><th>단계</th><th>비중</th><th>가격대</th><th>진입 조건</th></tr></thead><tbody>${risk.entryPlan.map((p) => `<tr><td><b>${esc(p.step)}</b></td><td class="num">${esc(fmt(p.weightPct))}%</td><td>${esc(p.priceZone)}</td><td>${esc(p.trigger)}</td></tr>`).join('')}</tbody></table></div>
+  if (risk?.entryPlan) out.push(H('분할 진입 · 손절 · 목표'), `<div class="stackw">${risk.entryPlan.map((p, k) => `<div style="flex:${Math.max(1, Number(p.weightPct) || 1)};opacity:${Math.max(0.4, 1 - k * 0.18)}"><b>${esc(p.step)}</b><span>${esc(fmt(p.weightPct))}%</span></div>`).join('')}</div><div class="scroll"><table><thead><tr><th>단계</th><th>비중</th><th>가격대</th><th>진입 조건</th></tr></thead><tbody>${risk.entryPlan.map((p) => `<tr><td><b>${esc(p.step)}</b></td><td class="num">${esc(fmt(p.weightPct))}%</td><td>${esc(p.priceZone)}</td><td>${esc(p.trigger)}</td></tr>`).join('')}</tbody></table></div>
     <div class="two" style="margin-top:12px"><div><div class="k">손절</div><p style="margin:4px 0">${esc(risk.stopLoss)}</p></div><div><div class="k">목표 구간</div>${list(risk.targets)}</div></div>`);
   // 6. 공유 요약 + 메모
   if (c?.shareSummary) out.push(H('공유용 요약'), `<div class="share">${esc(c.shareSummary)}
@@ -1179,7 +1215,7 @@ async function reportsPdf(list, filename) {
     let first = true;
     for (let i = 0; i < list.length; i++) {
       note.textContent = `PDF 만드는 중… ${i + 1}/${list.length} · ${list[i].name}`;
-      box.innerHTML = reportDoc(list[i]);
+      box.innerHTML = reportDoc(list[i]); for (const d of box.querySelectorAll("details")) d.open = true; // PDF에는 접힌 내용도 모두 펼쳐 넣는다
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const cv = await html2canvas(box, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false, windowWidth: 868 });
       const pxPerMm = cv.width / W, pageH = Math.floor((PH - M * 2) * pxPerMm);

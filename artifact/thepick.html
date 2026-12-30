@@ -223,6 +223,7 @@ svg.pic .pz{fill:#00a86222}svg .pt{font-size:10px;fill:var(--muted)}svg .pt.b{fo
 .rulechips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}.rulechips div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600}.rulechips .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#00a862;color:#fff;font-size:12px;margin-right:8px}
 svg.pic .pd.f{stroke:#c2378f}svg .pt.f{fill:#c2378f;font-weight:700}.sigh{margin:14px 0 8px;font-size:16px}.dsig .n{color:#c2378f}
 #dHead th[data-s]{cursor:pointer;user-select:none;white-space:nowrap}#dHead th[data-s]:hover{color:var(--green)}#dHead th[data-s]::after{content:attr(data-arrow);margin-left:3px;color:var(--green);font-size:11px}#dHead th.son{color:var(--green)}#dHead th br+span{white-space:normal}
+.repdv{margin:8px 0 4px}.repdv .dvgrid{grid-template-columns:minmax(0,1fr)}.repdv h3{font-size:15px;margin:12px 0 6px}.repdv .pbwrap{overflow:visible}.repdv .pbsvg{min-width:0}
 .tag.k{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 tr.dvd>td{background:var(--panel);padding:16px!important}
 .dvbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:8px 0 4px}
@@ -1540,6 +1541,7 @@ function reportDivHtml(r) {
       <div class="k">배당 신호 ${on}/4 켜짐 <span class="small muted">(찐 바닥 신호 8~11)</span></div><ul>${L.sigs.map((g) => `<li>${g.hit === true ? '🟢' : g.hit === null ? '◌' : '⚪'} ${esc(g.name)} <span class="small muted">· ${esc(g.note)}</span></li>`).join('')}</ul>
       ${L.ex.length ? `<p class="small muted" style="margin:4px 0 0">최근 배당락: ${L.ex.map(([d, a]) => `${esc(d)} ${fmt(a)}원`).join(' · ')}${L.nextEx.length ? ` · 다음 예상: ${L.nextEx.map(([d, a]) => `${esc(d)} ${fmt(a)}원`).join(' · ')}` : ''} · 차트의 분홍 '배' 표식이 배당락일입니다.</p>` : ''}`;
   }
+  if (dv?.charts) h += `<div class="k">배당 차트 · 점수 · 10년 수익률 밴드 · 안정성 · 이력</div><div class="repdv">${dv.charts}</div>`;
   if (v?.dividendView) h += dvViewHtml(v.dividendView);
   if (note) h += `<div class="k">총괄 애널리스트</div><p style="margin:4px 0">${esc(note)}</p>`;
   return h;
@@ -2149,6 +2151,16 @@ function divLinesText(L) {
     `- 배당 신호 4가지: ${L.sigs.map((g) => `${g.name} ${g.hit === null ? '판단 불가' : g.hit ? '켜짐' : '꺼짐'}(${g.note})`).join(', ')} → ${L.sigs.filter((g) => g.hit).length}/4 켜짐`,
     `- 최근 배당락일: ${L.ex.map(([d, a]) => `${d}(${a}원)`).join(', ') || '없음'}`].join('\n');
 }
+// 배당 상세의 그림 부분(점수 막대·10년 밴드 차트·수익률 추이·안정성 막대·배당 이력 막대·배당락 달)을 보고서용으로 떼어 낸다
+function divCharts(x) {
+  try {
+    const t = document.createElement('div'); t.innerHTML = dvDetail(x);
+    const g = t.firstElementChild; if (!g) return '';
+    for (const sec of [...g.children]) { const h = sec.querySelector('h3')?.textContent || ''; if (sec.classList.contains('row') || /^①|^④|최근 배당 내역|회사 개요/.test(h)) sec.remove(); }
+    for (const b of g.querySelectorAll('button')) b.remove();
+    return g.outerHTML;
+  } catch { return ''; }
+}
 function divSnapshot() {
   const d = divInfo(); if (d.status !== 'pays') return d.status === 'none' ? { status: 'none', asOf: divData.asOf } : null;
   const x = d.x;
@@ -2156,7 +2168,7 @@ function divSnapshot() {
     streak: x.streak, cagr3: x.cagr3, freq: x.freq, lastExDate: x.lastExDate, lastAmount: x.lastAmount, recent: (x.hist || []).slice(-8), mcap: x.mcap, price: x.price,
     histYears: x.histYears, payout: x.payout, finYear: x.finYear, cnsDps: x.cnsDps, cnsYieldPct: x.cnsYieldPct, stab: x.stab, stabParts: x.stabParts, nextEx: x.nextEx, exMonths: x.exMonths,
     yb: x.yb ? { cur: x.yb.cur, avg: x.yb.avg, lo: x.yb.lo, hi: x.yb.hi, pct: x.yb.pct, priceAtHi: x.yb.priceAtHi, priceAtAvg: x.yb.priceAtAvg } : null, pos52: x.pos52, buyScore: x.buyScore,
-    per: x.per, pbr: x.pbr, fin: x.fin, lines: divLines(x, state?.candles.at(-1)?.close) };
+    per: x.per, pbr: x.pbr, fin: x.fin, lines: divLines(x, state?.candles.at(-1)?.close), charts: divCharts(x) };
 }
 function divText(dv) {
   if (!dv) return '배당 정보: 확인하지 못함(코드를 알 수 없거나 데이터를 불러오지 못함). 배당 관련 판단은 "판단 불가"로 두세요.';

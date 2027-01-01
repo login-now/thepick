@@ -357,7 +357,7 @@ tr.dvd>td{background:var(--panel);padding:16px!important}
       <button type="button" id="calc">신호 계산</button>
       <button type="button" id="ai" hidden>AI 분석팀 실행</button>
       <button type="button" class="ghost" id="stop" hidden>중지</button>
-      <span class="small muted" id="aiNote"></span>
+      <span class="small muted" id="aiNote"></span><span class="small" id="calcNote" role="status" style="color:#00a862"></span>
     </div>
     <div id="err" class="err" hidden></div>
 
@@ -964,7 +964,7 @@ function demoCsv() {
 
 $('demo').onclick = () => { $('name').value = '가상 종목 (예시)'; $('csv').value = demoCsv(); calc(); };
 $('file').onchange = async (e) => { const f = e.target.files[0]; if (f) { $('csv').value = await f.text(); calc(); } };
-$('calc').onclick = () => calc();
+$('calc').onclick = () => { calc(); if (state && !$('result').hidden) $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
 /* 계산 + 렌더 */
 const LABEL = { capitulation: '투매(항복) 거래량', oversold: '과매도 구간', divergence: '상승 다이버전스', higherLow: '저점을 높이는 구조', maReclaim: '20일선 회복', volumeOnUp: '상승일 거래량 증가', fundamental: '하락 원인 해소' };
@@ -978,6 +978,9 @@ function calc() {
     const candles = parseTable($('csv').value);
     const metrics = analyzeCandles(candles);
     state = { name: $('name').value.trim() || '이름 없는 종목', candles, metrics };
+    // 종목 이름 끝의 (코드)로 종목을 알아본다: 직접 '신호 계산'을 눌러도 기간별 차트·배당 기준선·수급·재무상태표를 잃지 않게
+    state.code = (state.name.match(/\(([0-9A-Z]{6})\)\s*$/) || [])[1] || null;
+    if (state.code && screen?.stocks.some((x) => x.code === state.code)) loadCharts(state.code);
   } catch (e) { showErr(e.message); return; }
   const m = state.metrics;
   $('result').hidden = false;
@@ -994,6 +997,8 @@ function calc() {
   renderChecks();
   drawChart();
   drawTech();
+  const t = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  $('calcNote').textContent = `${t} 신호를 계산했습니다 · 아래 결과를 확인하세요`;
 }
 
 // 규칙 기반 신호 + (배당주면) 10년 배당수익률 기준선 위치
@@ -1390,6 +1395,7 @@ $('ai').onclick = async () => {
   await divReady();
   runDiv = divSnapshot();
   runBuzz = await loadBuzz(stockCode());
+  drawChart(); drawTech(); renderChecks(); // 배당 데이터가 막 도착했어도 보고서에 기준선이 들어가도록 다시 그린 뒤 찍는다
   await balReady; runBal = balOf(stockCode()); runFlow = await loadFlow(stockCode());
   ctl = new AbortController();
   const signal = ctl.signal;

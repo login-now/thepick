@@ -6,6 +6,10 @@ export function stability(r) {
   parts.history = Math.round((Math.min(r.histYears ?? 0, 20) / 20) * 35);
   parts.growth = r.streak * 5;
   const p = r.payout;
+  if (r.kind === 'ETF') { // ETF: 여러 종목에 나눠 담아 이익·재무 위험이 분산된다. 배당 이력과 분배금 유지·증가를 주로 본다
+    parts.payout = 10; parts.earnings = 10; parts.balance = 8; parts.oneOff = r.firstTime ? 0 : 10;
+    return { score: Object.values(parts).reduce((a, b) => a + b, 0), parts };
+  }
   parts.payout = r.kind === '리츠·인프라' ? 9 : p == null ? 5 : p <= 0 ? 0 : p < 10 ? 9 : p <= 60 ? 15 : p <= 80 ? 10 : p <= 100 ? 6 : 2;
   const per = r.fin?.periods || [], eps = r.fin?.rows.eps || [];
   const e = eps.filter((v, k) => v != null && !per[k]?.[1]), ci = per.findIndex((x) => x[1]), ce = ci >= 0 ? eps[ci] : null;
